@@ -158,5 +158,31 @@ window.SLIDES = [
   });
 })();
 </script>
+<script>
+// The framed photos take turns too (Randy 2026-12-01: "randomize photos from as many as you can find
+// that are christmas"). Each time a slide with a .wn-snap frame comes up, the frame gets a photo drawn
+// at random from POOL, never the one shown last. POOL is every Winter Nights photo in the park media
+// library (data/sources/media_library.json: public, found by its holiday tags), by its number.
+// To add one, add its number; to retire one, delete it.
+(function(){
+  var POOL = ["041", "050", "051", "052", "053", "077", "078", "079", "080", "108", "109", "110", "122", "130"];
+  var BASE = 'https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000', last = '';
+  POOL.forEach(function(n){ var im = new Image(); im.src = BASE + n + '/v1/web.jpg'; });   // fetch them once, up front
+  document.querySelectorAll('.wn-snap img').forEach(function(img){
+    var slide = img.closest('.slide'), was = false;
+    img.alt = 'A photo from Winter Nights in past years';
+    function check(){
+      var on = slide.classList.contains('on');
+      if (on && !was){
+        var n; do { n = POOL[Math.floor(Math.random() * POOL.length)]; } while (n === last);
+        last = n; img.src = BASE + n + '/v1/web.jpg';
+      }
+      was = on;
+    }
+    new MutationObserver(check).observe(slide, { attributes: true, attributeFilter: ['class'] });
+    check();
+  });
+})();
+</script>
 </body>
 </html>
