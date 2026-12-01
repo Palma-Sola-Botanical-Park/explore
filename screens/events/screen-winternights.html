@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../../images/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="event-deck.css">
-<link rel="stylesheet" href="event-winternights.css">
+<link rel="stylesheet" href="event-winternights.css?v=20261201a">
 <!-- In-event deck for Winter Nights. Redesigned 2026-09-25 from Bev's actual
      flyer (winternights.jpg — NOT the -2/-3 files, which are AI mockups and
      must never be shown as real park photography). A gift-tag treatment for
@@ -62,6 +62,11 @@ window.SLIDES = [
     + '<div class="copy"><div class="trial-tag">Trial 5 &middot; Strung garland, on red</div><div class="wn-script">Palma Sola Botanical Park&rsquo;s</div><div class="wn-word">Winter Nights<em>under the Lights</em></div><ul class="lines" style="margin-top:3vmin"><li>Warm up in here, then go back out &mdash; the lights are the point.</li><li>Free admission. Donations keep the park open all year.</li></ul></div>' },
   { id: 'outside', html:
     '<div class="wn-moment"><h1>The best part<br><em style="font-style:italic;color:var(--gold)">is outside.</em></h1><div class="sub">Seriously. Go look.</div><div class="sub" style="margin-top:5vmin;color:var(--ink-quiet);font-style:normal;font-size:.7em">Florida&rsquo;s version of a winter walk &mdash; no snow required.</div></div>' },
+  /* The walk to an attraction, flown over the park map (added 2026-12-01). Each plays
+     winternights-flyover.html, a GENERATED page, inside the slide; the script at the bottom of
+     this file starts it when the slide comes up. seconds = the length of that walk plus a beat. */
+  { id: 'fly-whoville', seconds: 20, html: '<iframe class="wn-fly" data-trip="whoville" title="The walk to Whoville and Grinch" tabindex="-1"></iframe>' },
+  { id: 'fly-santa', seconds: 15, html: '<iframe class="wn-fly" data-trip="santa" title="The walk to Santa\'s Workshop" tabindex="-1"></iframe>' },
   { id: 'curve', html:
     '<div class="copy"><div class="label">The tree at the curve</div><h2>That huge tree by the Front Pond<br><em>isn&rsquo;t a Christmas tree.</em></h2><div class="rule"></div><div class="body">It&rsquo;s a Royal Poinciana &mdash; and our high-school volunteers light it every year, string by string.</div></div>' },
   { id: 'decorated', html:
@@ -104,6 +109,27 @@ window.SLIDES = [
       s.style.animationDelay = (-Math.random() * dur) + 's';  // negative = starts already mid-cycle
       bg.appendChild(s);
     }
+  });
+})();
+</script>
+<script>
+// The flyover slides: start the walk from the beginning each time its slide comes up, and
+// unload it once the slide has faded out, so nothing animates behind the other slides.
+(function(){
+  var speed = new URLSearchParams(location.search).get('speed');
+  document.querySelectorAll('iframe.wn-fly').forEach(function(f){
+    var slide = f.closest('.slide'), was = false, off;
+    function check(){
+      var on = slide.classList.contains('on');
+      if (on && !was){
+        clearTimeout(off);
+        f.src = 'winternights-flyover.html?embed=1&hold=1&trip=' + f.dataset.trip + (speed ? '&speed=' + encodeURIComponent(speed) : '');
+      }
+      if (!on && was) off = setTimeout(function(){ f.removeAttribute('src'); }, 2000);
+      was = on;
+    }
+    new MutationObserver(check).observe(slide, { attributes: true, attributeFilter: ['class'] });
+    check();
   });
 })();
 </script>
