@@ -252,3 +252,15 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:1vmin;backg
 /* The small walking map on the tree contest slide (2026-12-01). */
 .photo-col.wn-walk{flex:0 0 42%;height:70vmin}
 .photo-col.wn-walk iframe{width:100%;height:100%;border:0;display:block}
+
+/* The photo collage on the donation slide (2026-12-01): six photos from past Winter Nights. */
+.wn-collage{flex:0 0 46%;height:72vmin;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:1vmin}
+.wn-collage img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;border-radius:.8vmin;
+  background:rgba(0,0,0,.25);border:.45vmin solid var(--paper);box-shadow:0 .8vmin 2.4vmin rgba(0,0,0,.45)}
+#slide-support .body{max-width:none}
+#slide-support .qr-card img{width:13vmin;height:13vmin}
+
+/* The welcome slide: words and poster as one centred pair, not pushed to opposite edges (2026-12-01). */
+#slide-welcome{justify-content:center;gap:7vmin}
+#slide-welcome .copy{flex:0 1 auto}
+#slide-welcome .poster{height:80vmin}
