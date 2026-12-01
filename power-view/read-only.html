@@ -1053,11 +1053,35 @@ function drawData() {
     var ls = real.filter(function (l) { return l.kind === showKind; }).sort(function (a, b) { return loadW(b) - loadW(a) || String(a.name).localeCompare(String(b.name), undefined, {numeric: true}); });
     var gen = ls.filter(function (l) { return l.early; }), wait = ls.filter(function (l) { return !l.early; });
     function part(t, note, xs) { var n = xs.reduce(function (a, l) { return a + lightsOf(l); }, 0); return '<h2>' + t + '</h2><p class="lead">' + note + ' <b>' + xs.length + '</b> ' + (xs.length === 1 ? 'area' : 'areas') + (n ? ', <b>' + num(n) + '</b> lights' : '') + '.</p>' + (xs.length ? '<table class="lt">' + LH + loadRows(xs) + '</table>' : '<p class="hint">None marked yet.</p>'); }
-    h += head('lod', esc(({lights: 'Lit trees and areas'})[showKind] || KINDS[showKind].label + 's')) + sums(ls) +
+    var OVER = 1.25;
+    function rpt(xs, title, note) {
+      var rows = xs.map(function (l) { var d = l.done != null ? Math.max(0, Math.min(100, Number(l.done) || 0)) : 0, n = lightsOf(l), r = lastR(l);
+        return {l: l, d: d, n: n, up: n * d / 100, w: r ? Number(r.watts) : estW(l) * d / 100, meas: !!r, marked: l.done != null,
+          hot: !!r && estW(l) > 0 && Number(r.watts) > estW(l) * rPct(r) / 100 * OVER, plan: r ? estW(l) * rPct(r) / 100 : 0}; })
+        .sort(function (a, b) { return b.d - a.d || b.n - a.n || String(a.l.name).localeCompare(String(b.l.name), undefined, {numeric: true}); });
+      var N = rows.reduce(function (t, r) { return t + r.n; }, 0), U = rows.reduce(function (t, r) { return t + r.up; }, 0), W = rows.reduce(function (t, r) { return t + r.w; }, 0), pc = N ? Math.round(U / N * 100) : 0;
+      var fin = rows.filter(function (r) { return r.d >= 100; }).length, going = rows.filter(function (r) { return r.d > 0 && r.d < 100; }).length;
+      function pbar(d, big) { return '<div style="background:#e4e0d4;border-radius:6px;height:' + (big ? 22 : 12) + 'px;overflow:hidden;margin-top:4px"><i style="display:block;height:100%;width:' + d + '%;background:' + (d >= 100 ? '#1a3a1f' : '#2d6a35') + '"></i></div>'; }
+      return '<h2>' + title + '</h2><p class="lead">' + note + '</p>' +
+        tl([['Lights up', num(U)], ['Lights planned', num(N)], ['Complete', pc + '%'], ['Amps so far', ampsTxt(W)]]) + pbar(pc, true) +
+        '<p class="lead" style="margin-top:10px"><b>' + fin + '</b> finished, <b>' + going + '</b> under way, <b>' + (rows.length - fin - going) + '</b> not started, of ' + rows.length + ' areas.</p>' +
+        (rows.length ? '<table class="lt"><tr><th>Name</th><th style="width:24%">Done</th><th class="n">Lights up</th><th class="n">Amps so far</th></tr>' +
+          rows.map(function (r) { return '<tr' + pickRow('load', r.l.id) + '><td>' + esc(r.l.name) + '</td><td><b>' + (r.d >= 100 ? 'Finished' : r.d > 0 ? r.d + '%' : 'Not started') + '</b>' + pbar(r.d) + '</td>' +
+            '<td class="n"><b>' + num(r.up) + '</b> of ' + num(r.n) + '</td><td class="n">' + (r.w > 0 ? (r.hot ? '<b style="color:#b00020">' + window.ampsTxt(r.w) + '</b><div style="color:#b00020;font-weight:700">measured, plan was ' + window.ampsTxt(r.plan) + '</div>' : window.ampsTxt(r.w) + '<div class="hint">' + (r.meas ? 'measured' : 'estimate') + '</div>') : '') + '</td></tr>'; }).join('') + '</table>' : '<p class="hint">None.</p>'); }
+    if (showKind === 'lights' && window.rptOn) {
+      h += head('lod', 'Lighting progress') + '<div class="btns"><button id="rptbtn">Back to the list</button></div>' +
+        rpt(gen, 'What can go up now', 'General lighting, any time before the last wedding on December 8. Most done first.') +
+        '<p class="hint">Lights up is each area\'s planned lights times its percent done. Amps so far is the meter reading where one was taken, and otherwise the planned amps times the percent done. A reading in red is more than 25 percent over the plan for that much of the job: worth a look for old bulbs or a fault.</p>' +
+        '<div class="btns" style="margin-top:26px"><button id="rptwait">' + (window.rptWait ? 'Hide what waits until after December 8' : 'Show what waits until after December 8') + '</button></div>' +
+        (window.rptWait ? rpt(wait, 'After the last wedding', 'These wait until December 9 or later. Most done first.') : '');
+    } else
+    h += head('lod', esc(({lights: 'Lit trees and areas'})[showKind] || KINDS[showKind].label + 's')) + (showKind === 'lights' ? '<div class="btns"><button id="rptbtn">Progress report</button></div>' : '') + sums(ls) +
       (showKind === 'lights' || gen.length ? part('General lighting: can go up now', 'Any time before the last wedding on December 8.', gen) + part('Wait until after the last wedding', 'December 9 or later.', wait)
         : '<table class="lt">' + LH + loadRows(ls) + '</table>');
   }
   el.innerHTML = h;
+  var rb = document.getElementById('rptbtn'); if (rb) rb.onclick = function () { window.rptOn = !window.rptOn; drawData(); el.scrollTop = 0; };
+  var rw = document.getElementById('rptwait'); if (rw) rw.onclick = function () { var y = el.scrollTop; window.rptWait = !window.rptWait; drawData(); el.scrollTop = y; };
   [].forEach.call(el.querySelectorAll('button.tg'), function (b) { b.onclick = function (e) { e.stopPropagation(); var k = b.getAttribute('data-g'), y = el.scrollTop; if (openG[k]) delete openG[k]; else openG[k] = 1; drawData(); el.scrollTop = y; }; });
   [].forEach.call(el.querySelectorAll('button.opp'), function (b) { b.onclick = function (e) { e.stopPropagation(); openPanel(b.getAttribute('data-pp')); }; });
   [].forEach.call(el.querySelectorAll('.tyk'), function (c) { c.onclick = function () { sel = {type: 'kind', id: c.getAttribute('data-k')}; var y = el.scrollTop; draw(); el.scrollTop = y; showForm(); }; });
@@ -1408,6 +1432,7 @@ Promise.resolve(VIEW).then(function (d) {
   if (PHONE.addEventListener) PHONE.addEventListener('change', placeModes); else if (PHONE.addListener) PHONE.addListener(placeModes);
   placeModes();
   if (START_DATA || /[?&]data(&|$)/.test(location.search)) setMode('data');
+  if (/[?&]lightreport(=|&|$)/.test(location.search)) { window.rptOn = true; var lb = document.querySelector('#viewbtns button[data-v="lights"]'); if (lb) { lb.click(); setMode('data'); } }
   map.on('zoomend moveend', function () { if (dark) draw(); });
   document.getElementById('mmap').onclick = function () { setMode('map'); };
   document.getElementById('mdata').onclick = function () { setMode('data'); };
@@ -1420,7 +1445,7 @@ Promise.resolve(VIEW).then(function (d) {
   document.getElementById('vcords').onclick = function () { showCords = !showCords; this.className = showCords ? 'on' : ''; draw(); };
   document.getElementById('vhook').onclick = function () { window.open('/?hookup=1', '_blank'); };
   document.getElementById('vwork').onclick = function () { window.open('/?todo=1', '_blank'); };
-  setStatus('The plan as of November 30, 2026, 7:25 PM. Look only: nothing here can be changed.');
+  setStatus('The plan as of November 30, 2026, 7:39 PM. Look only: nothing here can be changed.');
   draw();
 }).catch(function (e) { setStatus('Could not load: ' + e, true); });
 </script>
