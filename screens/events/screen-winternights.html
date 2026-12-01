@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../../images/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="event-deck.css">
-<link rel="stylesheet" href="event-winternights.css?v=20261201f">
+<link rel="stylesheet" href="event-winternights.css?v=20261201g">
 <!-- In-event deck for Winter Nights. Redesigned 2026-09-25 from Bev's actual
      flyer (winternights.jpg — NOT the -2/-3 files, which are AI mockups and
      must never be shown as real park photography). A gift-tag treatment for
@@ -60,10 +60,12 @@ window.SLIDES = [
      winternights-flyover.html, a GENERATED page, inside the slide; the script at the bottom of
      this file starts it when the slide comes up. seconds = the length of that walk plus a beat
      (this deck asks the flyover page for 2.6 times its own pace while it is the sped-up draft). */
-  { id: 'fly-whoville', seconds: 10, html: '<iframe class="wn-fly" data-trip="whoville" title="The walk to Whoville" tabindex="-1"></iframe>' },
+  { id: 'fly-whoville', seconds: 12, html: '<iframe class="wn-fly" data-trip="whoville" title="The walk to Whoville" tabindex="-1"></iframe>' },
   { id: 'fly-santa', seconds: 7.5, html: '<iframe class="wn-fly" data-trip="santa" title="The walk to Santa\'s Workshop" tabindex="-1"></iframe>' },
+  /* The tree contest, with a small map on the right: winternights-treewalk.html (GENERATED) draws
+     a red line from the Galleria to the Pavilion, over and over. */
   { id: 'decorated', html:
-    '<div class="copy"><div class="label">The decorated trees</div><h2>Who decorated that one?</h2><div class="rule"></div><div class="body">Local families, groups and businesses help turn the park into Winter Nights along the lit walk. Look closely &mdash; each one is different. <span class="todo">[How the voting or judging works, if there is one this year.]</span></div></div>' },
+    '<div class="copy"><div class="label">Christmas Tree Decoration Contest</div><h2>Who decorated<br><em>that one?</em></h2><div class="rule"></div><div class="body">Local families, groups and businesses each dressed a tree. They are in the Pavilion: follow the red line. <span class="todo">[How the voting or judging works, if there is one this year.]</span></div></div><div class="photo-col wn-walk"><iframe src="winternights-treewalk.html" title="The walk from the Galleria to the tree contest in the Pavilion" tabindex="-1"></iframe></div>' },
   /* From the newsletter (2026-12-01): its numbered map, the music line-up, the food and the gift
      market. 'map' is winternights-map.html, a GENERATED page: the park map with a
      numbered dot per attraction and the list beside it; numbers match the printed map. */
