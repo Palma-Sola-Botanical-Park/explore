@@ -940,12 +940,13 @@ function drawForm() {
       '<h3>Outlets</h3><ul>' + outs.map(function (o) { return '<li>' + esc(outName(o)) + ' · ' + ampsTxt(outletW(o)) + ' amps</li>'; }).join('') + '</ul><h3>Everything on it</h3>' + onList(ons);
   } else {
     var cs = doc.circuits.filter(function (c) { return c.panel_id === it.id; });
-    h = '<h3 style="margin-top:0;font-size:20px">' + esc(it.name) + '</h3><p>Breaker panel ' + esc(it.id) + '</p><h3>Breakers</h3>' + (cs.length ? '<ul>' + cs.map(function (c) { return '<li>' + esc(c.name || c.id) + ' · ' + ofAmps(circuitW(c), budget(c)) + '</li>'; }).join('') + '</ul>' : '<p class="hint">None listed.</p>');
+    h = '<h3 style="margin-top:0;font-size:20px">' + esc(it.name) + '</h3><p>Breaker panel ' + esc(it.id) + '</p>' + ((it.slots || []).length ? '<div class="btns"><button id="selopp">Open panel</button></div>' : '<p class="hint">No picture of this panel yet.</p>') + '<h3>Breakers</h3>' + (cs.length ? '<ul>' + cs.map(function (c) { return '<li>' + esc(c.name || c.id) + ' · ' + ofAmps(circuitW(c), budget(c)) + '</li>'; }).join('') + '</ul>' : '<p class="hint">None listed.</p>');
   }
   el.innerHTML = '<div class="ro">' + h + '</div><div class="btns" style="margin-top:14px"><button id="unsel">Clear selection</button></div>';
   document.getElementById('unsel').onclick = function () { sel = null; draw(); };
   [].forEach.call(el.querySelectorAll('a.go'), function (a) { a.onclick = function (e) { e.preventDefault(); sel = {type: a.getAttribute('data-t'), id: a.getAttribute('data-id')}; draw(); if (showKind === 'circuit' && sel.type === 'circuit' && mode === 'map') fitKind(); }; });
   selHead(el);
+  var so = document.getElementById('selopp'); if (so) so.onclick = function () { openPanel(it.id); };
   var h3 = el.querySelector('h3'); if (h3 && photoOf(it)) h3.insertAdjacentHTML('afterend', '<p>' + photoLink(it, 'See a photo of it') + '</p>');
 }
 var KNAME = {tree: 'Contractor trees', contractor: 'Sidewalk lights', lights: 'Lit trees and areas', attraction: 'Attractions', sponsor: 'Sponsor sign lights'};
@@ -1454,7 +1455,7 @@ Promise.resolve(VIEW).then(function (d) {
   document.getElementById('vcords').onclick = function () { showCords = !showCords; this.className = showCords ? 'on' : ''; draw(); };
   document.getElementById('vhook').onclick = function () { window.open('/?hookup=1', '_blank'); };
   document.getElementById('vwork').onclick = function () { window.open('/?todo=1', '_blank'); };
-  setStatus('The plan as of November 30, 2026, 9:18 PM. Look only: nothing here can be changed.');
+  setStatus('The plan as of November 30, 2026, 9:25 PM. Look only: nothing here can be changed.');
   draw();
 }).catch(function (e) { setStatus('Could not load: ' + e, true); });
 </script>
