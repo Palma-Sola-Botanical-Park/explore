@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../../images/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="event-deck.css">
-<link rel="stylesheet" href="event-winternights.css?v=20261201a">
+<link rel="stylesheet" href="event-winternights.css?v=20261201c">
 <!-- In-event deck for Winter Nights. Redesigned 2026-09-25 from Bev's actual
      flyer (winternights.jpg — NOT the -2/-3 files, which are AI mockups and
      must never be shown as real park photography). A gift-tag treatment for
@@ -24,23 +24,20 @@
          can compare them running in rotation. Pick one, then delete the
          other two welcome-* slides and fold the winner's colors into
          event-winternights.css's real :root palette.
-       - idea-vendors / idea-crafts / idea-music / idea-santa — his own
-         thrown-out content ideas (market by the Pavilion, crafts in the
-         Serenity Garden, the high-school string ensemble, "the Pavilion
-         Gazebo is the North Pole tonight"), staged as slides so they are
-         easer to react to than a bullet list. Tagged "Idea — not confirmed"
-         (a dashed .idea-tag, deliberately unlike the solid-gold .todo,
-         which means "this is definitely happening"). Confirm or kill each
-         one, then either promote it to a real slide or delete it. -->
+       (The four "Idea, not confirmed" slides were removed 2026-12-01: the newsletter's map
+       and line-up settled where Santa, the market, the music and the crafts really are.) -->
 </head>
 <body>
 <div class="frame"></div>
 <div class="eyebrow-fixed">Palma Sola Botanical Park</div>
 <div class="clock" id="clock"></div>
+<!-- On every slide while the deck is a draft (2026-12-01). Delete this line when the asking is over. -->
+<div class="wn-draft">Draft &middot; we want your ideas</div>
 <img class="logo-mark" src="../../images/white_PSBP_logo.png" alt="Palma Sola Botanical Park">
 <div class="deck"></div>
 <div id="bar"></div>
 <script>
+window.DECK_SECONDS = 9;   // quicker than the 14 s default (2026-12-01); the welcome gets 1.4 times this
 window.SLIDES = [
   { id: 'welcome', html:
     '<div class="copy"><div class="wn-script">Palma Sola Botanical Park&rsquo;s</div><div class="wn-word">Winter Nights<em>under the Lights</em></div><ul class="lines" style="margin-top:3vmin"><li>Warm up in here, then go back out &mdash; the lights are the point.</li><li>Free admission. Donations keep the park open all year.</li><li>Four nights only, Thursday to Sunday.</li></ul></div><div class="poster"><img src="../../images/events/winternights.jpg" alt="Winter Nights under the Lights poster"></div>' },
@@ -62,29 +59,36 @@ window.SLIDES = [
     + '<div class="copy"><div class="trial-tag">Trial 5 &middot; Strung garland, on red</div><div class="wn-script">Palma Sola Botanical Park&rsquo;s</div><div class="wn-word">Winter Nights<em>under the Lights</em></div><ul class="lines" style="margin-top:3vmin"><li>Warm up in here, then go back out &mdash; the lights are the point.</li><li>Free admission. Donations keep the park open all year.</li></ul></div>' },
   { id: 'outside', html:
     '<div class="wn-moment"><h1>The best part<br><em style="font-style:italic;color:var(--gold)">is outside.</em></h1><div class="sub">Seriously. Go look.</div><div class="sub" style="margin-top:5vmin;color:var(--ink-quiet);font-style:normal;font-size:.7em">Florida&rsquo;s version of a winter walk &mdash; no snow required.</div></div>' },
+  /* The two asks (2026-12-01): the deck is a draft and we are collecting ideas. Delete both,
+     and the .wn-draft line above, when the asking is over. */
+  { id: 'ask-change', html:
+    '<div class="wn-ask"><div class="label">This screen is a draft</div><h1>What would you<br><em>change?</em></h1><div class="sub">A slide that is wrong, dull, or hard to read from where you are standing. Tell Randy.</div></div>' },
+  { id: 'ask-add', html:
+    '<div class="wn-ask"><div class="label">This screen is a draft</div><h1>What is<br><em>missing?</em></h1><div class="sub">What should a visitor learn from this screen on a Winter Night? Tell Randy what slide to add.</div></div>' },
   /* The walk to an attraction, flown over the park map (added 2026-12-01). Each plays
      winternights-flyover.html, a GENERATED page, inside the slide; the script at the bottom of
-     this file starts it when the slide comes up. seconds = the length of that walk plus a beat. */
-  { id: 'fly-whoville', seconds: 20, html: '<iframe class="wn-fly" data-trip="whoville" title="The walk to Whoville and Grinch" tabindex="-1"></iframe>' },
-  { id: 'fly-santa', seconds: 15, html: '<iframe class="wn-fly" data-trip="santa" title="The walk to Santa\'s Workshop" tabindex="-1"></iframe>' },
+     this file starts it when the slide comes up. seconds = the length of that walk plus a beat
+     (the flyover page plays at 1.3 times its own pace). */
+  { id: 'fly-whoville', seconds: 16, html: '<iframe class="wn-fly" data-trip="whoville" title="The walk to Whoville" tabindex="-1"></iframe>' },
+  { id: 'fly-santa', seconds: 13, html: '<iframe class="wn-fly" data-trip="santa" title="The walk to Santa\'s Workshop" tabindex="-1"></iframe>' },
   { id: 'curve', html:
     '<div class="copy"><div class="label">The tree at the curve</div><h2>That huge tree by the Front Pond<br><em>isn&rsquo;t a Christmas tree.</em></h2><div class="rule"></div><div class="body">It&rsquo;s a Royal Poinciana &mdash; and our high-school volunteers light it every year, string by string.</div></div>' },
   { id: 'decorated', html:
     '<div class="copy"><div class="label">The decorated trees</div><h2>Who decorated that one?</h2><div class="rule"></div><div class="body">Local families, groups and businesses help turn the park into Winter Nights along the lit walk. Look closely &mdash; each one is different. <span class="todo">[How the voting or judging works, if there is one this year.]</span></div></div>' },
-  { id: 'tonight', html:
-    '<div class="copy"><div class="label">Tonight</div><div class="where"><div><b>Santa &amp; Mrs. Claus</b><span class="todo">[where they sit, and until when]</span></div><div><b>Gift market</b><span class="todo">[location]</span></div><div><b>Food trucks</b><span class="todo">[location]</span></div><div><b>Hot cider &amp; cocoa</b><span class="todo">[location]</span></div><div><b>Live holiday music</b><span class="todo">[where, and who\'s on tonight]</span></div><div><b>Children\'s crafts</b><span class="todo">[location]</span></div></div></div>' },
+  /* From the newsletter (2026-12-01): its numbered map, the music line-up, the food and the gift
+     market. The numbers on 'find' match the printed map. */
+  { id: 'find', html:
+    '<div class="copy"><div class="label">Sixteen things to find tonight</div><ol class="wn-find"><li><i>1</i>Island of Misfit Toys</li><li><i>2</i>Candy Cane Lane</li><li><i>3</i>Santa &amp; Mrs. Claus</li><li><i>4</i>North Pole with Kids Food Court</li><li><i>5</i>Santa&rsquo;s Workshop</li><li><i>6</i>Christmas Tree Decoration Contest</li><li><i>7</i>Luminary Walk</li><li><i>8</i>Whoville &amp; The Grinch</li><li><i>9</i>Food Trucks</li><li><i>10</i>Beer Truck</li><li><i>11</i>Fairy Garden</li><li><i>12</i>Yuletide Fireworks</li><li><i>13</i>Light Up Toys for Sale</li><li><i>14</i>Sweet Treats</li><li><i>15</i>Holiday Gift Market</li><li><i>16</i>Live Holiday Music</li></ol></div>' },
+  { id: 'music', html:
+    '<div class="copy"><div class="label">Live holiday music &middot; by the Galleria</div><div class="where"><div><b>Thursday</b><span>7:00 &middot; Sts. Peter &amp; Paul Catholic Church, sing-along</span></div><div><b>Friday</b><span>6:00 &middot; Trinity United Methodist Church handbell choir<br>7:45 &middot; Saint Stephen&rsquo;s Episcopal School student choir</span></div><div><b>Saturday</b><span>6:00 &middot; First Baptist Church of Palmetto, Joyful Sound Choir<br>7:45 &middot; Chorus of the Keys, men&rsquo;s a cappella</span></div><div><b>Sunday</b><span>6:00 &middot; Aloha Ukelele, a very large ukulele group</span></div></div></div>' },
+  { id: 'food', html:
+    '<div class="copy"><div class="label">Hungry? &middot; all four nights</div><div class="where wn-tight"><div><b>Gumbozilla</b><span>Seafood gumbo, grouper tacos</span></div><div><b>Bradentrucky</b><span>Fried chicken, salads, wings</span></div><div><b>Midnight Floridita</b><span>Street tacos, Cubans</span></div><div><b>Down the Barrel Pizza</b><span>Pizza, mozzarella sticks</span></div><div><b>Dad&rsquo;s Kettle Corn</b><span>Kettle, caramel and cheddar popcorn</span></div><div><b>Coastal Coffee House</b><span>Lattes, hot chocolate</span></div><div><b>Sweet Treats</b><span>Home-baked cookies and cakes, at the park&rsquo;s concession window</span></div><div><b>Gold Coast Eagle</b><span>Beer, wine, seltzers, holiday cocktails</span></div></div></div>' },
+  { id: 'market', html:
+    '<div class="copy"><div class="label">Holiday Gift Market &middot; in the Galleria</div><div class="where wn-tight"><div><b>Jeanne Brantley Silversmith</b><span>Hand-forged sterling silver jewelry</span></div><div><b>Valley Fudge</b><span>Fudge, in a lot of flavors</span></div><div><b>Lady Lotus by Lesley</b><span>Gold-plated jewelry, handbags</span></div><div><b>Picofsky Hoffman Studios</b><span>Original artwork, prints, cards, books</span></div><div><b>The Licorice Guy</b><span>Old-fashioned licorice</span></div><div><b>Two Chubby Seacows</b><span>Finger puppets, ornaments, little trees</span></div><div><b>Our own Gift Shop</b><span>Plant books, gardening gifts, mugs, hats</span></div></div></div>' },
   { id: 'toys', html:
     '<div class="gifttag"><div class="label">Toys for Tots</div><h2>Bring a toy,<br><em>make a kid\'s December.</em></h2><div class="rule"></div><div class="body">New, unwrapped toys are being collected all four nights for Toys for Tots. The drop box is <span class="todo" style="color:var(--cranberry)">[location]</span>.</div></div>' },
   { id: 'practical', html:
     '<div class="copy"><div class="label">Good to know</div><div class="where"><div><b>Restrooms</b><span>Inside the Galleria, and the ramped building by the Pavilion</span></div><div><b>Step-free routes</b><span>The Galleria and the office both have ramps as well as stairs</span></div><div><b>Lost &amp; found</b><span class="todo">[the office / a table]</span></div><div><b>First aid</b><span class="todo">[where]</span></div></div></div>' },
-  { id: 'idea-vendors', html:
-    '<div class="copy"><div class="idea-tag">Idea &mdash; not confirmed</div><div class="label">Near the Pavilion</div><h2>A little market<br><em>under the lights.</em></h2><div class="rule"></div><div class="body">Local makers and crafters, set up in the open field by the Pavilion. Ornaments, wreaths, small gifts &mdash; the kind of thing you buy once a year, from someone you can actually talk to.</div></div>' },
-  { id: 'idea-crafts', html:
-    '<div class="copy"><div class="idea-tag">Idea &mdash; not confirmed</div><div class="label">In the Serenity Garden</div><h2>A quiet corner<br><em>for the kids.</em></h2><div class="rule"></div><div class="body">Ornament-making, paper stars, something small enough for little hands and a picnic table. Tucked into the Serenity Garden, away from the crowd by the trees.</div></div>' },
-  { id: 'idea-music', html:
-    '<div class="copy"><div class="idea-tag">Idea &mdash; not confirmed</div><div class="label">Live music</div><h2>The high school string ensemble.</h2><div class="rule"></div><div class="body">Some of the same students whose photographs are on the plant signs around the park, playing carols on the lawn. Ask them about a plant while you\'re at it.</div></div>' },
-  { id: 'idea-santa', html:
-    '<div class="copy"><div class="idea-tag">Idea &mdash; not confirmed</div><div class="label">Santa &amp; Mrs. Claus</div><h2>The North Pole<br><em>is the Pavilion Gazebo.</em></h2><div class="rule"></div><div class="body">One night a year, the gazebo gets a new name. Line up where the shade usually is.</div></div>' },
   { id: 'support', html:
     '<div class="copy"><div class="label">Free to visit, funded by you</div><h2>The lights are free.<br><em>The park runs on you.</em></h2><div class="rule"></div><div class="body">No entrance fee, no government money. Members and donors keep this park open every day of the year, lights or no lights.</div><div class="qr-row"><div class="qr-card"><img src="../../images/qr-donate-onetime.png" alt="QR code for a one-time donation"><div class="qr-label">One-time gift</div></div><div class="qr-card"><img src="../../images/qr-membership.png" alt="QR code to join as a member"><div class="qr-label">Membership</div></div></div></div>' }
 ];
@@ -123,7 +127,7 @@ window.SLIDES = [
       var on = slide.classList.contains('on');
       if (on && !was){
         clearTimeout(off);
-        f.src = 'winternights-flyover.html?embed=1&hold=1&trip=' + f.dataset.trip + (speed ? '&speed=' + encodeURIComponent(speed) : '');
+        f.src = 'winternights-flyover.html?embed=1&hold=1&trip=' + f.dataset.trip + (speed ? '&speed=' + (1.3 * parseFloat(speed) || 1.3) : '');
       }
       if (!on && was) off = setTimeout(function(){ f.removeAttribute('src'); }, 2000);
       was = on;

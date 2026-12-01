@@ -196,3 +196,19 @@ body{background:var(--ground)}
 
 /* The flyover slides (2026-12-01): the walk fills the whole slide, under the deck's frame and clock. */
 .slide iframe.wn-fly{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--ground)}
+
+/* Draft marker and the two "tell us" slides (2026-12-01), while the deck is collecting ideas. */
+.wn-draft{position:fixed;top:calc(var(--frame) + 1.1vmin);left:50%;transform:translateX(-50%);z-index:42;
+  background:var(--gold);color:#3a1218;border-radius:999px;padding:.5vmin 2.2vmin;white-space:nowrap;
+  font-size:2.4vmin;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 .4vmin 1.6vmin rgba(0,0,0,.4)}
+.wn-ask{flex:1;text-align:center}
+.wn-ask h1{font-size:clamp(3.4rem,11vmin,9.5rem)}
+.wn-ask .sub{font-family:var(--serif);font-size:3.4vmin;line-height:1.35;color:var(--ink-invert);max-width:34ch;margin:4vmin auto 0}
+
+/* The newsletter slides (2026-12-01): the numbered list of attractions, and tighter grids for long lists. */
+.wn-find{list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(8,auto);
+  gap:1.5vmin 7vmin;font-family:var(--serif);font-size:clamp(1.5rem,3.5vmin,2.9rem);line-height:1.2}
+.wn-find i{display:inline-block;width:2.2em;font-style:normal;font-weight:700;color:var(--gold);font-family:var(--sans)}
+.where.wn-tight{gap:0 6vmin;font-size:clamp(1.3rem,2.8vmin,2.3rem)}
+.where.wn-tight div{padding:1.1vmin 0}
+.where.wn-tight b{font-size:clamp(1.5rem,3.3vmin,2.7rem)}

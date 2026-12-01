@@ -7,7 +7,8 @@
    again, and so on. That is the memorial deck's rhythm: the room always comes
    back to "you are here", and everything else is a visit.
 
-     ?seconds=14   dwell for the other slides (welcome gets seconds × 1.4)
+     ?seconds=14   dwell for the other slides (welcome gets seconds × 1.4);
+                   a page can set its own default with window.DECK_SECONDS
      ?speed=5      time warp — divides every dwell, for reviewing
      ?order=seq    play in order instead of random, for proofreading
      ?start=N      begin on slide N (proofing screenshots)
@@ -17,7 +18,7 @@
 (function(){
   var Q = new URLSearchParams(location.search);
   var SPEED = Math.max(0.1, parseFloat(Q.get('speed')) || 1);
-  var SECONDS = (parseFloat(Q.get('seconds')) || 14) / SPEED;
+  var SECONDS = (parseFloat(Q.get('seconds')) || window.DECK_SECONDS || 14) / SPEED;
   var SEQ = Q.get('order') === 'seq' || window.DECK_ORDER === 'seq';   // a page can ask for in-order play
   var slides = window.SLIDES || [];
   var deck = document.querySelector('.deck'), bar = document.getElementById('bar');
