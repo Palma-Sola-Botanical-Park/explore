@@ -264,3 +264,9 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:1vmin;backg
 #slide-welcome{justify-content:center;gap:7vmin}
 #slide-welcome .copy{flex:0 1 auto}
 #slide-welcome .poster{height:80vmin}
+
+/* One framed snapshot on a slide with room for it (2026-12-01). The photos are small squares, so the
+   frame stays under about 500 px on a 1080p TV. */
+.wn-snap{flex:0 0 auto;width:46vmin;height:46vmin;padding:1.2vmin 1.2vmin 1.2vmin;background:var(--paper);border-radius:.5vmin;
+  box-shadow:0 1.4vmin 4vmin rgba(0,0,0,.5);transform:rotate(var(--tilt,0deg));margin-right:4vmin}
+.wn-snap img{width:100%;height:100%;object-fit:cover;display:block;background:#2a1b12}
