@@ -612,6 +612,10 @@ function build(){
       var lean = OW ? .42 * clamp((.84 - kk) / .1, 0, 1) : .42;        // on its own path the tour stops leaning inward for the run up the middle
       var aim = [lerp(ah[0], OB.cx, lean), lerp(ah[1], OB.cy, lean)];     // ahead, leaning in toward the middle of the park
       var fly = { cx: pp[0], cy: pp[1], w: OB.w, tilt: 58, b: opt.follow ? (OBB ? orbB(kk) : bearing(pp, aim)) : 0, fx: .62, fy: .62 };
+      // On the run up the middle the camera's own spot slides down the screen (and the view widens a little), so
+      // the north of the park fills the frame when it stops, not the empty lawn behind it (Randy 2026-12-02: "so
+      // much of the bottom of the screen has nothing going on but so much is crammed at the top").
+      if (OW){ var dn = ease((kk - .72) / .28); fly.fy = lerp(.62, .84, dn); fly.w = OB.w * lerp(1, 1.12, dn); }
       if (t > tOrb && tUp){
         var flat = { cx: OB.cx, cy: OB.cy, w: OB.rise.w, tilt: 0, b: 0, fx: .6, fy: .54 };
         return mix(fly, flat, ease((t - tOrb) / tUp));
