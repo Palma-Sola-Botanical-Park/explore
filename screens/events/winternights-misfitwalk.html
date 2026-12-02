@@ -9,7 +9,7 @@
     html,body{height:100%;overflow:hidden;background:#ece9df}
     svg{width:100%;height:100%;display:block}
     .base .pm-labels,.base .furn,.base .scale,.base .lbl-furn{display:none}
-    .under{fill:none;stroke:#fff;opacity:.95;stroke-width:7.3;stroke-linecap:round;stroke-linejoin:round}
+    .under{fill:none;stroke:#f7f2e6;opacity:.97;stroke-width:7.3;stroke-linecap:round;stroke-linejoin:round}
     .line{fill:none;stroke:#b3262e;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;
       stroke-dasharray:1;stroke-dashoffset:1;animation:draw 5s ease-in-out infinite}
     @keyframes draw{0%{stroke-dashoffset:1}8%{stroke-dashoffset:1}62%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
@@ -18,7 +18,10 @@
     .here rect{fill:#1a3a1f} .here .pl-t{fill:#fff}
     .dest rect{fill:#b3262e;stroke:#fff;stroke-width:0.8} .dest .pl-t{fill:#fff6e4}
     .pl-t{font-family:'Source Sans 3',sans-serif;font-weight:700;text-anchor:middle;letter-spacing:.04em}
-    .spot{fill:#b3262e;stroke:#fff;stroke-width:1.1}
+    .spot{fill:#b3262e;stroke:#fff;paint-order:stroke;}
+.spot.here{fill:#f7f2e6;stroke:#1a3a1f;stroke-width:2.5}
+.spotnum{font-family:'Source Sans 3',sans-serif;font-weight:700;fill:#fff;text-anchor:middle}
+.spot.dummy{fill:#b3262e;stroke:#fff;stroke-width:1.1}
     @media (prefers-reduced-motion:reduce){.line{animation:none;stroke-dashoffset:0}.dest{animation:none;opacity:1}}
     </style></head><body>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="591 284 282 282" preserveAspectRatio="xMidYMid slice">
@@ -188,7 +191,7 @@
 </g>
 </g>
     <path class="under" d="M799.5 412.3 L794.4 408.8 L787.5 407.5 L780.7 406.2 L773.5 405.2 L766.3 404.3 L759.0 403.4 L751.6 402.5 L744.3 401.6 L737.0 401.1 L729.7 400.9 L722.6 401.3 L715.8 402.5 L709.4 404.5 L703.3 407.0 L697.7 409.9 L692.5 412.8 L687.6 415.2 L683.0 416.6 L678.6 416.6 L674.6 415.1 L670.9 412.1 L667.6 407.9 L664.8 402.9 L662.6 397.2 L660.8 391.2 L659.4 385.1 L658.4 378.9 L657.6 372.7 L657.0 366.4 L656.4 360.1 L655.9 353.7 L655.4 347.3 L655.2 344.1"/><path class="line" pathLength="1" d="M799.5 412.3 L794.4 408.8 L787.5 407.5 L780.7 406.2 L773.5 405.2 L766.3 404.3 L759.0 403.4 L751.6 402.5 L744.3 401.6 L737.0 401.1 L729.7 400.9 L722.6 401.3 L715.8 402.5 L709.4 404.5 L703.3 407.0 L697.7 409.9 L692.5 412.8 L687.6 415.2 L683.0 416.6 L678.6 416.6 L674.6 415.1 L670.9 412.1 L667.6 407.9 L664.8 402.9 L662.6 397.2 L660.8 391.2 L659.4 385.1 L658.4 378.9 L657.6 372.7 L657.0 366.4 L656.4 360.1 L655.9 353.7 L655.4 347.3 L655.2 344.1"/>
-    <circle class="spot" cx="809.4" cy="505.3" r="4.5"/><circle class="spot" cx="655.2" cy="344.1" r="4.5"/>
+    <circle class="spot here" cx="809.4" cy="505.3" r="5.4"/><circle class="spot" cx="655.2" cy="344.1" r="7.6"/><text class="spotnum" x="655.2" y="347.6" font-size="9.6">1</text>
     <g class="here"><rect x="770.5" y="514.3" width="77.9" height="28.8" rx="2.8"/><text x="809.4" y="525.6" font-size="9.9" class="pl-t">YOU ARE HERE</text><text x="809.4" y="537.7" font-size="9.9" class="pl-t">Galleria</text></g>
     <g class="dest"><rect x="619.2" y="306.3" width="72.1" height="28.8" rx="2.8"/><text x="655.2" y="317.6" font-size="9.9" class="pl-t">Misfit Toys</text><text x="655.2" y="329.7" font-size="9.9" class="pl-t">entrance</text></g>
     </svg>

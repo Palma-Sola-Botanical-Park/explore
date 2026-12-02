@@ -83,16 +83,16 @@ window.SLIDES = [
   /* The tree contest, with a small map on the right: winternights-treewalk.html (GENERATED) draws
      a red line from the Galleria to the Pavilion, over and over. */
   { id: 'decorated', html:
-    '<div class="copy"><div class="label">Christmas Tree Decoration Contest</div><h2>Who decorated<br><em>that one?</em></h2><div class="rule"></div><div class="body">Local families, groups and businesses each dressed a tree. They are in the Pavilion: follow the red line. <span class="todo">[How the voting or judging works, if there is one this year.]</span></div></div><div class="photo-col wn-walk"><iframe src="winternights-treewalk.html?v=20261201c" title="The walk from the Galleria to the tree contest in the Pavilion" tabindex="-1"></iframe></div>' },
+    '<div class="copy"><div class="label">Christmas Tree Decoration Contest</div><h2>Who decorated<br><em>that one?</em></h2><div class="rule"></div><div class="body">Local families, groups and businesses each dressed a tree. They are in the Pavilion: follow the red line. <span class="todo">[How the voting or judging works, if there is one this year.]</span></div></div><div class="photo-col wn-walk"><iframe src="winternights-treewalk.html?v=20261201r" title="The walk from the Galleria to the tree contest in the Pavilion" tabindex="-1"></iframe></div>' },
   /* From the newsletter (2026-12-01): its numbered map, the music line-up, the food and the gift
      market. 'map' is winternights-map.html, a GENERATED page: the park map with a
      numbered dot per attraction and the list beside it; numbers match the printed map. */
   /* Two more highlighted attractions, same pattern as the tree contest: words on the left, a small
      GENERATED walking map on the right (winternights-misfitwalk.html, winternights-fairywalk.html). */
   { id: 'misfit', html:
-    '<div class="copy"><div class="label">Island of Misfit Toys</div><h2>Where the misfit toys<br><em>are waiting.</em></h2><div class="rule"></div><div class="body">Step into the old TV special: a world of white and blue ice, the Abominable Snowman, Clarice, and every toy nobody wanted. Out the front stairs, turn left toward Front Pond: the entrance is on your right.</div></div><div class="photo-col wn-walk"><iframe src="winternights-misfitwalk.html?v=20261201d" title="The walk from the Galleria to the Island of Misfit Toys" tabindex="-1"></iframe></div>' },
+    '<div class="copy"><div class="label">Island of Misfit Toys</div><h2>Where the misfit toys<br><em>are waiting.</em></h2><div class="rule"></div><div class="body">Step into the old TV special: a world of white and blue ice, the Abominable Snowman, Clarice, and every toy nobody wanted. Out the front stairs, turn left toward Front Pond: the entrance is on your right.</div></div><div class="photo-col wn-walk"><iframe src="winternights-misfitwalk.html?v=20261201r" title="The walk from the Galleria to the Island of Misfit Toys" tabindex="-1"></iframe></div>' },
   { id: 'fairy', html:
-    '<div class="copy"><div class="label">Fairy Garden</div><h2>Look down.<br><em>Somebody small lives here.</em></h2><div class="rule"></div><div class="body">Beside the Office: follow the red line. <span class="todo">[One line on what to look for.]</span></div></div><div class="photo-col wn-walk"><iframe src="winternights-fairywalk.html?v=20261201c" title="The walk from the Galleria to the Fairy Garden" tabindex="-1"></iframe></div>' },
+    '<div class="copy"><div class="label">Fairy Garden</div><h2>Look down.<br><em>Somebody small lives here.</em></h2><div class="rule"></div><div class="body">Beside the Office: follow the red line. <span class="todo">[One line on what to look for.]</span></div></div><div class="photo-col wn-walk"><iframe src="winternights-fairywalk.html?v=20261201r" title="The walk from the Galleria to the Fairy Garden" tabindex="-1"></iframe></div>' },
   /* The Luminary Walk (new this year): a slow, scenic flyover. data-speed keeps it slow even while
      the rest of the deck is sped up; the camera faces back across Big Pond to the park the whole way. */
   { id: 'fly-luminary', seconds: 25, html: '<iframe class="wn-fly" data-trip="luminary" data-speed="1.3" title="The Luminary Walk, looking back across the pond" tabindex="-1"></iframe>' },
@@ -101,7 +101,7 @@ window.SLIDES = [
      does, so check them the week of the event. data-count is what the big number counts up to. */
   { id: 'numbers', seconds: 8, html:
     '<div class="wn-ask wn-numbers"><div class="label">Winter Nights by the numbers</div><h1><span id="wnCount" data-count="95182">95,182</span><em>lights</em></h1><div class="wn-stats"><div><b>16</b><span>attractions</span></div><div><b>108</b><span>displays</span></div><div><b>&frac12; mile +</b><span>of extension cord</span></div></div><div class="sub">Most of it hung by volunteers.</div></div>' },
-  { id: 'map', seconds: 9, html: '<iframe class="wn-map" src="winternights-map.html?v=20261201c" title="Map of the sixteen attractions" tabindex="-1"></iframe>' },
+  { id: 'map', seconds: 9, html: '<iframe class="wn-map" src="winternights-map.html?v=20261201r" title="Map of the sixteen attractions" tabindex="-1"></iframe>' },
   { id: 'toys', html:
     '<div class="gifttag"><div class="label">Toys for Tots</div><h2>Bring a toy,<br><em>make a kid\'s December.</em></h2><div class="rule"></div><div class="body">New, unwrapped toys are being collected all four nights for Toys for Tots. The drop box is <span class="todo" style="color:var(--cranberry)">[location]</span>.</div></div><div class="wn-snap" style="--tilt:-2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000050/v1/web.jpg" alt="Santa and Mrs. Claus under the Winter Nights sign"></div>' },
   { id: 'ask-add', html:
@@ -159,7 +159,7 @@ window.SLIDES = [
       var on = slide.classList.contains('on');
       if (on && !was){
         clearTimeout(off);
-        f.src = 'winternights-flyover.html?v=20261201g&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + ((parseFloat(f.dataset.speed) || 2.6) * (parseFloat(speed) || 1));
+        f.src = 'winternights-flyover.html?v=20261201r&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + ((parseFloat(f.dataset.speed) || 2.6) * (parseFloat(speed) || 1));
       }
       if (!on && was) off = setTimeout(function(){ f.removeAttribute('src'); }, 2000);
       was = on;
