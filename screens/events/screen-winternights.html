@@ -110,7 +110,7 @@ window.SLIDES = [
     '<div class="wn-ask"><div class="label">This screen is a draft</div><h1>What would you<br><em>change?</em></h1><div class="sub">A slide that is wrong, dull, or hard to read from where you are standing. Tell Randy.</div></div>' },
   /* The Luminary Walk (new this year): a slow, scenic flyover. data-speed keeps it slow even while
      the rest of the deck is sped up; the camera faces back across Big Pond to the park the whole way. */
-  { id: 'fly-luminary', seconds: 25, html: '<iframe class="wn-fly" data-trip="luminary" data-speed="1.3" title="The Luminary Walk, looking back across the pond" tabindex="-1"></iframe>' },
+  { id: 'fly-luminary', seconds: 28, html: '<iframe class="wn-fly" data-trip="luminary" data-speed="1.3" title="The Luminary Walk, looking back across the pond" tabindex="-1"></iframe>' },
   { id: 'map', seconds: 9, html: '<iframe class="wn-map" src="winternights-map.html?v=20261201x" title="Map of the sixteen attractions" tabindex="-1"></iframe>' },
   { id: 'ask-add', html:
     '<div class="wn-ask"><div class="label">This screen is a draft</div><h1>What is<br><em>missing?</em></h1><div class="sub">What should a visitor learn from this screen on a Winter Night? Tell Randy what slide to add.</div></div>' },
@@ -167,7 +167,7 @@ window.SLIDES = [
       var on = slide.classList.contains('on');
       if (on && !was){
         clearTimeout(off);
-        f.src = 'winternights-flyover.html?v=20261201w&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + ((parseFloat(f.dataset.speed) || 2.6) * (parseFloat(speed) || 1));
+        f.src = 'winternights-flyover.html?v=20261201y&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + ((parseFloat(f.dataset.speed) || 2.6) * (parseFloat(speed) || 1));
       }
       if (!on && was) off = setTimeout(function(){ f.removeAttribute('src'); }, 2000);
       was = on;
