@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../../images/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="event-deck.css">
-<link rel="stylesheet" href="event-winternights.css?v=20261201o">
+<link rel="stylesheet" href="event-winternights.css?v=20261201p">
 <!-- In-event deck for Winter Nights. Redesigned 2026-09-25 from Bev's actual
      flyer (winternights.jpg — NOT the -2/-3 files, which are AI mockups and
      must never be shown as real park photography). A gift-tag treatment for
@@ -39,39 +39,47 @@
 <div class="deck"></div>
 <div id="bar"></div>
 <script>
+window.DECK_ORDER = 'seq';     // play every slide in the order below, then start again (2026-12-01). Without this the deck
+                               // shows the welcome, then ONE other slide at random, so a visitor could wait a long time for the music.
 window.DECK_SECONDS = 4.5;   // SPED UP for the feedback round (Randy 2026-12-01, "x2"): was 9. For the event itself put this back to 9 or more,
                              // halve the flyover speed below (2.6 to 1.3), and double the two fly-* seconds. The welcome gets 1.4 times this.
 window.SLIDES = [
+  /* RUNNING ORDER (2026-12-01): what a visitor needs comes first, in this order: welcome, the market
+     in this room, tonight's music, a walk, food, the donation ask, then the other attractions, the
+     numbers, the map and the toy drive. The feedback asks (ask-*) are spread through it. The trials
+     and the two unapproved ideas are at the end. Reorder by moving whole entries. */
   { id: 'welcome', html:
-    '<div class="copy"><div class="wn-script">Palma Sola Botanical Park&rsquo;s</div><div class="wn-word">Winter Nights<em>under the Lights</em></div><ul class="lines" style="margin-top:3vmin"><li>Lights, music, food and a gift market, all four nights.</li><li>Free admission. Donations keep the park open all year.</li><li>Four nights only, Thursday to Sunday.</li></ul></div><div class="poster"><img src="../../images/events/winternights.jpg" alt="Winter Nights under the Lights poster"></div>' },
-  { id: 'welcome-marquee', html:
-    '<div class="wn-marquee"><div class="trial-tag">Trial 4 &middot; Marquee, on red</div><h1>Winter Nights<br>Under the<br>Lights</h1><div class="sub2">Palma Sola Botanical Park</div><ul class="lines" style="margin-top:4vmin;max-width:60vmin"><li>Lights, music, food and a gift market, all four nights.</li><li>Free admission. Four nights only, Thursday to Sunday.</li></ul></div><div class="wn-snap" style="--tilt:2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000078/v1/web.jpg" alt="The Grinch on a bench among the lights"></div>' },
-  { id: 'welcome-frame', html:
-    '<svg class="garland" viewBox="0 0 600 60" fill="none"><path d="M10 10 Q150 55 300 15 T590 20" stroke="#3a2320" stroke-width="1.5" opacity=".6"/>'
-    + '<circle cx="40" cy="18" r="6" fill="#e0413a"/><circle cx="100" cy="34" r="6" fill="#f0c14b"/><circle cx="160" cy="44" r="6" fill="#3fae4c"/><circle cx="220" cy="38" r="6" fill="#e0413a"/><circle cx="280" cy="20" r="6" fill="#f0c14b"/><circle cx="340" cy="16" r="6" fill="#3fae4c"/><circle cx="400" cy="24" r="6" fill="#e0413a"/><circle cx="460" cy="36" r="6" fill="#f0c14b"/><circle cx="520" cy="30" r="6" fill="#3fae4c"/><circle cx="570" cy="20" r="6" fill="#e0413a"/></svg>'
-    + '<div class="copy"><div class="trial-tag">Trial 5 &middot; Strung garland, on red</div><div class="wn-script">Palma Sola Botanical Park&rsquo;s</div><div class="wn-word">Winter Nights<em>under the Lights</em></div><ul class="lines" style="margin-top:3vmin"><li>Lights, music, food and a gift market, all four nights.</li><li>Free admission. Donations keep the park open all year.</li></ul></div><div class="wn-snap" style="--tilt:-2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000051/v1/web.jpg" alt="Two volunteers beside a lit Christmas tree"></div>' },
-  /* The two asks (2026-12-01): the deck is a draft and we are collecting ideas. Delete both,
-     and the .wn-draft line above, when the asking is over. */
-  { id: 'ask-change', html:
-    '<div class="wn-ask"><div class="label">This screen is a draft</div><h1>What would you<br><em>change?</em></h1><div class="sub">A slide that is wrong, dull, or hard to read from where you are standing. Tell Randy.</div></div>' },
-  { id: 'ask-add', html:
-    '<div class="wn-ask"><div class="label">This screen is a draft</div><h1>What is<br><em>missing?</em></h1><div class="sub">What should a visitor learn from this screen on a Winter Night? Tell Randy what slide to add.</div></div>' },
+    '<div class="copy"><div class="wn-script">Palma Sola Botanical Park&rsquo;s</div><div class="wn-word">Winter Nights<em>under the Lights</em></div><ul class="lines" style="margin-top:3vmin"><li>Gift Market here. Live music just outside.</li><li>Free admission. Members and donors keep us open.</li></ul></div><div class="poster"><img src="../../images/events/winternights.jpg" alt="Winter Nights under the Lights poster"></div>' },
   { id: 'ask-colors', seconds: 7, html:
     '<div class="wn-ask"><div class="label">This screen is a draft</div><h1>Which look<br><em>do you like?</em></h1><div class="wn-chips"><span style="background:linear-gradient(120deg,#5a1f26 30%,#24503a)">Wine &amp; Pine</span><span style="background:#9b2a30">Candy Glitz</span><span style="background:#146b45">Emerald Sparkle</span><span style="background:#24509c">Midnight Sapphire</span><span style="background:#1f7a72">Frosted Spruce</span><span style="background:#7d2f6e">Sugar Plum</span></div><div class="sub">Each slide wears one of these six; its name is in the bottom-left corner. Tell Randy your favorite.</div></div>' },
-  /* Lights by the numbers (2026-12-01). The figures are the holiday lights plan's own totals as of
-     2026-11-30 (95,182 lights, 108 displays, 3,401 feet of extension cord; the 16 attractions are the newsletter map's); they move as the plan
-     does, so check them the week of the event. data-count is what the big number counts up to. */
-  { id: 'numbers', seconds: 8, html:
-    '<div class="wn-ask wn-numbers"><div class="label">Winter Nights by the numbers</div><h1><span id="wnCount" data-count="95182">95,182</span><em>lights</em></h1><div class="wn-stats"><div><b>16</b><span>attractions</span></div><div><b>108</b><span>displays</span></div><div><b>&frac12; mile +</b><span>of extension cord</span></div></div><div class="sub">Most of it hung by volunteers.</div></div>' },
+  { id: 'market', html:
+    '<div class="copy"><div class="label">Holiday Gift Market &middot; in the Galleria</div><div class="where wn-tight"><div><b>Jeanne Brantley Silversmith</b><span>Hand-forged sterling silver jewelry</span></div><div><b>Valley Fudge</b><span>Fudge, in a lot of flavors</span></div><div><b>Lady Lotus by Lesley</b><span>Gold-plated jewelry, handbags</span></div><div><b>Picofsky Hoffman Studios</b><span>Original artwork, prints, cards, books</span></div><div><b>The Licorice Guy</b><span>Old-fashioned licorice</span></div><div><b>Two Chubby Seacows</b><span>Finger puppets, ornaments, Christmas trees</span></div><div><b>Palma Sola Botanical Park Gift Shop</b><span>Plant books, gardening gifts, mugs, hats</span></div></div></div>' },
+  /* Live music: all four nights are listed, and TONIGHT's is ringed in gold with a "Tonight!" tag
+     (the script at the bottom reads the date: December 17 to 20, 2026). On any other day it rings a
+     different night each time the slide comes up and says so in the small sample line, so the effect
+     can be seen before the event. */
+  { id: 'music', seconds: 7, html:
+    '<div class="copy"><div class="label">Live holiday music &middot; on the Galleria deck, just outside this room</div><div class="where wn-music"><div data-night="17"><b>Thursday</b><span>7:00&ndash;7:45 &middot; Sts. Peter &amp; Paul Catholic Church, sing-along</span></div><div data-night="18"><b>Friday</b><span>6:00&ndash;7:00 &middot; Trinity United Methodist Church handbell choir<br>7:45&ndash;9:00 &middot; Saint Stephen&rsquo;s Episcopal School student choir</span></div><div data-night="19"><b>Saturday</b><span>6:00&ndash;7:00 &middot; First Baptist Church of Palmetto, Joyful Sound Choir<br>7:45&ndash;8:15 &middot; Chorus of the Keys, men&rsquo;s a cappella</span></div><div data-night="20"><b>Sunday</b><span>6:00&ndash;8:45 &middot; Aloha Ukelele, a large ukulele group</span></div></div><div class="wn-sample" id="wnMusicNote"></div></div>' },
   /* The walk to an attraction, flown over the park map (added 2026-12-01). Each plays
      winternights-flyover.html, a GENERATED page, inside the slide; the script at the bottom of
      this file starts it when the slide comes up. seconds = the length of that walk plus a beat
      (this deck asks the flyover page for 2.6 times its own pace while it is the sped-up draft). */
   { id: 'fly-whoville', seconds: 8, html: '<iframe class="wn-fly" data-trip="whoville" title="The walk to Whoville" tabindex="-1"></iframe>' },
+  { id: 'food', html:
+    '<div class="copy"><div class="label">Hungry? &middot; all four nights</div><div class="where wn-tight"><div><b>Gumbozilla</b><span>Seafood gumbo, grouper tacos</span></div><div><b>Bradentrucky</b><span>Fried chicken, salads, wings</span></div><div><b>Midnight Floridita</b><span>Street tacos, Cubans</span></div><div><b>Down the Barrel Pizza</b><span>Pizza, mozzarella sticks</span></div><div><b>Dad&rsquo;s Kettle Corn</b><span>Kettle, caramel, cheddar popcorn</span></div><div><b>Coastal Coffee House</b><span>Lattes, hot chocolate</span></div><div><b>Sweet Treats</b><span>Cookies and cakes, at our concession window</span></div><div><b>Gold Coast Eagle</b><span>Beer, wine, seltzers, holiday cocktails</span></div></div></div>' },
+  /* THE DONATION SLIDE, rebuilt 2026-12-01 after the outside review: large QR codes with plain labels,
+     no photo beside them, a still background, and a longer hold (9 s in the sped-up draft: make it 18
+     at event pace) so there is time to raise a phone.
+     Photos (2026-12-01): any slide with empty space gets ONE Winter Nights photo from past years
+     (class wn-snap), out of the park media library (data/sources/media_library.json, all marked
+     public). They are 414 px squares, so they are shown as small framed snapshots, never full screen. */
+  { id: 'support', seconds: 9, html:
+    '<div class="copy"><div class="label">Free to visit. Supported by you.</div><h2>The lights are free.<br><em>You keep us growing.</em></h2><div class="rule"></div><div class="body">We receive no government funding. Gifts and memberships keep us open all year.</div><div class="wn-thanks">Thank you to our volunteers.</div></div><div class="wn-give"><div class="qr-card first"><img src="../../images/qr-donate-onetime.png" alt="QR code for a one-time donation"><div class="qr-label">Scan to give once</div></div><div class="qr-card"><img src="../../images/qr-membership.png" alt="QR code to join as a member"><div class="qr-label">Scan to become a member</div></div></div>' },
+  /* The two asks (2026-12-01): the deck is a draft and we are collecting ideas. Delete both,
+     and the .wn-draft line above, when the asking is over. */
+  { id: 'ask-change', html:
+    '<div class="wn-ask"><div class="label">This screen is a draft</div><h1>What would you<br><em>change?</em></h1><div class="sub">A slide that is wrong, dull, or hard to read from where you are standing. Tell Randy.</div></div>' },
   { id: 'fly-santa', seconds: 7.5, html: '<iframe class="wn-fly" data-trip="santa" title="The walk to Santa\'s Workshop" tabindex="-1"></iframe>' },
-  /* The Luminary Walk (new this year): a slow, scenic flyover. data-speed keeps it slow even while
-     the rest of the deck is sped up; the camera faces back across Big Pond to the park the whole way. */
-  { id: 'fly-luminary', seconds: 25, html: '<iframe class="wn-fly" data-trip="luminary" data-speed="1.3" title="The Luminary Walk, looking back across the pond" tabindex="-1"></iframe>' },
   /* The tree contest, with a small map on the right: winternights-treewalk.html (GENERATED) draws
      a red line from the Galleria to the Pavilion, over and over. */
   { id: 'decorated', html:
@@ -85,17 +93,25 @@ window.SLIDES = [
     '<div class="copy"><div class="label">Island of Misfit Toys</div><h2>Where the misfit toys<br><em>are waiting.</em></h2><div class="rule"></div><div class="body">Step into the old TV special: a world of white and blue ice, the Abominable Snowman, Clarice, and every toy nobody wanted. Out the front stairs, turn left toward Front Pond: the entrance is on your right.</div></div><div class="photo-col wn-walk"><iframe src="winternights-misfitwalk.html?v=20261201d" title="The walk from the Galleria to the Island of Misfit Toys" tabindex="-1"></iframe></div>' },
   { id: 'fairy', html:
     '<div class="copy"><div class="label">Fairy Garden</div><h2>Look down.<br><em>Somebody small lives here.</em></h2><div class="rule"></div><div class="body">Beside the Office: follow the red line. <span class="todo">[One line on what to look for.]</span></div></div><div class="photo-col wn-walk"><iframe src="winternights-fairywalk.html?v=20261201c" title="The walk from the Galleria to the Fairy Garden" tabindex="-1"></iframe></div>' },
+  /* The Luminary Walk (new this year): a slow, scenic flyover. data-speed keeps it slow even while
+     the rest of the deck is sped up; the camera faces back across Big Pond to the park the whole way. */
+  { id: 'fly-luminary', seconds: 25, html: '<iframe class="wn-fly" data-trip="luminary" data-speed="1.3" title="The Luminary Walk, looking back across the pond" tabindex="-1"></iframe>' },
+  /* Lights by the numbers (2026-12-01). The figures are the holiday lights plan's own totals as of
+     2026-11-30 (95,182 lights, 108 displays, 3,401 feet of extension cord; the 16 attractions are the newsletter map's); they move as the plan
+     does, so check them the week of the event. data-count is what the big number counts up to. */
+  { id: 'numbers', seconds: 8, html:
+    '<div class="wn-ask wn-numbers"><div class="label">Winter Nights by the numbers</div><h1><span id="wnCount" data-count="95182">95,182</span><em>lights</em></h1><div class="wn-stats"><div><b>16</b><span>attractions</span></div><div><b>108</b><span>displays</span></div><div><b>&frac12; mile +</b><span>of extension cord</span></div></div><div class="sub">Most of it hung by volunteers.</div></div>' },
   { id: 'map', seconds: 9, html: '<iframe class="wn-map" src="winternights-map.html?v=20261201c" title="Map of the sixteen attractions" tabindex="-1"></iframe>' },
-  /* Live music: all four nights are listed, and TONIGHT's is ringed in gold with a "Tonight!" tag
-     (the script at the bottom reads the date: December 17 to 20, 2026). On any other day it rings a
-     different night each time the slide comes up and says so in the small sample line, so the effect
-     can be seen before the event. */
-  { id: 'music', seconds: 7, html:
-    '<div class="copy"><div class="label">Live holiday music &middot; on the Galleria deck, just outside this room</div><div class="where wn-music"><div data-night="17"><b>Thursday</b><span>7:00 &middot; Sts. Peter &amp; Paul Catholic Church, sing-along</span></div><div data-night="18"><b>Friday</b><span>6:00 &middot; Trinity United Methodist Church handbell choir<br>7:45 &middot; Saint Stephen&rsquo;s Episcopal School student choir</span></div><div data-night="19"><b>Saturday</b><span>6:00 &middot; First Baptist Church of Palmetto, Joyful Sound Choir<br>7:45 &middot; Chorus of the Keys, men&rsquo;s a cappella</span></div><div data-night="20"><b>Sunday</b><span>6:00 &middot; Aloha Ukelele, a very large ukulele group</span></div></div><div class="wn-sample" id="wnMusicNote"></div></div>' },
-  { id: 'food', html:
-    '<div class="copy"><div class="label">Hungry? &middot; all four nights</div><div class="where wn-tight"><div><b>Gumbozilla</b><span>Seafood gumbo, grouper tacos</span></div><div><b>Bradentrucky</b><span>Fried chicken, salads, wings</span></div><div><b>Midnight Floridita</b><span>Street tacos, Cubans</span></div><div><b>Down the Barrel Pizza</b><span>Pizza, mozzarella sticks</span></div><div><b>Dad&rsquo;s Kettle Corn</b><span>Kettle, caramel and cheddar popcorn</span></div><div><b>Coastal Coffee House</b><span>Lattes, hot chocolate</span></div><div><b>Sweet Treats</b><span>Home-baked cookies and cakes, at the park&rsquo;s concession window</span></div><div><b>Gold Coast Eagle</b><span>Beer, wine, seltzers, holiday cocktails</span></div></div></div>' },
-  { id: 'market', html:
-    '<div class="copy"><div class="label">Holiday Gift Market &middot; in the Galleria</div><div class="where wn-tight"><div><b>Jeanne Brantley Silversmith</b><span>Hand-forged sterling silver jewelry</span></div><div><b>Valley Fudge</b><span>Fudge, in a lot of flavors</span></div><div><b>Lady Lotus by Lesley</b><span>Gold-plated jewelry, handbags</span></div><div><b>Picofsky Hoffman Studios</b><span>Original artwork, prints, cards, books</span></div><div><b>The Licorice Guy</b><span>Old-fashioned licorice</span></div><div><b>Two Chubby Seacows</b><span>Finger puppets, ornaments, little trees</span></div><div><b>Our own Gift Shop</b><span>Plant books, gardening gifts, mugs, hats</span></div></div></div>' },
+  { id: 'toys', html:
+    '<div class="gifttag"><div class="label">Toys for Tots</div><h2>Bring a toy,<br><em>make a kid\'s December.</em></h2><div class="rule"></div><div class="body">New, unwrapped toys are being collected all four nights for Toys for Tots. The drop box is <span class="todo" style="color:var(--cranberry)">[location]</span>.</div></div><div class="wn-snap" style="--tilt:-2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000050/v1/web.jpg" alt="Santa and Mrs. Claus under the Winter Nights sign"></div>' },
+  { id: 'ask-add', html:
+    '<div class="wn-ask"><div class="label">This screen is a draft</div><h1>What is<br><em>missing?</em></h1><div class="sub">What should a visitor learn from this screen on a Winter Night? Tell Randy what slide to add.</div></div>' },
+  { id: 'welcome-marquee', html:
+    '<div class="wn-marquee"><div class="trial-tag">Trial 4 &middot; Marquee, on red</div><h1>Winter Nights<br>Under the<br>Lights</h1><div class="sub2">Palma Sola Botanical Park</div><ul class="lines" style="margin-top:4vmin;max-width:60vmin"><li>Gift Market here. Live music just outside.</li><li>Free admission. Members and donors keep us open.</li></ul></div><div class="wn-snap" style="--tilt:2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000078/v1/web.jpg" alt="The Grinch on a bench among the lights"></div>' },
+  { id: 'welcome-frame', html:
+    '<svg class="garland" viewBox="0 0 600 60" fill="none"><path d="M10 10 Q150 55 300 15 T590 20" stroke="#3a2320" stroke-width="1.5" opacity=".6"/>'
+    + '<circle cx="40" cy="18" r="6" fill="#e0413a"/><circle cx="100" cy="34" r="6" fill="#f0c14b"/><circle cx="160" cy="44" r="6" fill="#3fae4c"/><circle cx="220" cy="38" r="6" fill="#e0413a"/><circle cx="280" cy="20" r="6" fill="#f0c14b"/><circle cx="340" cy="16" r="6" fill="#3fae4c"/><circle cx="400" cy="24" r="6" fill="#e0413a"/><circle cx="460" cy="36" r="6" fill="#f0c14b"/><circle cx="520" cy="30" r="6" fill="#3fae4c"/><circle cx="570" cy="20" r="6" fill="#e0413a"/></svg>'
+    + '<div class="copy"><div class="trial-tag">Trial 5 &middot; Strung garland, on red</div><div class="wn-script">Palma Sola Botanical Park&rsquo;s</div><div class="wn-word">Winter Nights<em>under the Lights</em></div><ul class="lines" style="margin-top:3vmin"><li>Gift Market here. Live music just outside.</li><li>Free admission. Members and donors keep us open.</li></ul></div><div class="wn-snap" style="--tilt:-2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000051/v1/web.jpg" alt="Two volunteers beside a lit Christmas tree"></div>' },
   /* PLACEHOLDERS (Randy 2026-12-01). 'crew': the two committees side by side; each frame shows the
      nice group shot, then fades to the silly one (the fade restarts each time the slide comes up).
      When the photos exist, replace each <div class="ph a"> / <div class="ph b"> with
@@ -105,13 +121,6 @@ window.SLIDES = [
     '<div class="wn-crew"><div class="wn-idea">Idea &middot; waiting on a decision to try it</div><div class="label">Idea: a photo of each committee, having fun</div><div class="wn-teams"><figure class="wn-team"><div class="wn-pair"><div class="ph a"><b>Photo 1</b>Everyone smiling nicely</div><div class="ph b"><b>Photo 2</b>Same people, same spot, being silly</div></div><figcaption>Events Committee</figcaption></figure><figure class="wn-team"><div class="wn-pair"><div class="ph a"><b>Photo 1</b>Everyone smiling nicely</div><div class="ph b"><b>Photo 2</b>Same people, same spot, being silly</div></div><figcaption>Lights Committee</figcaption></figure></div><div class="sub">We had a good time doing this.</div></div>' },
   { id: 'sponsors', html:
     '<div class="wn-crew"><div class="wn-idea">Idea &middot; waiting on a decision to try it</div><div class="label">Idea: a thank-you to our sponsors</div><h2>Our sponsors keep<br><em>Winter Nights free.</em></h2><div class="wn-sponsors"><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div></div></div>' },
-  { id: 'toys', html:
-    '<div class="gifttag"><div class="label">Toys for Tots</div><h2>Bring a toy,<br><em>make a kid\'s December.</em></h2><div class="rule"></div><div class="body">New, unwrapped toys are being collected all four nights for Toys for Tots. The drop box is <span class="todo" style="color:var(--cranberry)">[location]</span>.</div></div><div class="wn-snap" style="--tilt:-2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000050/v1/web.jpg" alt="Santa and Mrs. Claus under the Winter Nights sign"></div>' },
-  /* Photos (2026-12-01): any slide with empty space gets ONE Winter Nights photo from past years
-     (class wn-snap), out of the park media library (data/sources/media_library.json, all marked
-     public). They are 414 px squares, so they are shown as small framed snapshots, never full screen. */
-  { id: 'support', html:
-    '<div class="copy"><div class="label">Free to visit, funded by you</div><h2>The lights are free.<br><em>The park runs on you.</em></h2><div class="rule"></div><div class="body">No entrance fee, no government money. Members and donors keep this park open every day of the year, lights or no lights.</div><div class="qr-row"><div class="qr-card"><img src="../../images/qr-donate-onetime.png" alt="QR code for a one-time donation"><div class="qr-label">One-time gift</div></div><div class="qr-card"><img src="../../images/qr-membership.png" alt="QR code to join as a member"><div class="qr-label">Membership</div></div></div></div><div class="wn-snap" style="--tilt:2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000109/v1/web.jpg" alt="Two volunteers in matching holiday sweaters"></div>' }
 ];
 </script>
 <script src="event-deck.js?v=20261201b"></script>

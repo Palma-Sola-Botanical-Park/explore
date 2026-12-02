@@ -376,3 +376,23 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:1vmin;backg
 @keyframes wnStat{from{opacity:0;transform:translateY(1.6vmin)}to{opacity:1;transform:none}}
 .wn-numbers .sub{margin-top:3vmin;font-size:3vmin}
 @media (prefers-reduced-motion:reduce){.slide.on .wn-stats div{animation:none;opacity:1}}
+
+/* ── After the outside review, 2026-12-01 ───────────────────────────────── */
+/* Toys for Tots card: its accent words were pale pink on cream (contrast under 2 to 1). Inside the card
+   the accent is a dark cranberry, whatever colour scheme the slide is wearing. */
+.gifttag{--cranberry:#9b2a30}
+/* The donation slide: two big QR codes with plain labels, the one-time gift first and larger; a still
+   background so the codes are easy to scan. */
+#slide-support{gap:6vmin}
+#slide-support .bg{animation:none}
+#slide-support .wn-star{display:none}
+#slide-support h2{font-size:clamp(2.6rem,7vmin,6rem)}
+#slide-support .body{font-size:clamp(1.6rem,3.8vmin,3.1rem);max-width:30ch}
+.wn-thanks{margin-top:3vmin;font-family:var(--serif);font-style:italic;font-size:3.2vmin;color:var(--gold)}
+.wn-give{flex:0 0 auto;display:flex;align-items:flex-end;gap:5vmin}
+#slide-support .wn-give .qr-card img{width:24vmin;height:24vmin;border-radius:.6vmin;box-shadow:0 0 0 1.4vmin #fff,0 1vmin 3vmin rgba(0,0,0,.45)}
+#slide-support .wn-give .qr-card.first img{width:28vmin;height:28vmin}
+#slide-support .wn-give .qr-label{margin-top:3vmin;font:700 3.3vmin/1.2 var(--sans);font-style:normal;color:var(--paper);letter-spacing:.02em}
+/* Longer lists, a little larger. */
+.where.wn-tight{font-size:clamp(1.4rem,3vmin,2.5rem)}
+.where.wn-tight b{font-size:clamp(1.6rem,3.6vmin,3rem)}
