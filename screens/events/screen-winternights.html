@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../../images/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="event-deck.css">
-<link rel="stylesheet" href="event-winternights.css?v=20261201l">
+<link rel="stylesheet" href="event-winternights.css?v=20261201m">
 <!-- In-event deck for Winter Nights. Redesigned 2026-09-25 from Bev's actual
      flyer (winternights.jpg — NOT the -2/-3 files, which are AI mockups and
      must never be shown as real park photography). A gift-tag treatment for
@@ -71,7 +71,7 @@ window.SLIDES = [
   { id: 'fly-santa', seconds: 7.5, html: '<iframe class="wn-fly" data-trip="santa" title="The walk to Santa\'s Workshop" tabindex="-1"></iframe>' },
   /* The Luminary Walk (new this year): a slow, scenic flyover. data-speed keeps it slow even while
      the rest of the deck is sped up; the camera faces back across Big Pond to the park the whole way. */
-  { id: 'fly-luminary', seconds: 21, html: '<iframe class="wn-fly" data-trip="luminary" data-speed="1.3" title="The Luminary Walk, looking back across the pond" tabindex="-1"></iframe>' },
+  { id: 'fly-luminary', seconds: 25, html: '<iframe class="wn-fly" data-trip="luminary" data-speed="1.3" title="The Luminary Walk, looking back across the pond" tabindex="-1"></iframe>' },
   /* The tree contest, with a small map on the right: winternights-treewalk.html (GENERATED) draws
      a red line from the Galleria to the Pavilion, over and over. */
   { id: 'decorated', html:
@@ -102,9 +102,9 @@ window.SLIDES = [
      <img class="a" src="..."> / <img class="b" src="...">. 'sponsors': eight empty tiles for logos
      or names from Bev; add or remove tiles to fit. */
   { id: 'crew', seconds: 9, html:
-    '<div class="wn-crew"><div class="label">The people behind the lights</div><div class="wn-teams"><figure class="wn-team"><div class="wn-pair"><div class="ph a"><b>Photo 1</b>Everyone smiling nicely</div><div class="ph b"><b>Photo 2</b>Same people, same spot, being silly</div></div><figcaption>Events Committee</figcaption></figure><figure class="wn-team"><div class="wn-pair"><div class="ph a"><b>Photo 1</b>Everyone smiling nicely</div><div class="ph b"><b>Photo 2</b>Same people, same spot, being silly</div></div><figcaption>Lights Committee</figcaption></figure></div><div class="sub">We had a good time doing this.</div></div>' },
+    '<div class="wn-crew"><div class="wn-idea">Idea &middot; waiting on a decision to try it</div><div class="label">Idea: a photo of each committee, having fun</div><div class="wn-teams"><figure class="wn-team"><div class="wn-pair"><div class="ph a"><b>Photo 1</b>Everyone smiling nicely</div><div class="ph b"><b>Photo 2</b>Same people, same spot, being silly</div></div><figcaption>Events Committee</figcaption></figure><figure class="wn-team"><div class="wn-pair"><div class="ph a"><b>Photo 1</b>Everyone smiling nicely</div><div class="ph b"><b>Photo 2</b>Same people, same spot, being silly</div></div><figcaption>Lights Committee</figcaption></figure></div><div class="sub">We had a good time doing this.</div></div>' },
   { id: 'sponsors', html:
-    '<div class="wn-crew"><div class="label">Thank you</div><h2>Our sponsors keep<br><em>Winter Nights free.</em></h2><div class="wn-sponsors"><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div></div></div>' },
+    '<div class="wn-crew"><div class="wn-idea">Idea &middot; waiting on a decision to try it</div><div class="label">Idea: a thank-you to our sponsors</div><h2>Our sponsors keep<br><em>Winter Nights free.</em></h2><div class="wn-sponsors"><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div></div></div>' },
   { id: 'toys', html:
     '<div class="gifttag"><div class="label">Toys for Tots</div><h2>Bring a toy,<br><em>make a kid\'s December.</em></h2><div class="rule"></div><div class="body">New, unwrapped toys are being collected all four nights for Toys for Tots. The drop box is <span class="todo" style="color:var(--cranberry)">[location]</span>.</div></div><div class="wn-snap" style="--tilt:-2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000050/v1/web.jpg" alt="Santa and Mrs. Claus under the Winter Nights sign"></div>' },
   /* Photos (2026-12-01): any slide with empty space gets ONE Winter Nights photo from past years
@@ -150,7 +150,7 @@ window.SLIDES = [
       var on = slide.classList.contains('on');
       if (on && !was){
         clearTimeout(off);
-        f.src = 'winternights-flyover.html?v=20261201e&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + ((parseFloat(f.dataset.speed) || 2.6) * (parseFloat(speed) || 1));
+        f.src = 'winternights-flyover.html?v=20261201f&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + ((parseFloat(f.dataset.speed) || 2.6) * (parseFloat(speed) || 1));
       }
       if (!on && was) off = setTimeout(function(){ f.removeAttribute('src'); }, 2000);
       was = on;
