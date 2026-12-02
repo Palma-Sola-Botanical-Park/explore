@@ -420,3 +420,16 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:1vmin;backg
 .wn-music div.tonight b{font-size:clamp(1.8rem,4.2vmin,3.4rem)}
 /* On the full-map slide the logo steps down a size so it clears the pale map panel. */
 body:has(#slide-map.on) .logo-mark{height:5.4vmin}
+
+/* ── Balance (Randy 2026-12-01): words plus ONE picture always sit together as a centred pair, the same
+   gap between them and equal space left and right. Before this the block-lettering welcome had its photo
+   hugging the words with a wide empty right side, and the garland welcome had its photo far off to the
+   right; the donation slide had a wide hole in the middle. (The five walking-map slides are left alone:
+   their map is in the same place on every one.) */
+#slide-welcome-marquee,#slide-welcome-frame,#slide-support{justify-content:center;gap:7vmin}
+#slide-welcome-frame .copy,#slide-support .copy{flex:0 1 auto}
+#slide-welcome-marquee .wn-marquee{flex:0 1 auto}
+#slide-welcome-marquee .wn-snap,#slide-welcome-frame .wn-snap{margin-right:0}
+
+/* An "idea" tag laid over a full-slide flyover (the What's New trial). */
+.wn-idea-float{position:absolute;top:calc(var(--frame) + 7vmin);left:50%;transform:translateX(-50%);z-index:3;margin:0;white-space:nowrap}
