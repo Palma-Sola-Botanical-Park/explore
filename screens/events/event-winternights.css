@@ -433,3 +433,7 @@ body:has(#slide-map.on) .logo-mark{height:5.4vmin}
 
 /* An "idea" tag laid over a full-slide flyover (the What's New trial). */
 .wn-idea-float{position:absolute;top:calc(var(--frame) + 7vmin);left:50%;transform:translateX(-50%);z-index:3;margin:0;white-space:nowrap}
+
+/* Welcome slides: each sentence on its own line with air between, so it does not read as one block (Randy 2026-12-02). */
+#slide-welcome .lines li+li,#slide-welcome-frame .lines li+li,#slide-welcome-marquee .lines li+li{margin-top:1.9vmin}
+#slide-welcome .lines,#slide-welcome-frame .lines{line-height:1.3}
