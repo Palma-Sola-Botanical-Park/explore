@@ -131,6 +131,15 @@ window.SLIDES = [
   { id: 'sponsors', html:
     '<div class="wn-crew"><div class="wn-idea">Idea &middot; waiting on a decision to try it</div><div class="label">Idea: a thank-you to our sponsors</div><h2>Our sponsors keep<br><em>Winter Nights free.</em></h2><div class="wn-sponsors"><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div></div></div>' },
 ];
+// NORMAL SPEED (2026-12-02): screen-winternights.html?pace=normal plays at event pace, so the sped-up draft and
+// the real pace can be compared side by side. Twice as long on every slide; the two flyovers already run at
+// their real pace, so they are left alone. The controller's second choice opens screen-winternights-normal.html,
+// which only forwards here.
+if (new URLSearchParams(location.search).get('pace') === 'normal') {
+  window.DECK_SECONDS = 9;
+  window.SLIDES.forEach(function(s){ if (s.seconds && !/^fly-/.test(s.id)) s.seconds *= 2; });
+  var d = document.querySelector('.wn-draft'); if (d) d.textContent = 'Draft \u00b7 normal speed \u00b7 feedback needed';
+}
 </script>
 <script src="event-deck.js?v=20261201b"></script>
 <script>
