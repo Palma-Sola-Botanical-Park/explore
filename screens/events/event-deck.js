@@ -49,7 +49,10 @@
     slides[i].el.classList.add('on');
     if(i !== 0) last = i; onWelcome = (i === 0); cur = i;
     var dwell = (slides[i].seconds ? slides[i].seconds / SPEED : (i === 0 ? SECONDS * 1.4 : SECONDS));
-    bar.classList.remove('run'); bar.style.width = '0';
+    // Empty the bar at once (no transition), and make the browser register that, before it grows
+    // again. Without both, the bar shrank slowly from full and looked stuck after the first slide
+    // (fixed 2026-12-01).
+    bar.classList.remove('run'); bar.style.transitionDuration = '0s'; bar.style.width = '0'; void bar.offsetWidth;
     requestAnimationFrame(function(){ requestAnimationFrame(function(){
       bar.classList.add('run'); bar.style.transitionDuration = dwell + 's'; bar.style.width = '100%'; }); });
     setTimeout(function(){ show(pick()); }, dwell * 1000);

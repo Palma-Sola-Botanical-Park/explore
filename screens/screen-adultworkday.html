@@ -2834,7 +2834,7 @@ function render(s){
     credEl.classList.remove('on');
   }
 
-  bar.style.transition='none'; bar.style.width='0';
+  bar.style.transition='none'; bar.style.width='0'; void bar.offsetWidth;   // make the browser register the empty bar before it grows again; without this it stayed full after the first slide (fixed 2026-12-01)
   requestAnimationFrame(function(){
     bar.style.transition='width '+dur+'s linear';
     bar.style.width='100%';
