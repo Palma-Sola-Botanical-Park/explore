@@ -113,7 +113,7 @@ window.SLIDES = [
      when the asking is over. */
   /* The Luminary Walk (new this year): a slow, scenic flyover. data-speed keeps it slow even while
      the rest of the deck is sped up; the camera faces back across Big Pond to the park the whole way. */
-  { id: 'fly-luminary', seconds: 27, html: '<iframe class="wn-fly" data-trip="luminary" data-speed="1.3" title="The Luminary Walk, looking back across the pond" tabindex="-1"></iframe>' },
+  { id: 'fly-luminary', seconds: 25, html: '<iframe class="wn-fly" data-trip="luminary" data-speed="1.3" title="The Luminary Walk, looking back across the pond" tabindex="-1"></iframe>' },
   { id: 'map', seconds: 9, html: '<iframe class="wn-map" src="winternights-map.html?v=20261202z" title="Map of the sixteen attractions" tabindex="-1"></iframe>' },
   { id: 'welcome-marquee', html:
     '<div class="wn-marquee"><div class="trial-tag">Trial 4 &middot; Marquee, on red</div><h1>Winter Nights<br>Under the<br>Lights</h1><div class="sub2">Palma Sola Botanical Park</div><ul class="lines" style="margin-top:4vmin;max-width:60vmin"><li>Welcome to our Galleria.</li><li>Gift market inside, live music just outside.</li></ul></div><div class="wn-snap" style="--tilt:2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000078/v1/web.jpg" alt="The Grinch on a bench among the lights"></div>' },
@@ -179,7 +179,7 @@ if (new URLSearchParams(location.search).get('pace') === 'normal') {
       var on = slide.classList.contains('on');
       if (on && !was){
         clearTimeout(off);
-        f.src = 'winternights-flyover.html?v=20261202w&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + ((parseFloat(f.dataset.speed) || 2.6) * (parseFloat(speed) || 1));
+        f.src = 'winternights-flyover.html?v=20261202x&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + ((parseFloat(f.dataset.speed) || 2.6) * (parseFloat(speed) || 1));
       }
       if (!on && was) off = setTimeout(function(){ f.removeAttribute('src'); }, 2000);
       was = on;

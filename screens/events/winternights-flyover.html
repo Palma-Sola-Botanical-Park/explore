@@ -544,7 +544,7 @@ function build(){
     HERE2 = { cx: origin[0], cy: origin[1], w: 650, tilt: 50, b: b0, fx: .6, fy: .92 };
     OVER  = rideAt(0);
   }
-  var tHere = (trip.look ? 3.4 : .9) * P, tRise = (trip.look ? 4.6 : 1.3) * P, tRide = (trip.look ? clamp(W.L / 110, 7, 16) : clamp(W.L / 320, 2.4, 3.8)) * P, tLand = (trip.look ? 3 : 1.5) * P, tSprout = .5 * P, tMeet = 4.2 * P, tMove = .8 * P, tArrive = 5.5 * P;   // tArrive: the 'you made it' card, only for trips that carry one
+  var tHere = (trip.look ? 3.4 : .9) * P, tRise = (trip.look ? 4.6 : 1.3) * P, tRide = (trip.look ? clamp(W.L / 110, 7, 16) : clamp(W.L / 320, 2.4, 3.8)) * P, tLand = (trip.look ? 3 : 1.5) * P, tSprout = .5 * P, tMeet = 4.2 * P, tMove = .8 * P, tArrive = (trip.look ? 3.2 : 5.5) * P;   // a scenic trip lingers less at the end (Randy 2026-12-02: the Luminary Walk's ending "lingers around a while")  //   // tArrive: the 'you made it' card, only for trips that carry one
   // A trip may carry `pause` = { f, hold, eyebrow, headline, body }: the ride stops for `hold` seconds
   // at fraction f of the walk (a place worth a look) and the words change to say why.
   var PZ = trip.pause || null, tHold = PZ ? PZ.hold * P : 0, tRide0 = tRide;
