@@ -179,7 +179,7 @@ if (new URLSearchParams(location.search).get('pace') === 'normal') {
       var on = slide.classList.contains('on');
       if (on && !was){
         clearTimeout(off);
-        f.src = 'winternights-flyover.html?v=20261202x&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + ((parseFloat(f.dataset.speed) || 2.6) * (parseFloat(speed) || 1));
+        f.src = 'winternights-flyover.html?v=20261202y&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + ((parseFloat(f.dataset.speed) || 2.6) * (parseFloat(speed) || 1));
       }
       if (!on && was) off = setTimeout(function(){ f.removeAttribute('src'); }, 2000);
       was = on;

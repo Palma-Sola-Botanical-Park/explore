@@ -582,13 +582,36 @@ function build(){
   var tUp = OB && OB.rise ? OB.rise.up * P : 0, tFlat = OB && OB.rise ? OB.rise.hold * P : 0;
   if (OB) A = { here: 0, rise: 0, ride: 0, land: tOrb, sprout: tOrb, meet: tOrb, end: tOrb, total: tOrb + tUp + tFlat + .4 };
 
+  // THE TOUR TURNS GENTLY (Randy 2026-12-02: it was "a tad jumpy in the way it twists and turns rather than
+  // slowly ramping"). Measured, the camera turned a steady 3 degrees per 1% of the flight round the oval, then
+  // 7 into the turn over the Grinch, then none at all, then 4. So the heading is worked out once for the whole
+  // flight (400 samples), and averaged over a wide stretch (about an eighth of the flight, three times over);
+  // the camera reads its heading from that. It now turns 3 to 4 degrees per 1% from start to finish.
+  function orbRawB(kk){
+    var pp = orbP(kk), ah = orbP(kk + .09);
+    if (OW && kk + .09 > 1 && OB.aimEnd) ah = [lerp(ah[0], OB.aimEnd[0], (kk + .09 - 1) / .09), lerp(ah[1], OB.aimEnd[1], (kk + .09 - 1) / .09)];
+    var lean = OW ? .42 * clamp((.84 - kk) / .1, 0, 1) : .42;
+    return bearing(pp, [lerp(ah[0], OB.cx, lean), lerp(ah[1], OB.cy, lean)]);
+  }
+  var OBB = null;
+  if (OB && OW){
+    var NB = 400, i, j, p_, w_ = 24; OBB = [];
+    for (i = 0; i <= NB; i++) OBB.push(orbRawB(i / NB));
+    for (i = 1; i <= NB; i++){ while (OBB[i] - OBB[i-1] > 180) OBB[i] -= 360; while (OBB[i] - OBB[i-1] < -180) OBB[i] += 360; }
+    for (p_ = 0; p_ < 3; p_++){
+      var o_ = [];
+      for (i = 0; i <= NB; i++){ var k_ = Math.min(w_, i, NB - i), s_ = 0; for (j = i - k_; j <= i + k_; j++) s_ += OBB[j]; o_.push(s_ / (2 * k_ + 1)); }
+      OBB = o_;
+    }
+  }
+  function orbB(kk){ var x = clamp(kk, 0, 1) * 400, i0 = Math.min(399, Math.floor(x)); return lerp(OBB[i0], OBB[i0 + 1], x - i0); }
   function camAt(t){
     if (OB){
       var kk = orbK(t), pp = orbP(kk), ah = orbP(kk + .09);
       if (OW && kk + .09 > 1 && OB.aimEnd) ah = [lerp(ah[0], OB.aimEnd[0], (kk + .09 - 1) / .09), lerp(ah[1], OB.aimEnd[1], (kk + .09 - 1) / .09)];
       var lean = OW ? .42 * clamp((.84 - kk) / .1, 0, 1) : .42;        // on its own path the tour stops leaning inward for the run up the middle
       var aim = [lerp(ah[0], OB.cx, lean), lerp(ah[1], OB.cy, lean)];     // ahead, leaning in toward the middle of the park
-      var fly = { cx: pp[0], cy: pp[1], w: OB.w, tilt: 58, b: opt.follow ? bearing(pp, aim) : 0, fx: .62, fy: .62 };
+      var fly = { cx: pp[0], cy: pp[1], w: OB.w, tilt: 58, b: opt.follow ? (OBB ? orbB(kk) : bearing(pp, aim)) : 0, fx: .62, fy: .62 };
       if (t > tOrb && tUp){
         var flat = { cx: OB.cx, cy: OB.cy, w: OB.rise.w, tilt: 0, b: 0, fx: .6, fy: .54 };
         return mix(fly, flat, ease((t - tOrb) / tUp));
