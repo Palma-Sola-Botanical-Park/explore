@@ -58,7 +58,7 @@ window.SLIDES = [
      walking map on the right (winternights-*walk.html, all GENERATED), a red line drawing itself from the
      Galleria. Only the Luminary Walk is a flyover, because that slide is about the view, not the route. */
   { id: 'whoville', html:
-    '<div class="copy"><div class="label">Whoville &amp; The Grinch</div><h2>The Grinch<br><em>is expecting you.</em></h2><div class="rule"></div><div class="body">Out the back stairs and down through the Yuletide Fireworks: follow the red line. <span class="todo">[One line on what families find inside.]</span></div></div><div class="photo-col wn-walk"><iframe src="winternights-whovillewalk.html?v=20261202r" title="The walk from the Galleria to Whoville and the Grinch" tabindex="-1"></iframe></div>' },
+    '<div class="copy"><div class="label">Whoville &amp; The Grinch</div><h2>The Grinch<br><em>is expecting you.</em></h2><div class="rule"></div><div class="body">Out the back stairs and down through the Yuletide Fireworks: follow the red line. <span class="todo">[One line on what families find inside.]</span></div></div><div class="photo-col wn-walk"><iframe src="winternights-whovillewalk.html?v=20261202s" title="The walk from the Galleria to Whoville and the Grinch" tabindex="-1"></iframe></div>' },
   /* Live music: all four nights are listed, and TONIGHT's is ringed in gold with a "Tonight!" tag
      (the script at the bottom reads the date: December 17 to 20, 2026). On any other day it rings a
      different night each time the slide comes up and says so in the small sample line, so the effect
@@ -169,7 +169,7 @@ window.SLIDES = [
       var on = slide.classList.contains('on');
       if (on && !was){
         clearTimeout(off);
-        f.src = 'winternights-flyover.html?v=20261202r&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + ((parseFloat(f.dataset.speed) || 2.6) * (parseFloat(speed) || 1));
+        f.src = 'winternights-flyover.html?v=20261202s&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + ((parseFloat(f.dataset.speed) || 2.6) * (parseFloat(speed) || 1));
       }
       if (!on && was) off = setTimeout(function(){ f.removeAttribute('src'); }, 2000);
       was = on;

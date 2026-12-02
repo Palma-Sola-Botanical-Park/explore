@@ -89,7 +89,7 @@ body{font-family:var(--sans);color:var(--paper);-webkit-font-smoothing:antialias
 @keyframes newBob{0%,100%{transform:translateX(-50%) translateY(0) scale(1)}50%{transform:translateX(-50%) translateY(-1.2vmin) scale(1)}}
 @media (prefers-reduced-motion:reduce){.sign.new.hot .in{animation:none}}
 .lum{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.lum-haze{stroke:#ffd98a;stroke-width:26;opacity:.42;filter:blur(7px);animation:lumBreath 5s ease-in-out infinite}
+.lum-haze{stroke:#ffd98a;stroke-width:26;opacity:.42;filter:url(#lumBlur);animation:lumBreath 5s ease-in-out infinite}   /* an SVG filter, not CSS blur(): Safari does not blur a shape inside an SVG */
 .lum-dots{stroke:#fff3cf;stroke-width:4.2;stroke-dasharray:.1 11;filter:drop-shadow(0 0 2px #ffd98a) drop-shadow(0 0 5px rgba(255,200,110,.9))}
 @keyframes lumBreath{0%,100%{opacity:.34}50%{opacity:.5}}
 @media (prefers-reduced-motion:reduce){.lum-haze{animation:none}}
@@ -355,6 +355,7 @@ body.embed .credit{bottom:calc(var(--frame) + 9vmin)}   /* clear of the deck's l
 </g>
 </svg>
 <svg id="over" width="1408" height="1408" viewBox="0 0 1408 1408">
+  <defs><filter id="lumBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
   <path class="route-under" id="routeUnder"/>
   <path class="route" id="route"/>
   <g id="pins"></g>
