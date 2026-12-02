@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../../images/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="event-deck.css">
-<link rel="stylesheet" href="event-winternights.css?v=20261201i">
+<link rel="stylesheet" href="event-winternights.css?v=20261201k">
 <!-- In-event deck for Winter Nights. Redesigned 2026-09-25 from Bev's actual
      flyer (winternights.jpg — NOT the -2/-3 files, which are AI mockups and
      must never be shown as real park photography). A gift-tag treatment for
@@ -60,8 +60,11 @@ window.SLIDES = [
      winternights-flyover.html, a GENERATED page, inside the slide; the script at the bottom of
      this file starts it when the slide comes up. seconds = the length of that walk plus a beat
      (this deck asks the flyover page for 2.6 times its own pace while it is the sped-up draft). */
-  { id: 'fly-whoville', seconds: 10, html: '<iframe class="wn-fly" data-trip="whoville" title="The walk to Whoville" tabindex="-1"></iframe>' },
+  { id: 'fly-whoville', seconds: 8, html: '<iframe class="wn-fly" data-trip="whoville" title="The walk to Whoville" tabindex="-1"></iframe>' },
   { id: 'fly-santa', seconds: 7.5, html: '<iframe class="wn-fly" data-trip="santa" title="The walk to Santa\'s Workshop" tabindex="-1"></iframe>' },
+  /* The Luminary Walk (new this year): a slow, scenic flyover. data-speed keeps it slow even while
+     the rest of the deck is sped up; the camera faces back across Big Pond to the park the whole way. */
+  { id: 'fly-luminary', seconds: 21, html: '<iframe class="wn-fly" data-trip="luminary" data-speed="1.3" title="The Luminary Walk, looking back across the pond" tabindex="-1"></iframe>' },
   /* The tree contest, with a small map on the right: winternights-treewalk.html (GENERATED) draws
      a red line from the Galleria to the Pavilion, over and over. */
   { id: 'decorated', html:
@@ -75,13 +78,22 @@ window.SLIDES = [
     '<div class="copy"><div class="label">Island of Misfit Toys</div><h2>No toy<br><em>left behind.</em></h2><div class="rule"></div><div class="body">A few steps from the Galleria&rsquo;s front stairs: follow the red line. <span class="todo">[One line on what is on the island.]</span></div></div><div class="photo-col wn-walk"><iframe src="winternights-misfitwalk.html?v=20261201b" title="The walk from the Galleria to the Island of Misfit Toys" tabindex="-1"></iframe></div>' },
   { id: 'fairy', html:
     '<div class="copy"><div class="label">Fairy Garden</div><h2>Look down.<br><em>Somebody small lives here.</em></h2><div class="rule"></div><div class="body">Beside the Office: follow the red line. <span class="todo">[One line on what to look for.]</span></div></div><div class="photo-col wn-walk"><iframe src="winternights-fairywalk.html?v=20261201b" title="The walk from the Galleria to the Fairy Garden" tabindex="-1"></iframe></div>' },
-  { id: 'map', seconds: 9, html: '<iframe class="wn-map" src="winternights-map.html?v=20261201b" title="Map of the sixteen attractions" tabindex="-1"></iframe>' },
+  { id: 'map', seconds: 9, html: '<iframe class="wn-map" src="winternights-map.html?v=20261201c" title="Map of the sixteen attractions" tabindex="-1"></iframe>' },
   { id: 'music', html:
     '<div class="copy"><div class="label">Live holiday music &middot; by the Galleria</div><div class="where"><div><b>Thursday</b><span>7:00 &middot; Sts. Peter &amp; Paul Catholic Church, sing-along</span></div><div><b>Friday</b><span>6:00 &middot; Trinity United Methodist Church handbell choir<br>7:45 &middot; Saint Stephen&rsquo;s Episcopal School student choir</span></div><div><b>Saturday</b><span>6:00 &middot; First Baptist Church of Palmetto, Joyful Sound Choir<br>7:45 &middot; Chorus of the Keys, men&rsquo;s a cappella</span></div><div><b>Sunday</b><span>6:00 &middot; Aloha Ukelele, a very large ukulele group</span></div></div></div>' },
   { id: 'food', html:
     '<div class="copy"><div class="label">Hungry? &middot; all four nights</div><div class="where wn-tight"><div><b>Gumbozilla</b><span>Seafood gumbo, grouper tacos</span></div><div><b>Bradentrucky</b><span>Fried chicken, salads, wings</span></div><div><b>Midnight Floridita</b><span>Street tacos, Cubans</span></div><div><b>Down the Barrel Pizza</b><span>Pizza, mozzarella sticks</span></div><div><b>Dad&rsquo;s Kettle Corn</b><span>Kettle, caramel and cheddar popcorn</span></div><div><b>Coastal Coffee House</b><span>Lattes, hot chocolate</span></div><div><b>Sweet Treats</b><span>Home-baked cookies and cakes, at the park&rsquo;s concession window</span></div><div><b>Gold Coast Eagle</b><span>Beer, wine, seltzers, holiday cocktails</span></div></div></div>' },
   { id: 'market', html:
     '<div class="copy"><div class="label">Holiday Gift Market &middot; in the Galleria</div><div class="where wn-tight"><div><b>Jeanne Brantley Silversmith</b><span>Hand-forged sterling silver jewelry</span></div><div><b>Valley Fudge</b><span>Fudge, in a lot of flavors</span></div><div><b>Lady Lotus by Lesley</b><span>Gold-plated jewelry, handbags</span></div><div><b>Picofsky Hoffman Studios</b><span>Original artwork, prints, cards, books</span></div><div><b>The Licorice Guy</b><span>Old-fashioned licorice</span></div><div><b>Two Chubby Seacows</b><span>Finger puppets, ornaments, little trees</span></div><div><b>Our own Gift Shop</b><span>Plant books, gardening gifts, mugs, hats</span></div></div></div>' },
+  /* PLACEHOLDERS (Randy 2026-12-01). 'crew': the two committees side by side; each frame shows the
+     nice group shot, then fades to the silly one (the fade restarts each time the slide comes up).
+     When the photos exist, replace each <div class="ph a"> / <div class="ph b"> with
+     <img class="a" src="..."> / <img class="b" src="...">. 'sponsors': eight empty tiles for logos
+     or names from Bev; add or remove tiles to fit. */
+  { id: 'crew', seconds: 9, html:
+    '<div class="wn-crew"><div class="label">The people behind the lights</div><div class="wn-teams"><figure class="wn-team"><div class="wn-pair"><div class="ph a"><b>Photo 1</b>Everyone smiling nicely</div><div class="ph b"><b>Photo 2</b>Same people, same spot, being silly</div></div><figcaption>Events Committee</figcaption></figure><figure class="wn-team"><div class="wn-pair"><div class="ph a"><b>Photo 1</b>Everyone smiling nicely</div><div class="ph b"><b>Photo 2</b>Same people, same spot, being silly</div></div><figcaption>Lights Committee</figcaption></figure></div><div class="sub">We had a good time doing this.</div></div>' },
+  { id: 'sponsors', html:
+    '<div class="wn-crew"><div class="label">Thank you</div><h2>Our sponsors keep<br><em>Winter Nights free.</em></h2><div class="wn-sponsors"><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div></div></div>' },
   { id: 'toys', html:
     '<div class="gifttag"><div class="label">Toys for Tots</div><h2>Bring a toy,<br><em>make a kid\'s December.</em></h2><div class="rule"></div><div class="body">New, unwrapped toys are being collected all four nights for Toys for Tots. The drop box is <span class="todo" style="color:var(--cranberry)">[location]</span>.</div></div><div class="wn-snap" style="--tilt:-2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000050/v1/web.jpg" alt="Santa and Mrs. Claus under the Winter Nights sign"></div>' },
   /* Photos (2026-12-01): any slide with empty space gets ONE Winter Nights photo from past years
@@ -127,7 +139,7 @@ window.SLIDES = [
       var on = slide.classList.contains('on');
       if (on && !was){
         clearTimeout(off);
-        f.src = 'winternights-flyover.html?v=20261201b&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + (2.6 * (parseFloat(speed) || 1));
+        f.src = 'winternights-flyover.html?v=20261201d&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + ((parseFloat(f.dataset.speed) || 2.6) * (parseFloat(speed) || 1));
       }
       if (!on && was) off = setTimeout(function(){ f.removeAttribute('src'); }, 2000);
       was = on;
@@ -143,7 +155,8 @@ window.SLIDES = [
 // the bottom left names it. The colours themselves are the .scheme-* rules in event-winternights.css.
 // To drop a scheme, delete its row; to settle on one, leave one row.
 (function(){
-  var SCHEMES = [['wine', 'Wine & Pine'], ['candy', 'Candy Glitz'], ['emerald', 'Emerald Sparkle']];
+  var SCHEMES = [['wine', 'Wine & Pine'], ['candy', 'Candy Glitz'], ['emerald', 'Emerald Sparkle'],
+                 ['sapphire', 'Midnight Sapphire'], ['spruce', 'Frosted Spruce'], ['plum', 'Sugar Plum']];   // the last three added 2026-12-01
   var FIXED = { 'slide-welcome-marquee': 1, 'slide-welcome-frame': 1 };   // layout trials, painted Candy Glitz by their own rules
   var tag = document.getElementById('wnScheme'), n = Math.floor(Math.random() * SCHEMES.length);
   document.querySelectorAll('.slide').forEach(function(slide){
