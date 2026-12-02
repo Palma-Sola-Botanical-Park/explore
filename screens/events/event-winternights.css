@@ -361,3 +361,18 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:1vmin;backg
 /* Toys for Tots: the gift tag and its photo sit together in the middle of the slide, not against the left edge (2026-12-01). */
 #slide-toys{justify-content:center;gap:7vmin}
 #slide-toys .wn-snap{margin-right:0}
+
+/* Lights by the numbers: three smaller figures appear under the big count, one at a time, once it has
+   finished counting (2026-12-01). Tied to .slide.on so they start hidden each time the slide comes up. */
+.wn-numbers h1{font-size:clamp(4.4rem,18vmin,15rem)}
+.wn-stats{display:flex;justify-content:center;gap:8vmin;margin-top:3.4vmin}
+.wn-stats div{opacity:0}
+.wn-stats b{display:block;font-family:var(--serif);font-weight:700;font-size:7vmin;line-height:1;color:var(--paper);white-space:nowrap}
+.wn-stats span{display:block;margin-top:.8vmin;font-size:2.6vmin;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.slide.on .wn-stats div{animation:wnStat .7s ease-out both}
+.slide.on .wn-stats div:nth-child(1){animation-delay:2.1s}
+.slide.on .wn-stats div:nth-child(2){animation-delay:2.8s}
+.slide.on .wn-stats div:nth-child(3){animation-delay:3.5s}
+@keyframes wnStat{from{opacity:0;transform:translateY(1.6vmin)}to{opacity:1;transform:none}}
+.wn-numbers .sub{margin-top:3vmin;font-size:3vmin}
+@media (prefers-reduced-motion:reduce){.slide.on .wn-stats div{animation:none;opacity:1}}
