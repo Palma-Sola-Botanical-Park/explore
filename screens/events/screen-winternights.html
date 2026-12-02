@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../../images/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="event-deck.css">
-<link rel="stylesheet" href="event-winternights.css?v=20261201p">
+<link rel="stylesheet" href="event-winternights.css?v=20261201r">
 <!-- In-event deck for Winter Nights. Redesigned 2026-09-25 from Bev's actual
      flyer (winternights.jpg — NOT the -2/-3 files, which are AI mockups and
      must never be shown as real park photography). A gift-tag treatment for
@@ -60,11 +60,11 @@ window.SLIDES = [
      can be seen before the event. */
   { id: 'music', seconds: 7, html:
     '<div class="copy"><div class="label">Live holiday music &middot; on the Galleria deck, just outside this room</div><div class="where wn-music"><div data-night="17"><b>Thursday</b><span>7:00&ndash;7:45 &middot; Sts. Peter &amp; Paul Catholic Church, sing-along</span></div><div data-night="18"><b>Friday</b><span>6:00&ndash;7:00 &middot; Trinity United Methodist Church handbell choir<br>7:45&ndash;9:00 &middot; Saint Stephen&rsquo;s Episcopal School student choir</span></div><div data-night="19"><b>Saturday</b><span>6:00&ndash;7:00 &middot; First Baptist Church of Palmetto, Joyful Sound Choir<br>7:45&ndash;8:15 &middot; Chorus of the Keys, men&rsquo;s a cappella</span></div><div data-night="20"><b>Sunday</b><span>6:00&ndash;8:45 &middot; Aloha Ukelele, a large ukulele group</span></div></div><div class="wn-sample" id="wnMusicNote"></div></div>' },
-  /* The walk to an attraction, flown over the park map (added 2026-12-01). Each plays
-     winternights-flyover.html, a GENERATED page, inside the slide; the script at the bottom of
-     this file starts it when the slide comes up. seconds = the length of that walk plus a beat
-     (this deck asks the flyover page for 2.6 times its own pace while it is the sped-up draft). */
-  { id: 'fly-whoville', seconds: 8, html: '<iframe class="wn-fly" data-trip="whoville" title="The walk to Whoville" tabindex="-1"></iframe>' },
+  /* HOW TO GET THERE (Randy 2026-12-01): every slide that sends people to an attraction uses a small 2D
+     walking map on the right (winternights-*walk.html, all GENERATED), a red line drawing itself from the
+     Galleria. Only the Luminary Walk is a flyover, because that slide is about the view, not the route. */
+  { id: 'whoville', html:
+    '<div class="copy"><div class="label">Whoville &amp; The Grinch</div><h2>The Grinch<br><em>is expecting you.</em></h2><div class="rule"></div><div class="body">Out the back stairs and down through the Yuletide Fireworks: follow the red line. <span class="todo">[One line on what families find inside.]</span></div></div><div class="photo-col wn-walk"><iframe src="winternights-whovillewalk.html?v=20261201u" title="The walk from the Galleria to Whoville and the Grinch" tabindex="-1"></iframe></div>' },
   { id: 'food', html:
     '<div class="copy"><div class="label">Hungry? &middot; all four nights</div><div class="where wn-tight"><div><b>Gumbozilla</b><span>Seafood gumbo, grouper tacos</span></div><div><b>Bradentrucky</b><span>Fried chicken, salads, wings</span></div><div><b>Midnight Floridita</b><span>Street tacos, Cubans</span></div><div><b>Down the Barrel Pizza</b><span>Pizza, mozzarella sticks</span></div><div><b>Dad&rsquo;s Kettle Corn</b><span>Kettle, caramel, cheddar popcorn</span></div><div><b>Coastal Coffee House</b><span>Lattes, hot chocolate</span></div><div><b>Sweet Treats</b><span>Cookies and cakes, at our concession window</span></div><div><b>Gold Coast Eagle</b><span>Beer, wine, seltzers, holiday cocktails</span></div></div></div>' },
   /* THE DONATION SLIDE, rebuilt 2026-12-01 after the outside review: large QR codes with plain labels,
@@ -79,20 +79,21 @@ window.SLIDES = [
      and the .wn-draft line above, when the asking is over. */
   { id: 'ask-change', html:
     '<div class="wn-ask"><div class="label">This screen is a draft</div><h1>What would you<br><em>change?</em></h1><div class="sub">A slide that is wrong, dull, or hard to read from where you are standing. Tell Randy.</div></div>' },
-  { id: 'fly-santa', seconds: 7.5, html: '<iframe class="wn-fly" data-trip="santa" title="The walk to Santa\'s Workshop" tabindex="-1"></iframe>' },
+  { id: 'santa', html:
+    '<div class="copy"><div class="label">Santa &amp; Mrs. Claus</div><h2>Santa and Mrs. Claus<br><em>are in.</em></h2><div class="rule"></div><div class="body">At the gazebo just northeast of the Galleria: follow the red line. <span class="todo">[Until what time each night.]</span></div></div><div class="photo-col wn-walk"><iframe src="winternights-santawalk.html?v=20261201u" title="The walk from the Galleria to Santa and Mrs. Claus at the gazebo" tabindex="-1"></iframe></div>' },
   /* The tree contest, with a small map on the right: winternights-treewalk.html (GENERATED) draws
      a red line from the Galleria to the Pavilion, over and over. */
   { id: 'decorated', html:
-    '<div class="copy"><div class="label">Christmas Tree Decoration Contest</div><h2>Who decorated<br><em>that one?</em></h2><div class="rule"></div><div class="body">Local families, groups and businesses each dressed a tree. They are in the Pavilion: follow the red line. <span class="todo">[How the voting or judging works, if there is one this year.]</span></div></div><div class="photo-col wn-walk"><iframe src="winternights-treewalk.html?v=20261201r" title="The walk from the Galleria to the tree contest in the Pavilion" tabindex="-1"></iframe></div>' },
+    '<div class="copy"><div class="label">Christmas Tree Decoration Contest</div><h2>Vote for<br><em>your favorite tree.</em></h2><div class="rule"></div><div class="body">Every vote is a gift to the park. The trees are in the Pavilion, beside Santa&rsquo;s Workshop: follow the red line. <span class="todo">[What a vote costs and how to cast one.]</span></div></div><div class="photo-col wn-walk"><iframe src="winternights-treewalk.html?v=20261201u" title="The walk from the Galleria to the tree contest in the Pavilion" tabindex="-1"></iframe></div>' },
   /* From the newsletter (2026-12-01): its numbered map, the music line-up, the food and the gift
      market. 'map' is winternights-map.html, a GENERATED page: the park map with a
      numbered dot per attraction and the list beside it; numbers match the printed map. */
   /* Two more highlighted attractions, same pattern as the tree contest: words on the left, a small
      GENERATED walking map on the right (winternights-misfitwalk.html, winternights-fairywalk.html). */
   { id: 'misfit', html:
-    '<div class="copy"><div class="label">Island of Misfit Toys</div><h2>Where the misfit toys<br><em>are waiting.</em></h2><div class="rule"></div><div class="body">Step into the old TV special: a world of white and blue ice, the Abominable Snowman, Clarice, and every toy nobody wanted. Out the front stairs, turn left toward Front Pond: the entrance is on your right.</div></div><div class="photo-col wn-walk"><iframe src="winternights-misfitwalk.html?v=20261201r" title="The walk from the Galleria to the Island of Misfit Toys" tabindex="-1"></iframe></div>' },
+    '<div class="copy"><div class="label">Island of Misfit Toys</div><h2>Where the misfit toys<br><em>are waiting.</em></h2><div class="rule"></div><div class="body">Step into the old TV special: a world of white and blue ice, the Abominable Snowman, Clarice, and every toy nobody wanted. Out the front stairs, turn left toward Front Pond: the entrance is on your right.</div></div><div class="photo-col wn-walk"><iframe src="winternights-misfitwalk.html?v=20261201u" title="The walk from the Galleria to the Island of Misfit Toys" tabindex="-1"></iframe></div>' },
   { id: 'fairy', html:
-    '<div class="copy"><div class="label">Fairy Garden</div><h2>Look down.<br><em>Somebody small lives here.</em></h2><div class="rule"></div><div class="body">Beside the Office: follow the red line. <span class="todo">[One line on what to look for.]</span></div></div><div class="photo-col wn-walk"><iframe src="winternights-fairywalk.html?v=20261201r" title="The walk from the Galleria to the Fairy Garden" tabindex="-1"></iframe></div>' },
+    '<div class="copy"><div class="label">Fairy Garden</div><h2>Look down.<br><em>Somebody small lives here.</em></h2><div class="rule"></div><div class="body">Beside the Office: follow the red line. <span class="todo">[One line on what to look for.]</span></div></div><div class="photo-col wn-walk"><iframe src="winternights-fairywalk.html?v=20261201u" title="The walk from the Galleria to the Fairy Garden" tabindex="-1"></iframe></div>' },
   /* The Luminary Walk (new this year): a slow, scenic flyover. data-speed keeps it slow even while
      the rest of the deck is sped up; the camera faces back across Big Pond to the park the whole way. */
   { id: 'fly-luminary', seconds: 25, html: '<iframe class="wn-fly" data-trip="luminary" data-speed="1.3" title="The Luminary Walk, looking back across the pond" tabindex="-1"></iframe>' },
@@ -101,7 +102,7 @@ window.SLIDES = [
      does, so check them the week of the event. data-count is what the big number counts up to. */
   { id: 'numbers', seconds: 8, html:
     '<div class="wn-ask wn-numbers"><div class="label">Winter Nights by the numbers</div><h1><span id="wnCount" data-count="95182">95,182</span><em>lights</em></h1><div class="wn-stats"><div><b>16</b><span>attractions</span></div><div><b>108</b><span>displays</span></div><div><b>&frac12; mile +</b><span>of extension cord</span></div></div><div class="sub">Most of it hung by volunteers.</div></div>' },
-  { id: 'map', seconds: 9, html: '<iframe class="wn-map" src="winternights-map.html?v=20261201r" title="Map of the sixteen attractions" tabindex="-1"></iframe>' },
+  { id: 'map', seconds: 9, html: '<iframe class="wn-map" src="winternights-map.html?v=20261201s" title="Map of the sixteen attractions" tabindex="-1"></iframe>' },
   { id: 'toys', html:
     '<div class="gifttag"><div class="label">Toys for Tots</div><h2>Bring a toy,<br><em>make a kid\'s December.</em></h2><div class="rule"></div><div class="body">New, unwrapped toys are being collected all four nights for Toys for Tots. The drop box is <span class="todo" style="color:var(--cranberry)">[location]</span>.</div></div><div class="wn-snap" style="--tilt:-2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000050/v1/web.jpg" alt="Santa and Mrs. Claus under the Winter Nights sign"></div>' },
   { id: 'ask-add', html:
@@ -159,7 +160,7 @@ window.SLIDES = [
       var on = slide.classList.contains('on');
       if (on && !was){
         clearTimeout(off);
-        f.src = 'winternights-flyover.html?v=20261201r&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + ((parseFloat(f.dataset.speed) || 2.6) * (parseFloat(speed) || 1));
+        f.src = 'winternights-flyover.html?v=20261201s&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + ((parseFloat(f.dataset.speed) || 2.6) * (parseFloat(speed) || 1));
       }
       if (!on && was) off = setTimeout(function(){ f.removeAttribute('src'); }, 2000);
       was = on;

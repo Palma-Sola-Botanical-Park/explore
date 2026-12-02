@@ -381,7 +381,7 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:1vmin;backg
 /* Toys for Tots card: its accent words were pale pink on cream (contrast under 2 to 1). Inside the card
    the accent is a dark cranberry, whatever colour scheme the slide is wearing. */
 .gifttag{--cranberry:#9b2a30}
-/* The donation slide: two big QR codes with plain labels, the one-time gift first and larger; a still
+/* The donation slide: two big QR codes, the same size (Randy 2026-12-01), with plain labels; a still
    background so the codes are easy to scan. */
 #slide-support{gap:6vmin}
 #slide-support .bg{animation:none}
@@ -390,9 +390,11 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:1vmin;backg
 #slide-support .body{font-size:clamp(1.6rem,3.8vmin,3.1rem);max-width:30ch}
 .wn-thanks{margin-top:3vmin;font-family:var(--serif);font-style:italic;font-size:3.2vmin;color:var(--gold)}
 .wn-give{flex:0 0 auto;display:flex;align-items:flex-end;gap:5vmin}
-#slide-support .wn-give .qr-card img{width:24vmin;height:24vmin;border-radius:.6vmin;box-shadow:0 0 0 1.4vmin #fff,0 1vmin 3vmin rgba(0,0,0,.45)}
-#slide-support .wn-give .qr-card.first img{width:28vmin;height:28vmin}
+#slide-support .wn-give .qr-card img{width:26vmin;height:26vmin;border-radius:.6vmin;box-shadow:0 0 0 1.4vmin #fff,0 1vmin 3vmin rgba(0,0,0,.45)}
 #slide-support .wn-give .qr-label{margin-top:3vmin;font:700 3.3vmin/1.2 var(--sans);font-style:normal;color:var(--paper);letter-spacing:.02em}
 /* Longer lists, a little larger. */
 .where.wn-tight{font-size:clamp(1.4rem,3vmin,2.5rem)}
 .where.wn-tight b{font-size:clamp(1.6rem,3.6vmin,3rem)}
+
+/* The park's logo, bottom right: larger and at full strength (Randy 2026-12-01). */
+.logo-mark{height:8.5vmin;opacity:1}
