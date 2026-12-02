@@ -398,3 +398,25 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:1vmin;backg
 
 /* The park's logo, bottom right: larger and at full strength (Randy 2026-12-01). */
 .logo-mark{height:8.5vmin;opacity:1}
+
+/* ── After the second outside review, 2026-12-01 ────────────────────────── */
+/* Food and market: a headline, then cream panels, one per business, two columns of four. Names are about
+   40 px on a 1080p TV; shorten a description before shrinking a name. */
+.wn-shop{flex:1;align-self:flex-start;margin-top:10.5vmin}
+.wn-shop h2{font-weight:400;font-size:clamp(2.4rem,6.6vmin,5.6rem);line-height:1.05}
+.wn-shop .label{margin:1.4vmin 0 2.2vmin;font-size:2.6vmin}
+.wn-panels{display:grid;grid-template-columns:1fr 1fr;gap:1.5vmin 2.2vmin}
+.wn-panel{display:flex;align-items:center;gap:2.2vmin;min-height:12.6vmin;padding:1.2vmin 2vmin;border-radius:1vmin;
+  background:#f7f2e6;color:#183d2a;box-shadow:0 .6vmin 2vmin rgba(0,0,0,.3)}
+.wn-panel svg{flex:0 0 auto;width:9.6vmin;height:9.6vmin;display:block}
+.wn-panel b{display:block;font:700 3.7vmin/1.1 var(--sans);color:#183d2a}
+.wn-panel span{display:block;margin-top:.7vmin;font:400 2.8vmin/1.2 var(--sans);color:#24352b}
+.wn-panel.here{background:rgba(0,0,0,.3);border:.3vmin solid rgba(247,242,230,.45);box-shadow:none;padding-left:4vmin}
+.wn-panel.here b{font:700 4.6vmin/1.1 var(--serif);color:var(--paper)}
+.wn-panel.here span{color:var(--gold);font-size:3.2vmin}
+/* Music: tonight's box a little larger, the other nights faded less. */
+.wn-music.has-tonight div:not(.tonight){opacity:.72}
+.wn-music div.tonight{transform:scale(1.05)}
+.wn-music div.tonight b{font-size:clamp(1.8rem,4.2vmin,3.4rem)}
+/* On the full-map slide the logo steps down a size so it clears the pale map panel. */
+body:has(#slide-map.on) .logo-mark{height:5.4vmin}

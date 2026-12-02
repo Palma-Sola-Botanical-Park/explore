@@ -13,8 +13,7 @@
     .line{fill:none;stroke:#b3262e;stroke-width:9.4;stroke-linecap:round;stroke-linejoin:round;
       stroke-dasharray:1;stroke-dashoffset:1;animation:draw 5s ease-in-out infinite}
     @keyframes draw{0%{stroke-dashoffset:1}8%{stroke-dashoffset:1}62%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
-    .dest{opacity:0;animation:arrive 5s ease-in-out infinite}
-    @keyframes arrive{0%,55%{opacity:0}66%,100%{opacity:1}}
+    .dest{opacity:1}   /* always up: someone who glances mid-slide must see where the line is going (second review, 2026-12-01) */
     .here rect{fill:#1a3a1f} .here .pl-t{fill:#fff}
     .dest rect{fill:#b3262e;stroke:#fff;stroke-width:1.9} .dest .pl-t{fill:#fff6e4}
     .pl-t{font-family:'Source Sans 3',sans-serif;font-weight:700;text-anchor:middle;letter-spacing:.04em}
@@ -28,7 +27,7 @@
 .ctx-dot{fill:#b3262e;stroke:#fff;stroke-width:1.9}
 .fw-t{font-family:'Source Sans 3',sans-serif;font-weight:700;fill:#7a4c06;stroke:rgba(255,255,255,.9);stroke-width:5.6;paint-order:stroke;stroke-linejoin:round}
 .spot.dummy{fill:#b3262e;stroke:#fff;stroke-width:2.5}
-    @media (prefers-reduced-motion:reduce){.line{animation:none;stroke-dashoffset:0}.dest{animation:none;opacity:1}}
+    @media (prefers-reduced-motion:reduce){.line{animation:none;stroke-dashoffset:0}}
     </style></head><body>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="562 99 627 627" preserveAspectRatio="xMidYMid slice">
     <g class="base">
