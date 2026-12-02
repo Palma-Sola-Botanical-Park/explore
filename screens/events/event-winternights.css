@@ -329,3 +329,27 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:1vmin;backg
   radial-gradient(3vmin 3vmin at 89% 59%, rgba(240,193,75,.55), transparent 70%),
   radial-gradient(150vmin 100vmin at 50% 45%, #7d2f6e 0%, #521c4b 72%);
   animation:bokehDrift 20s ease-in-out infinite alternate}
+
+/* Music: tonight's performers ringed in gold, the other nights stepped back (2026-12-01). */
+.wn-music{gap:2.4vmin 5vmin}
+.wn-music div{position:relative;padding:1.8vmin 2.2vmin;border:.35vmin solid transparent;border-radius:1.2vmin;transition:opacity .4s}
+.wn-music.has-tonight div:not(.tonight){opacity:.55}
+.wn-music div.tonight{border-color:#ffe9b0;background:rgba(255,233,176,.13);box-shadow:0 0 3vmin rgba(255,220,140,.45);animation:wnRing 2.4s ease-in-out infinite}
+.wn-music div.tonight::before{content:'Tonight!';position:absolute;top:-2.2vmin;right:2vmin;transform:rotate(3deg);
+  background:#ffe9b0;color:#3a1218;border-radius:999px;padding:.4vmin 2vmin;
+  font:700 2.6vmin/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 .5vmin 1.6vmin rgba(0,0,0,.4)}
+@keyframes wnRing{0%,100%{box-shadow:0 0 2vmin rgba(255,220,140,.35)}50%{box-shadow:0 0 4.5vmin rgba(255,220,140,.75)}}
+@media (prefers-reduced-motion:reduce){.wn-music div.tonight{animation:none}}
+.wn-sample{margin-top:2.4vmin;font-size:2.2vmin;font-style:italic;color:var(--ink-quiet)}
+.wn-sample:empty{display:none}
+
+/* Lights by the numbers: one enormous figure. */
+.wn-numbers h1{font-size:clamp(5rem,21vmin,18rem);line-height:.95;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 3vmin rgba(255,220,140,.55),0 .3vmin 1vmin rgba(0,0,0,.4)}
+.wn-numbers h1 em{display:block;font-size:.34em;margin-top:1vmin}
+
+/* The six looks, as named chips, on the slide that asks which one people like. */
+.wn-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:1.6vmin;margin:4vmin auto 0;max-width:120vmin}
+.wn-chips span{border:.35vmin solid var(--paper);border-radius:999px;padding:1vmin 2.6vmin;color:#fff;
+  font:600 2.7vmin/1.2 var(--sans);letter-spacing:.06em;box-shadow:0 .5vmin 1.6vmin rgba(0,0,0,.4)}
+.wn-ask .wn-chips + .sub{font-size:2.8vmin;max-width:46ch}

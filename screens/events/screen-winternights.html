@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../../images/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="event-deck.css">
-<link rel="stylesheet" href="event-winternights.css?v=20261201k">
+<link rel="stylesheet" href="event-winternights.css?v=20261201l">
 <!-- In-event deck for Winter Nights. Redesigned 2026-09-25 from Bev's actual
      flyer (winternights.jpg — NOT the -2/-3 files, which are AI mockups and
      must never be shown as real park photography). A gift-tag treatment for
@@ -56,6 +56,13 @@ window.SLIDES = [
     '<div class="wn-ask"><div class="label">This screen is a draft</div><h1>What would you<br><em>change?</em></h1><div class="sub">A slide that is wrong, dull, or hard to read from where you are standing. Tell Randy.</div></div>' },
   { id: 'ask-add', html:
     '<div class="wn-ask"><div class="label">This screen is a draft</div><h1>What is<br><em>missing?</em></h1><div class="sub">What should a visitor learn from this screen on a Winter Night? Tell Randy what slide to add.</div></div>' },
+  { id: 'ask-colors', seconds: 7, html:
+    '<div class="wn-ask"><div class="label">This screen is a draft</div><h1>Which look<br><em>do you like?</em></h1><div class="wn-chips"><span style="background:linear-gradient(120deg,#5a1f26 30%,#24503a)">Wine &amp; Pine</span><span style="background:#9b2a30">Candy Glitz</span><span style="background:#146b45">Emerald Sparkle</span><span style="background:#24509c">Midnight Sapphire</span><span style="background:#1f7a72">Frosted Spruce</span><span style="background:#7d2f6e">Sugar Plum</span></div><div class="sub">Each slide wears one of these six; its name is in the bottom-left corner. Tell Randy your favorite.</div></div>' },
+  /* Lights by the numbers (2026-12-01). The figures are the holiday lights plan's own totals as of
+     2026-11-30 (95,182 lights, 108 displays, 3,401 feet of extension cord); they move as the plan
+     does, so check them the week of the event. data-count is what the big number counts up to. */
+  { id: 'numbers', seconds: 7, html:
+    '<div class="wn-ask wn-numbers"><div class="label">Winter Nights by the numbers</div><h1><span id="wnCount" data-count="95182">95,182</span><em>lights</em></h1><div class="sub">108 displays, more than half a mile of extension cord, and most of it hung by volunteers.</div></div>' },
   /* The walk to an attraction, flown over the park map (added 2026-12-01). Each plays
      winternights-flyover.html, a GENERATED page, inside the slide; the script at the bottom of
      this file starts it when the slide comes up. seconds = the length of that walk plus a beat
@@ -79,8 +86,12 @@ window.SLIDES = [
   { id: 'fairy', html:
     '<div class="copy"><div class="label">Fairy Garden</div><h2>Look down.<br><em>Somebody small lives here.</em></h2><div class="rule"></div><div class="body">Beside the Office: follow the red line. <span class="todo">[One line on what to look for.]</span></div></div><div class="photo-col wn-walk"><iframe src="winternights-fairywalk.html?v=20261201b" title="The walk from the Galleria to the Fairy Garden" tabindex="-1"></iframe></div>' },
   { id: 'map', seconds: 9, html: '<iframe class="wn-map" src="winternights-map.html?v=20261201c" title="Map of the sixteen attractions" tabindex="-1"></iframe>' },
-  { id: 'music', html:
-    '<div class="copy"><div class="label">Live holiday music &middot; by the Galleria</div><div class="where"><div><b>Thursday</b><span>7:00 &middot; Sts. Peter &amp; Paul Catholic Church, sing-along</span></div><div><b>Friday</b><span>6:00 &middot; Trinity United Methodist Church handbell choir<br>7:45 &middot; Saint Stephen&rsquo;s Episcopal School student choir</span></div><div><b>Saturday</b><span>6:00 &middot; First Baptist Church of Palmetto, Joyful Sound Choir<br>7:45 &middot; Chorus of the Keys, men&rsquo;s a cappella</span></div><div><b>Sunday</b><span>6:00 &middot; Aloha Ukelele, a very large ukulele group</span></div></div></div>' },
+  /* Live music: all four nights are listed, and TONIGHT's is ringed in gold with a "Tonight!" tag
+     (the script at the bottom reads the date: December 17 to 20, 2026). On any other day it rings a
+     different night each time the slide comes up and says so in the small sample line, so the effect
+     can be seen before the event. */
+  { id: 'music', seconds: 7, html:
+    '<div class="copy"><div class="label">Live holiday music &middot; on the Galleria deck, just outside this room</div><div class="where wn-music"><div data-night="17"><b>Thursday</b><span>7:00 &middot; Sts. Peter &amp; Paul Catholic Church, sing-along</span></div><div data-night="18"><b>Friday</b><span>6:00 &middot; Trinity United Methodist Church handbell choir<br>7:45 &middot; Saint Stephen&rsquo;s Episcopal School student choir</span></div><div data-night="19"><b>Saturday</b><span>6:00 &middot; First Baptist Church of Palmetto, Joyful Sound Choir<br>7:45 &middot; Chorus of the Keys, men&rsquo;s a cappella</span></div><div data-night="20"><b>Sunday</b><span>6:00 &middot; Aloha Ukelele, a very large ukulele group</span></div></div><div class="wn-sample" id="wnMusicNote"></div></div>' },
   { id: 'food', html:
     '<div class="copy"><div class="label">Hungry? &middot; all four nights</div><div class="where wn-tight"><div><b>Gumbozilla</b><span>Seafood gumbo, grouper tacos</span></div><div><b>Bradentrucky</b><span>Fried chicken, salads, wings</span></div><div><b>Midnight Floridita</b><span>Street tacos, Cubans</span></div><div><b>Down the Barrel Pizza</b><span>Pizza, mozzarella sticks</span></div><div><b>Dad&rsquo;s Kettle Corn</b><span>Kettle, caramel and cheddar popcorn</span></div><div><b>Coastal Coffee House</b><span>Lattes, hot chocolate</span></div><div><b>Sweet Treats</b><span>Home-baked cookies and cakes, at the park&rsquo;s concession window</span></div><div><b>Gold Coast Eagle</b><span>Beer, wine, seltzers, holiday cocktails</span></div></div></div>' },
   { id: 'market', html:
@@ -202,6 +213,36 @@ window.SLIDES = [
     }
     new MutationObserver(check).observe(slide, { attributes: true, attributeFilter: ['class'] });
     check();
+  });
+})();
+</script>
+<script>
+// Two small touches that run when their slide comes up.
+(function(){
+  function onShow(id, fn){
+    var slide = document.getElementById('slide-' + id), was = false; if (!slide) return;
+    function check(){ var on = slide.classList.contains('on'); if (on && !was) fn(slide); was = on; }
+    new MutationObserver(check).observe(slide, { attributes: true, attributeFilter: ['class'] }); check();
+  }
+  // Music: ring tonight's performers. ?night=18 forces a night, for checking.
+  var NAMES = { 17: 'Thursday', 18: 'Friday', 19: 'Saturday', 20: 'Sunday' }, turn = 0;
+  var forced = new URLSearchParams(location.search).get('night');
+  onShow('music', function(slide){
+    var d = new Date(), real = (d.getFullYear() === 2026 && d.getMonth() === 11 && NAMES[d.getDate()]) ? d.getDate() : 0;
+    var night = +forced || real || [17, 18, 19, 20][turn++ % 4];
+    slide.querySelectorAll('[data-night]').forEach(function(c){ c.classList.toggle('tonight', +c.dataset.night === night); });
+    slide.querySelector('.wn-music').classList.add('has-tonight');
+    document.getElementById('wnMusicNote').textContent = (real || forced) ? '' : 'Sample: this is how the slide will look on ' + NAMES[night] + ' night.';
+  });
+  // Numbers: count up to the total.
+  onShow('numbers', function(){
+    var el = document.getElementById('wnCount'), to = +el.dataset.count, t0 = performance.now(), dur = 1800;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = to.toLocaleString('en-US'); return; }
+    (function step(now){
+      var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(to * e).toLocaleString('en-US');
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
   });
 })();
 </script>
