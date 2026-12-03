@@ -453,3 +453,12 @@ body:has(#slide-map.on) .logo-mark{height:5.4vmin}
 .wn-lvl .sp b{font:700 3.5vmin/1.12 var(--serif);color:var(--paper)}
 .wn-lvl.top .sp b{font-size:4.6vmin}
 .wn-lvl .sp.logo img{display:block;height:8.8vmin;max-width:31vmin;object-fit:contain;background:#fff;padding:.8vmin 1.3vmin;border-radius:.8vmin;box-sizing:border-box}
+/* Two sponsors whose badges cannot be read across a room (2026-12-03): the name carries the recognition. A cream
+   nameplate with the name in dark green beside the badge, bigger than the other logos. Only these two entries;
+   the shared logo rule above is untouched. On a 1080p TV: badges about 124 and 104 px, name about 41 px. (160 and 128 were tried: the slide grew
+   until the last row ran into the park logo in the corner.) */
+.wn-lvl .sp.plate{background:var(--paper);border-radius:1vmin;padding:.6vmin 2.6vmin .6vmin .8vmin;gap:2vmin;text-align:left}
+.wn-lvl .sp.plate b{font:700 3.8vmin/1.12 var(--sans);color:#183d2a}
+.wn-lvl .sp.plate img{max-width:none;padding:0;border-radius:.6vmin;background:none}
+.wn-lvl .sp.plate.sweetsong img{height:11.5vmin}
+.wn-lvl .sp.plate.mrfc img{height:9.6vmin}
