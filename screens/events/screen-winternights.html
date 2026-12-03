@@ -224,7 +224,7 @@ if (new URLSearchParams(location.search).get('pace') === 'normal') {
 // library (data/sources/media_library.json: public, found by its holiday tags), by its number.
 // To add one, add its number; to retire one, delete it.
 (function(){
-  var POOL = ["041", "050", "051", "052", "053", "077", "078", "079", "080", "108", "109", "110", "122", "130"];
+  var POOL = ["041", "050", "051", "052", "053", "077", "078", "079", "080", "108", "109", "110", "122", "234", "235", "236", "237", "238", "239"];   // 2026-12-02: six added by Randy; 130 retired (not festive enough)
   var BASE = 'https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000', last = '';
   POOL.forEach(function(n){ var im = new Image(); im.src = BASE + n + '/v1/web.jpg'; });   // fetch them once, up front
   document.querySelectorAll('.wn-snap img').forEach(function(img){
