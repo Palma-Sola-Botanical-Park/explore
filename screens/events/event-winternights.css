@@ -438,27 +438,22 @@ body:has(#slide-map.on) .logo-mark{height:5.4vmin}
 #slide-welcome .lines li+li,#slide-welcome-frame .lines li+li,#slide-welcome-marquee .lines li+li{margin-top:1.9vmin}
 #slide-welcome .lines,#slide-welcome-frame .lines{line-height:1.3}
 
-/* ── Sponsors slide (2026-12-03): Patty's sponsor levels, no dollar figures. Names are set in type; a logo sits on
-   a white plate because every logo file has a white ground. Smallest text here is the level name, 2.3vmin
-   (about 25 px on a 1080p TV). ── */
-.wn-thanks{justify-content:center}
+/* ── Sponsors slide (2026-12-03): Patty's sponsor levels, no dollar figures. Every sponsor is one cream plate of
+   the same height: a name in dark green, a logo, or a round badge with its name. The logos' white grounds are
+   blended into the cream (multiply), so a logo does not sit in a white box inside its plate. The top level's
+   plate has bigger lettering. Smallest text is the level name, 2.3vmin (about 25 px on a 1080p TV). ── */
+.wn-thanks{justify-content:center;padding-bottom:4vmin}   /* sits a little high, clear of the park logo in the corner */
 .wn-thanks h2{font-size:clamp(1.8rem,4.8vmin,4.2rem);margin-bottom:2.4vmin}
 .wn-lvls{display:grid;grid-template-columns:1fr 1fr;gap:1.4vmin 2vmin;width:100%}
-.wn-lvl{padding:1.1vmin 1.6vmin 1.3vmin;border-radius:1vmin;background:rgba(0,0,0,.26);border:.25vmin solid rgba(247,242,230,.32)}
+.wn-lvl{padding:1.1vmin 1.4vmin 1.3vmin;border-radius:1vmin;background:rgba(0,0,0,.26);border:.25vmin solid rgba(247,242,230,.32)}
 .wn-lvl.wide{grid-column:1 / -1}
 .wn-lvl .t{font:700 2.3vmin/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1vmin}
-.wn-lvl .who{display:flex;align-items:center;justify-content:center;gap:1vmin 3.4vmin;min-height:8.8vmin}
-.wn-lvl.top .who{min-height:5.4vmin}
-.wn-lvl .sp{display:inline-flex;align-items:center;gap:1.4vmin}
-.wn-lvl .sp b{font:700 3.5vmin/1.12 var(--serif);color:var(--paper)}
-.wn-lvl.top .sp b{font-size:4.6vmin}
-.wn-lvl .sp.logo img{display:block;height:8.8vmin;max-width:31vmin;object-fit:contain;background:#fff;padding:.8vmin 1.3vmin;border-radius:.8vmin;box-sizing:border-box}
-/* Two sponsors whose badges cannot be read across a room (2026-12-03): the name carries the recognition. A cream
-   nameplate with the name in dark green beside the badge, bigger than the other logos. Only these two entries;
-   the shared logo rule above is untouched. On a 1080p TV: badges about 124 and 104 px, name about 41 px. (160 and 128 were tried: the slide grew
-   until the last row ran into the park logo in the corner.) */
-.wn-lvl .sp.plate{background:var(--paper);border-radius:1vmin;padding:.6vmin 2.6vmin .6vmin .8vmin;gap:2vmin;text-align:left}
-.wn-lvl .sp.plate b{font:700 3.8vmin/1.12 var(--sans);color:#183d2a}
-.wn-lvl .sp.plate img{max-width:none;padding:0;border-radius:.6vmin;background:none}
-.wn-lvl .sp.plate.sweetsong img{height:11.5vmin}
-.wn-lvl .sp.plate.mrfc img{height:9.6vmin}
+.wn-lvl .who{display:flex;align-items:stretch;justify-content:center;gap:1.5vmin}
+.wn-lvl .sp{display:inline-flex;align-items:center;justify-content:center;gap:1.4vmin;height:9.8vmin;padding:0 1.7vmin;flex:0 0 auto;box-sizing:border-box;
+  background:var(--paper);border-radius:1vmin;box-shadow:0 .5vmin 1.4vmin rgba(0,0,0,.28)}
+.wn-lvl .sp b{font:700 3.3vmin/1.1 var(--serif);color:#183d2a;white-space:nowrap}
+.wn-lvl.top .sp{padding:0 4vmin}
+.wn-lvl.top .sp b{font-size:4.4vmin}
+.wn-lvl .sp img{display:block;height:7.2vmin;max-width:22vmin;object-fit:contain;mix-blend-mode:multiply}
+.wn-lvl .sp img.badge{height:8.6vmin;max-width:none;mix-blend-mode:normal;border-radius:.5vmin}
+.wn-lvl .sp img.badge + b{text-align:left}
