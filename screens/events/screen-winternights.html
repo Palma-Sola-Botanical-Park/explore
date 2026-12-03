@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../../images/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="event-deck.css">
-<link rel="stylesheet" href="event-winternights.css?v=20261202a">
+<link rel="stylesheet" href="event-winternights.css?v=20261203c">
 <!-- In-event deck for Winter Nights. Redesigned 2026-09-25 from Bev's actual
      flyer (winternights.jpg — NOT the -2/-3 files, which are AI mockups and
      must never be shown as real park photography). A gift-tag treatment for
@@ -126,8 +126,11 @@ window.SLIDES = [
      or names from Bev; add or remove tiles to fit. */
   { id: 'crew', seconds: 9, html:
     '<div class="wn-crew"><div class="wn-idea">Approved &middot; waiting on the photos</div><div class="label">A photo of each committee, having fun</div><div class="wn-teams"><figure class="wn-team"><div class="wn-pair"><div class="ph a"><b>Photo 1</b>Everyone smiling nicely</div><div class="ph b"><b>Photo 2</b>Same people, same spot, being silly</div></div><figcaption>Events Committee</figcaption></figure><figure class="wn-team"><div class="wn-pair"><div class="ph a"><b>Photo 1</b>Everyone smiling nicely</div><div class="ph b"><b>Photo 2</b>Same people, same spot, being silly</div></div><figcaption>Lights Committee</figcaption></figure></div><div class="sub">We had a good time doing this.</div></div>' },
-  { id: 'sponsors', html:
-    '<div class="wn-crew"><div class="wn-idea">Approved &middot; waiting on the sponsor list</div><div class="label">A thank-you to our sponsors</div><h2>Our sponsors keep<br><em>Winter Nights free.</em></h2><div class="wn-sponsors"><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div><div class="ph">Sponsor logo or name</div></div></div>' },
+  /* SPONSORS (2026-12-03): the list is Patty's updated sponsor sign, grouped by its levels WITHOUT the dollar
+     figures (Randy: no dollars). Six have logos (images/sponsors/); the rest are names set in type. To add one:
+     a name is <span class="sp"><b>Name</b></span>, a logo is <span class="sp logo"><img ...></span>, inside its level. */
+  { id: 'sponsors', seconds: 7, html:
+    '<div class="wn-crew wn-thanks"><h2>Thank you to <em>our 2026 sponsors.</em></h2><div class="wn-lvls"><div class="wn-lvl wide top"><div class="t">Christmas Tree Level</div><div class="who"><span class="sp"><b>Sharon &amp; Tommy Howze</b></span></div></div><div class="wn-lvl wide"><div class="t">Christmas Cactus Level</div><div class="who"><span class="sp"><b>Steve &amp; Kristin Mead</b></span><span class="sp logo"><img src="../../images/sponsors/manatee-rare-fruit-council.jpg" alt="Manatee Rare Fruit Council"><b>Manatee Rare Fruit Council</b></span><span class="sp"><b>Barney Hass &amp; Jeanne Cowan</b></span></div></div><div class="wn-lvl"><div class="t">Poinsettia Level</div><div class="who"><span class="sp logo"><img src="../../images/sponsors/sweetsong-groves.jpg" alt="SweetSong Groves"><b>SweetSong Groves</b></span><span class="sp logo"><img src="../../images/sponsors/boyd-insurance-investments.webp" alt="Boyd Insurance &amp; Investments"></span></div></div><div class="wn-lvl"><div class="t">Mistletoe Level</div><div class="who"><span class="sp logo"><img src="../../images/sponsors/air-and-energy.jpg" alt="Air &amp; Energy"></span><span class="sp"><b>Josh Beyer &amp;<br>Karen Kaminski-Beyer</b></span></div></div><div class="wn-lvl"><div class="t">Holly Level</div><div class="who"><span class="sp"><b>Ken &amp; Eileen<br>Breuer</b></span><span class="sp logo"><img src="../../images/sponsors/zoller-autrey-architects.png" alt="Zoller Autrey Architects"></span><span class="sp"><b>Linda<br>Biscontine</b></span></div></div><div class="wn-lvl"><div class="t">In-Kind Sponsors</div><div class="who"><span class="sp"><b>Christie Leamon</b></span><span class="sp logo"><img src="../../images/sponsors/staples.png" alt="Staples"></span></div></div></div></div>' },
 ];
 // NORMAL SPEED (2026-12-02): screen-winternights.html?pace=normal plays at event pace, so the sped-up draft and
 // the real pace can be compared side by side. Twice as long on every slide; the two flyovers already run at

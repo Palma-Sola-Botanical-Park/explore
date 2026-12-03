@@ -437,3 +437,19 @@ body:has(#slide-map.on) .logo-mark{height:5.4vmin}
 /* Welcome slides: each sentence on its own line with air between, so it does not read as one block (Randy 2026-12-02). */
 #slide-welcome .lines li+li,#slide-welcome-frame .lines li+li,#slide-welcome-marquee .lines li+li{margin-top:1.9vmin}
 #slide-welcome .lines,#slide-welcome-frame .lines{line-height:1.3}
+
+/* ── Sponsors slide (2026-12-03): Patty's sponsor levels, no dollar figures. Names are set in type; a logo sits on
+   a white plate because every logo file has a white ground. Smallest text here is the level name, 2.3vmin
+   (about 25 px on a 1080p TV). ── */
+.wn-thanks{justify-content:center}
+.wn-thanks h2{font-size:clamp(1.8rem,4.8vmin,4.2rem);margin-bottom:2.4vmin}
+.wn-lvls{display:grid;grid-template-columns:1fr 1fr;gap:1.4vmin 2vmin;width:100%}
+.wn-lvl{padding:1.1vmin 1.6vmin 1.3vmin;border-radius:1vmin;background:rgba(0,0,0,.26);border:.25vmin solid rgba(247,242,230,.32)}
+.wn-lvl.wide{grid-column:1 / -1}
+.wn-lvl .t{font:700 2.3vmin/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1vmin}
+.wn-lvl .who{display:flex;align-items:center;justify-content:center;gap:1vmin 3.4vmin;min-height:8.8vmin}
+.wn-lvl.top .who{min-height:5.4vmin}
+.wn-lvl .sp{display:inline-flex;align-items:center;gap:1.4vmin}
+.wn-lvl .sp b{font:700 3.5vmin/1.12 var(--serif);color:var(--paper)}
+.wn-lvl.top .sp b{font-size:4.6vmin}
+.wn-lvl .sp.logo img{display:block;height:8.8vmin;max-width:31vmin;object-fit:contain;background:#fff;padding:.8vmin 1.3vmin;border-radius:.8vmin;box-sizing:border-box}
