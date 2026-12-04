@@ -1183,19 +1183,31 @@ function drawData() {
 
       return h + '<p class="hint">Planned is the map\'s own estimate, before any reading. When finished scales a reading up by the percent done at the time. If the readings hold applies what the measured light strings showed to the light strings not yet measured. Attractions, trees, sidewalk lights and sign lights are each their own thing, so one keeps its plan until it has its own reading. Red is a reading more than 25 percent over the plan or under 60 percent of it, and at least a quarter amp away; a smaller gap is within what the clamp can tell apart. Dark yellow is a reading taken under ' + EARLY + '% done, or one where ' + STALE + ' points more have gone up since.</p>';
     };
-    var cordRpt = function () { var T = cordTotals(), lens = Object.keys(T.by).map(Number).sort(function (a, b) { return a - b; }), onh = 0, onhFt = 0, left = T.runs - T.placed, pc = T.runs ? Math.round(T.placed / T.runs * 100) : 0;
-      lens.forEach(function (n) { var r = T.by[n], hv = Math.max(0, r.own - r.placed); onh += hv; onhFt += hv * n; });
-      var rows = T.list.slice().sort(function (a, b) { return (a.a.inplace ? 1 : 0) - (b.a.inplace ? 1 : 0) || b.a.need - a.a.need; });
-      function cordTxt(a) { return a.cords ? a.cords.map(function (c) { return num(c.len) + ' ft'; }).join(' + ') : '<b style="color:#b00020">none in the bins: buy a ' + (a.buy === 125 ? '100 ft and a short one' : a.buy + ' ft') + '</b>'; }
-      return '<h2>All cord runs</h2><p class="lead">Every display and splitter that needs a cord from where it plugs in. In place means the cord is run and plugged in.</p>' +
-        tl([['Cords in place', T.placed + ' of ' + T.runs], ['Complete', pc + '%'], ['Left to run', left + ' runs, ' + num(T.ftLeft) + ' ft']]) +
-        '<div style="background:#e4e0d4;border-radius:6px;height:22px;overflow:hidden;margin-top:4px"><i style="display:block;height:100%;width:' + pc + '%;background:#2d6a35"></i></div>' +
-        '<h2>Cords in the bins against the runs left</h2>' + tl([['In the bins', onh + ' cords, ' + num(onhFt) + ' ft'], ['Runs left', left], T.buy ? ['Runs with no cord', '<span style="color:#b00020">' + T.buy + '</span>'] : ['Runs with no cord', '0']]) +
-        '<table class="lt"><tr><th>Length</th><th class="n">In place</th><th class="n">In the bins</th><th class="n">Runs left want</th><th class="n">Spare</th></tr>' +
-        lens.map(function (n) { var r = T.by[n], hv = Math.max(0, r.own - r.placed), sp = hv - r.want; return '<tr><td>' + num(n) + ' ft</td><td class="n">' + r.placed + '</td><td class="n"><b>' + hv + '</b></td><td class="n">' + r.want + '</td><td class="n">' + (sp < 0 ? '<b style="color:#b00020">' + (-sp) + ' short</b>' : sp) + '</td></tr>'; }).join('') + '</table>' +
-        '<p class="hint">Each run left is given the shortest cord in the bins that reaches, with a fifth extra for slack. A cord in place comes out of the bins by its length; which cord and which gauge is not tracked.</p>' +
-        '<h2>The runs</h2><table class="lt"><tr><th>Name</th><th class="n">Feet needed</th><th>Cord</th><th>Status</th></tr>' +
-        rows.map(function (x) { var po = parentOf(x.l); return '<tr' + pickRow('load', x.l.id) + '><td>' + esc(x.l.name) + (po ? '<div class="hint">from ' + esc(po.name) + '</div>' : '') + '</td><td class="n">' + num(x.a.need) + '</td><td>' + cordTxt(x.a) + '</td><td><b style="color:' + (x.a.inplace ? '#1a3a1f' : '#9a5b00') + '">' + (x.a.inplace ? 'In place' : 'Planned') + '</b></td></tr>'; }).join('') + '</table>'; };
+    var cordRpt = function () { var BUYS = [10, 25, 50, 100], pool = ((doc.meta && doc.meta.cords) || []).map(function (c) { return {len: Number(c.len), ga: Number(c.ga) || 16, color: c.color || ''}; }).sort(function (x, y) { return x.len - y.len || x.ga - y.ga; }), by = {}, needs = [], R = [];
+      var CCOL = {orange: '#f08a1c', green: '#2e9b57', black: '#222', yellow: '#f2d21f', red: '#d62828', pink: '#f29ac0', white: '#fff', blue: '#2a6fdb', gray: '#9a9a9a'};
+      function sw(col) { var ws = String(col || '').toLowerCase().replace('dark ', '').split(/[\/-]/), a = CCOL[ws[0]] || '#bbb', b = CCOL[ws[1]] || a; return '<i style="display:inline-block;width:16px;height:16px;border-radius:50%;border:1px solid #555;vertical-align:-2px;margin-right:5px;background:linear-gradient(90deg,' + a + ' 50%,' + b + ' 50%)"></i>'; }
+      function g(n) { return by[n] = by[n] || {len: n, own: 0, placed: 0, use: 0, buy: 0}; }
+      pool.forEach(function (c) { g(c.len).own++; });
+      doc.loads.forEach(function (l) { var po = parentOf(l); if (!po || l.kind === 'tree') return; var f = feet(l, po), x = Number(l.cord_extra) > 0 ? Number(l.cord_extra) : 0, n = f * SLACK + x, r = {l: l, po: po, n: n, pcs: [], inplace: false};
+        if (l.cord_in) { r.inplace = true; (l.cord_len || []).forEach(function (c) { c = Number(c); var i = -1; pool.forEach(function (x, k) { if (x.len === c) i = k; }); var o = i >= 0 ? pool.splice(i, 1)[0] : {len: c, ga: 16, color: ''}; g(c).placed++; r.pcs.push(o); }); R.push(r); return; }
+        if (f < 6 && !x) return; R.push(r);
+        if (n > 100) { needs.push({n: 100, r: r}); if (n - 100 > 3) needs.push({n: n - 100, r: r}); }
+        else needs.push({n: n > 50 && n <= 57 && !x ? 50 : n, r: r}); });
+      needs.sort(function (x, y) { return y.n - x.n; }).forEach(function (q) { var i = -1; for (var k = 0; k < pool.length; k++) if (pool[k].len >= q.n) { i = k; break; }
+        var c, bought = i < 0; if (!bought) c = pool.splice(i, 1)[0]; else { c = {len: BUYS.filter(function (z) { return z >= q.n; })[0] || 100, buy: true}; g(c.len).buy++; } g(c.len).use++; q.r.pcs.push(c); });
+      var lens = Object.keys(by).map(Number).sort(function (x, y) { return y - x; }), buyTxt = lens.filter(function (n) { return by[n].buy; }).map(function (n) { return by[n].buy + ' × ' + n + ' ft'; }).join(' and ');
+      var isBuy = function (r) { return r.pcs.some(function (c) { return c.buy; }); }, not = R.filter(isBuy), cov = R.filter(function (r) { return !isBuy(r); }), placed = R.filter(function (r) { return r.inplace; }).length;
+      var bn = function (x, y) { return y.n - x.n; }; not.sort(bn); cov.sort(function (x, y) { return (x.inplace ? 1 : 0) - (y.inplace ? 1 : 0) || y.n - x.n; });
+      function nm(r) { return esc(r.l.name) + '<div style="font-size:17px;color:#5b5646">from ' + esc(r.po.name) + '</div>'; }
+      function pcs(r) { return r.pcs.slice().sort(function (x, y) { return y.len - x.len; }).map(function (c) { return c.buy ? '<b style="color:#b00020">buy a ' + c.len + '</b>' : '<span style="white-space:nowrap' + (c.ga < 16 ? ';font-weight:700' : '') + '">' + sw(c.color) + c.len + ' ft' + (c.color ? ' ' + esc(c.color.toLowerCase()) : '') + (c.ga < 16 ? ', ' + c.ga + ' gauge' : '') + '</span>'; }).join(' + '); }
+      function tab(xs, last) { return '<table class="lt"><tr><th>Run, and ' + last + '</th><th class="n">Feet</th></tr>' + xs.map(function (r) { return '<tr' + pickRow('load', r.l.id) + '><td>' + nm(r) + '<div style="font-size:17px;margin-top:4px;line-height:1.7">' + pcs(r) + (r.inplace ? ' <b style="color:#1a3a1f">in place</b>' : '') + '</div></td><td class="n" style="vertical-align:top">' + num(r.n) + '</td></tr>'; }).join('') + '</table>'; }
+      return '<div style="background:#1a3a1f;color:#fff;border-radius:10px;padding:14px 16px;margin:10px 0 14px;font-size:19px">Buy list<b style="display:block;font-size:30px;color:#eabc5a">' + (buyTxt || 'Nothing to buy') + '</b>' + (not.length ? 'That covers the ' + not.length + (not.length === 1 ? ' run' : ' runs') + ' not covered now.' : 'Every run is covered.') + (by[100] && by[100].buy ? '' : ' No 100 ft cords needed.') + '</div>' +
+        tl([['Runs', R.length], ['Covered', cov.length], ['Not covered', '<span style="color:' + (not.length ? '#b00020' : '#1a3a1f') + '">' + not.length + '</span>'], ['In place', placed]]) +
+        '<h2>Not covered: ' + not.length + '</h2>' + (not.length ? '<p class="lead">No cord you own is left for these. The red part is what to buy.</p>' + tab(not, 'what to buy') : '<p class="lead">None. Every run has a cord.</p>') +
+        '<h2>Covered: ' + cov.length + '</h2><p class="lead">A cord you own reaches each of these, longest first.</p>' + tab(cov, 'the cords from the bins') +
+        '<h2>By length</h2><table class="lt"><tr><th>Length</th><th class="n">You own</th><th class="n">In place</th><th class="n">Runs left use</th><th class="n">To buy</th></tr>' +
+        lens.map(function (n) { var r = by[n]; return '<tr' + (r.buy ? ' style="background:#fdf0cf"' : '') + '><td><b>' + n + ' ft</b></td><td class="n">' + r.own + '</td><td class="n">' + r.placed + '</td><td class="n">' + r.use + '</td><td class="n">' + (r.buy ? '<b>Buy ' + r.buy + '</b>' : '') + '</td></tr>'; }).join('') + '</table>' +
+        '<p style="font-size:17px">How it counts: each run gets the shortest cord you own that reaches, with a fifth extra for slack, plus any extra feet typed on the pin. A 100 goes only where nothing shorter reaches; a run over 100 ft is two cords joined. A cord marked in place comes out of what you own, by its length. The dot is the colour of the cord; bold is a heavier cord, 12 or 14 gauge, given to the longest run of its length. Contractor trees are not counted. Where pins sit roughly, this is rough.</p>'; };
     var OVER = 1.25;
     function rpt(xs, title, note, ys) {
       function mk(zs) { return zs.map(function (l) { var d = l.done != null ? Math.max(0, Math.min(100, Number(l.done) || 0)) : 0, n = lightsOf(l), r = lastR(l);
@@ -1619,7 +1631,7 @@ Promise.resolve(VIEW).then(function (d) {
   document.getElementById('vcords').onclick = function () { showCords = !showCords; this.className = showCords ? 'on' : ''; draw(); };
   document.getElementById('vhook').onclick = function () { window.open('/?hookup=1', '_blank'); };
   document.getElementById('vwork').onclick = function () { window.open('/?todo=1', '_blank'); };
-  setStatus('The plan as of December 3, 2026, 9:41 PM. Look only: nothing here can be changed.');
+  setStatus('The plan as of December 3, 2026, 9:50 PM. Look only: nothing here can be changed.');
   draw();
 }).catch(function (e) { setStatus('Could not load: ' + e, true); });
 </script>
