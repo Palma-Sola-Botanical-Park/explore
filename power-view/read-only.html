@@ -338,11 +338,11 @@ function cordPlan() {
   function take(item) { for (var i = 0; i < pool.length; i++) if (!pool[i].used && pool[i].c.item === String(item)) { pool[i].used = true; return pool[i].c; } return null; }
   function takeLen(len) { var best = null; pool.forEach(function (x) { if (!x.used && x.c.len === len && (!best || x.c.ga > best.c.ga)) best = x; }); if (best) { best.used = true; return best.c; } return {item: '', len: len, ga: 16, outs: 1, color: '', over: true}; }
   var placed = {}; doc.loads.forEach(function (l) { if (l.cord_in && l.kind !== 'tree' && parentOf(l)) placed[l.id] = (l.cord_len || []).map(takeLen); });
-  doc.loads.forEach(function (l) { var p = parentOf(l); if (!p || l.kind === 'tree') return; var f = feet(l, p);
-    if (placed[l.id]) { out[l.id] = {cords: placed[l.id], need: f * SLACK, locked: true, inplace: true}; return; }
-    if (f < 6) { out[l.id] = {none: true}; return; }
+  doc.loads.forEach(function (l) { var p = parentOf(l); if (!p || l.kind === 'tree') return; var f = feet(l, p), x = Number(l.cord_extra) > 0 ? Number(l.cord_extra) : 0, nd = f * SLACK + x;
+    if (placed[l.id]) { out[l.id] = {cords: placed[l.id], need: nd, locked: true, inplace: true}; return; }
+    if (f < 6 && !x) { out[l.id] = {none: true}; return; }
     var got = (lock[l.id] || []).map(take).filter(Boolean);
-    if (got.length) out[l.id] = {cords: got, need: f * SLACK, locked: true}; else needs.push({l: l, need: f * SLACK}); });
+    if (got.length) out[l.id] = {cords: got, need: nd, locked: true}; else needs.push({l: l, need: nd}); });
   needs.sort(function (a, b) { return b.need - a.need; }).forEach(function (n) {
     var best = null; pool.forEach(function (x) { if (!x.used && x.c.len >= n.need && (!best || x.c.len < best.c.len)) best = x; });
     if (best) { best.used = true; out[n.l.id] = {cords: [best.c], need: n.need}; } else out[n.l.id] = {buy: buySize(n.need), need: n.need}; });
@@ -360,11 +360,13 @@ function setCordsOnHand(len, v) { doc.meta = doc.meta || {}; var cs = doc.meta.c
   var top = cs.reduce(function (m, c) { return Math.max(m, Number(c.item) || 0); }, 0);
   while (have < target) { cs.push({item: String(++top), len: len, ga: 16, outs: 1, color: '', est: true}); have++; }
   while (have > target) { var ix = -1; cs.forEach(function (c, i) { if (c.len === len && (ix < 0 || (c.est ? 1 : 0) > (cs[ix].est ? 1 : 0) || ((c.est ? 1 : 0) === (cs[ix].est ? 1 : 0) && c.ga >= cs[ix].ga))) ix = i; }); if (ix < 0) break; cs.splice(ix, 1); have--; } }
-function cordHtml(it) { var p = parentOf(it); if (!p) return ''; var a = cordPlan()[it.id]; if (!a) return ''; if (a.none) return '<h3>Cord</h3><p class="hint">Sits at its outlet: no cord needed.</p>';
+function cordHtml(it) { var p = parentOf(it); if (!p) return ''; var a = cordPlan()[it.id]; if (!a) return '';
+  var ex = '<div class="row"><div><input type="number" min="0" step="5" id="cex" value="' + (Number(it.cord_extra) > 0 ? esc(it.cord_extra) : '') + '" placeholder="0"></div><div><p style="margin:8px 0 0">extra feet the map cannot see: a drop through the deck, a detour</p></div></div>';
+  if (a.none) return '<h3>Cord</h3><p class="hint">Sits at its outlet: no cord needed.</p>' + ex;
   var lens = it.cord_in ? (it.cord_len || []) : a.cords ? a.cords.map(function (c) { return c.len; }) : [a.buy === 125 ? 100 : a.buy];
   return '<h3>Cord</h3><p style="margin:4px 0">Needs about ' + num(a.need) + ' ft. ' + (it.cord_in ? '' : a.cords ? 'Planned: a ' + lens.join(' + ') + ' ft cord from the bins.' : 'No cord in the bins reaches: a ' + (a.buy === 125 ? '100 ft and a short one' : a.buy + ' ft') + ' to buy.') + '</p>' +
     '<label class="check"><input type="checkbox" id="cin"' + (it.cord_in ? ' checked' : '') + '>Cord in place and plugged in</label>' +
-    (it.cord_in ? '<div class="row"><div><input type="text" id="cinlen" value="' + esc(lens.join('+')) + '"></div><div><p style="margin:8px 0 0">feet of cord used. Two joined: 100+25</p></div></div>' : ''); }
+    (it.cord_in ? '<div class="row"><div><input type="text" id="cinlen" value="' + esc(lens.join('+')) + '"></div><div><p style="margin:8px 0 0">feet of cord used. Two joined: 100+25</p></div></div>' : '') + ex; }
 function cordName(c) { return '#' + c.item + ' · ' + num(c.len) + ' ft · ' + c.ga + '-gauge' + (c.outs > 1 ? ' · ' + c.outs + ' outlets' : '') + (c.color ? ' · ' + c.color.toLowerCase() : ''); }
 function drawCordList(plan) {
   var el = document.getElementById('cordlist'); if (!el) return; if (!showCords || !plan) { el.innerHTML = ''; return; }
@@ -838,6 +840,8 @@ function drawFormEdit() {
   if (genl) genl.onchange = function () { if (genl.checked) it.early = true; else delete it.early; changed(); };
   var cin = document.getElementById('cin');
   if (cin) cin.onchange = function () { if (cin.checked) { var ca = cordPlan()[it.id] || {}; it.cord_in = true; it.cord_len = ca.cords ? ca.cords.map(function (c) { return c.len; }) : ca.buy ? [ca.buy === 125 ? 100 : ca.buy] : []; } else { delete it.cord_in; delete it.cord_len; } changed(); };
+  var cex = document.getElementById('cex');
+  if (cex) cex.onchange = function () { if (Number(cex.value) > 0) it.cord_extra = Math.round(Number(cex.value)); else delete it.cord_extra; changed(); };
   var cinlen = document.getElementById('cinlen');
   if (cinlen) cinlen.onchange = function () { it.cord_len = String(cinlen.value).split(/[^0-9.]+/).map(Number).filter(function (n) { return n > 0; }); changed(); };
   var reu = document.getElementById('reu');
@@ -1615,7 +1619,7 @@ Promise.resolve(VIEW).then(function (d) {
   document.getElementById('vcords').onclick = function () { showCords = !showCords; this.className = showCords ? 'on' : ''; draw(); };
   document.getElementById('vhook').onclick = function () { window.open('/?hookup=1', '_blank'); };
   document.getElementById('vwork').onclick = function () { window.open('/?todo=1', '_blank'); };
-  setStatus('The plan as of December 3, 2026, 8:01 PM. Look only: nothing here can be changed.');
+  setStatus('The plan as of December 3, 2026, 8:26 PM. Look only: nothing here can be changed.');
   draw();
 }).catch(function (e) { setStatus('Could not load: ' + e, true); });
 </script>
