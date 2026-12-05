@@ -19,6 +19,13 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .eyebrow{font-size:var(--t);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .card{transition:opacity .6s}
 .card.off{opacity:0;pointer-events:none}
+/* once the card has faded, a one-line reminder of the two choices stays at the top (not on a phone, where everything fades) */
+#mini{position:fixed;left:4vmin;top:4vmin;background:rgba(8,14,10,.74);border:1px solid rgba(234,188,90,.4);border-radius:999px;padding:.9vmin 2.2vmin;font-size:var(--t);opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+#mini span{font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-right:.8em}
+#mini b{font-weight:700;margin-right:1.6em}
+#mini b:last-child{margin-right:0}
+.card.off ~ #mini{opacity:1}
+@media (max-width:820px),(max-height:520px){#mini{display:none}}
 .card .k{font-size:var(--t);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(253,252,248,.7);margin-top:1.6vmin}
 .card h1{font:700 max(26px,4.2vmin)/1.1 var(--serif);margin:.3vmin 0 .5vmin}
 .card p{font-size:max(17px,2.1vmin);line-height:1.3;color:rgba(253,252,248,.9)}
@@ -47,6 +54,7 @@ body.idle #bar{opacity:0;pointer-events:none}
   <div class="k" id="kf"></div><h1 id="name"></h1><p id="desc"></p>
   <div class="k" id="ka"></div><h1 id="aname"></h1><p id="tn"></p>
   <p class="sp" id="hint">Change either one with the buttons at the bottom.</p></div>
+<div id="mini"><span>Fireworks</span><b id="mf"></b><span>Tunnel arches</span><b id="ma"></b></div>
 <div id="view"></div>
 <div id="fade"></div>
 <div id="bar">
@@ -117,6 +125,7 @@ function makeArch(a){ var pts = [], N = 28, ax = a[2] ? 0 : 1, ay = a[2] ? 1 : 0
 var VIEW = 'fly', SCATTER_SEED = 11, DUR = 10, SPACING = 13.5, COLOR_SEED = 5;
 
 /* ── the lights: one color per pole. A quarter multicolor, then white, then red, blue, green, purple. */
+var PEOPLE_COL = ['#66737f', '#75808a', '#5c6a79', '#807a74'];
 var COLORS = { white: '#fff0d0', red: '#ff2e2e', blue: '#3373ff', green: '#27e062', purple: '#b455ff' };
 var MULTI = ['#ff2e2e', '#27e062', '#3373ff', '#ffd23a', '#ff8a1e'];
 function pickColor(r){ var x = r(); return x < .25 ? 'multi' : x < .46 ? 'white' : x < .595 ? 'red' : x < .73 ? 'blue' : x < .865 ? 'green' : 'purple'; }
@@ -187,11 +196,14 @@ function setLayout(i){
   arches = ARCHES[acur].make().map(makeArch); arches.forEach(function(a, i){ a.i = i; });
   var al = ARCHES[acur].line.replace('Arches: ', ''); document.getElementById('tn').textContent = al.charAt(0).toUpperCase() + al.slice(1);
   document.getElementById('ka').textContent = 'Tunnel arches \u00b7 ' + (acur + 1) + ' of ' + ARCHES.length; document.getElementById('aname').textContent = ARCHES[acur].name;
+  document.getElementById('mf').textContent = L.name; document.getElementById('ma').textContent = ARCHES[acur].name;
   [].forEach.call(document.querySelectorAll('#topts button'), function(b, k){ b.classList.toggle('on', k === acur); });
-  var spots = m.walks.length ? [0.17, 0.36, 0.385, 0.62].map(function(f, k){ var w = m.walks[k % m.walks.length], a = 9 + f * 197, j = 0; while (j < w.length - 2 && w[j + 1][0] < a) j++;
-        var q = (a - w[j][0]) / (w[j + 1][0] - w[j][0]); return [a, w[j][1] + (w[j + 1][1] - w[j][1]) * q + (k % 2 ? 1.6 : -1.4)]; })
-      : [[26, 3], [58, -4], [61, -1.5], [96, 9], [130, -3]];
-  people = spots.filter(function(s){ return m.pts.every(function(p){ return Math.hypot(p[0] - s[0], p[1] - s[1]) > 5; }); });
+  // people, for scale: adults about 5 ft 8, a few children. On the walks, under the arches and out on the lawn.
+  var crowd = [[22, 1.5, 1], [24, -1.5, .94], [45, 2, 1], [63, -2.5, 1], [65, -.6, .62], [66.5, 1.4, .92], [84, 3, 1], [101, -2, 1], [103, 0, .9], [112, 2, 1.03],
+               [131, -1, 1], [133, 1.4, .6], [150, 2, .97], [168, -2, .95], [170, 0, 1.02], [186, 1, 1], [95, 15, 1], [95.6, 24, .9], [94.4, 45, 1], [96, 47, .64], [95, 62, .98],
+               [74, -31, 1], [76, -29.5, .93], [56, 31, 1], [58, 32.5, .66], [120, -24, 1], [30, -18, .96]];
+  if (m.walks.length === 2) crowd.forEach(function(c, k){ if (Math.abs(c[1]) < 5) c[1] += (k % 2 ? 1 : -1) * SPACING / 2; });
+  people = crowd.filter(function(s){ return m.pts.every(function(p){ return Math.hypot(p[0] - s[0], p[1] - s[1]) > 4.5; }); });
   document.getElementById('kf').textContent = 'Fireworks \u00b7 ' + (cur + 1) + ' of ' + LAYOUTS.length;
   document.getElementById('name').textContent = L.name; document.getElementById('desc').textContent = L.desc;
   var gaps = []; m.pts.forEach(function(p, a){ var best = 1e9; m.pts.forEach(function(q, b){ if (a !== b) best = Math.min(best, Math.hypot(p[0] - q[0], p[1] - q[1])); }); gaps.push(best); });
@@ -276,8 +288,12 @@ function frame(now){
       ctx.globalCompositeOperation = 'lighter';
       for (var k = 0; k < ap.length; k++) glowAt(ap[k], MULTI[(k + o.a.i * 2) % MULTI.length], .7, 2.8, .9);
       ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-    } else if (o.k === 'p'){ var pp = o.p; line(P(pp[0], pp[1], .2), P(pp[0], pp[1], 4.6), '#5f6c78', .85, 1.5);
-      var pc = toCam(P(pp[0], pp[1], 5.3)); if (pc[2] > NEAR){ var s5 = scr(pc); ctx.fillStyle = '#6d7a86'; ctx.beginPath(); ctx.arc(s5[0], s5[1], Math.max(1.2, F * .42 / pc[2]), 0, 6.283); ctx.fill(); }
+    } else if (o.k === 'p'){ var pp = o.p, k = pp[2], ca = toCam(P(pp[0], pp[1])), cb = toCam(P(pp[0], pp[1], 5.7 * k));
+      if (ca[2] > NEAR && cb[2] > NEAR){ var a = scr(ca), b = scr(cb), f = F / ca[2] * k, ux = (b[0] - a[0]) / 5.7, uy = (b[1] - a[1]) / 5.7;   // one foot up, on screen
+        var at = function(x, h){ return [a[0] + ux * h + f * x, a[1] + uy * h]; };
+        ctx.fillStyle = PEOPLE_COL[(pp[0] * 7 | 0) % PEOPLE_COL.length]; ctx.beginPath();
+        [[-.42, 0], [-.1, 0], [0, 2.6], [.1, 0], [.42, 0], [.5, 2.9], [.72, 4.65], [.3, 4.95], [-.3, 4.95], [-.72, 4.65], [-.5, 2.9]].forEach(function(q, i){ var t2 = at(q[0], q[1]); i ? ctx.lineTo(t2[0], t2[1]) : ctx.moveTo(t2[0], t2[1]); });
+        ctx.closePath(); ctx.fill(); var hd = at(0, 5.33); ctx.beginPath(); ctx.arc(hd[0], hd[1], Math.max(1, f * .37), 0, 6.283); ctx.fill(); }
     } else { o.c.poles.forEach(function(pl){
         for (var k = 0; k < NSEG; k += 3) line(pl.pts[k], pl.pts[Math.min(NSEG, k + 3)], 'rgba(190,170,110,.32)', .16, 1);
         ctx.globalCompositeOperation = 'lighter';
