@@ -38,7 +38,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 <div id="view"></div>
 <div id="fade"></div>
 <div id="bar"><span style="margin-left:0">Layout</span><span id="opts" style="display:contents"></span><div class="gap"></div>
-  <span>New arches</span><span id="topts" style="display:contents"></span><div class="gap"></div>
+  <span>Arches</span><span id="topts" style="display:contents"></span><div class="gap"></div>
   <span>Spacing</span><button data-s="12">12 ft</button><button data-s="13.5">13&frac12; ft</button><button data-s="15">15 ft</button>
   <button id="recolor">New colors</button><button id="pause">Pause</button></div>
 <div id="prog"></div>
@@ -79,18 +79,22 @@ var LAYOUTS = [
     make: function(s){ var du = Math.sqrt(Math.max(s * s - 100, 36)), uc = U0 + 2.5 * 13.5, o = [];
       for (var i = 0; i < 6; i++) o.push([uc + (i - 2.5) * du, i % 2 ? 9 : 19]); return { pts: mirror(o), walks: CENTER_WALK }; } }
 ];
-/* ── the tunnel arches (Randy 2026-12-05): each "tunnel" is one curved bar of red, white and green bulbs, about 8 ft
-   high and 10 ft wide; several in a row feel like a tunnel. Last year's eight run west toward the food court, just north
+/* ── the tunnel arches (Randy 2026-12-05): each "tunnel" is one curved bar of multicolor bulbs, about 8 ft
+   high and 10 ft wide; in a row about a foot and a half apart they feel like a tunnel. Last year's twelve run west toward the food court, just north
    of the Hibiscus bed (placed from the Tunnel pin on the lights map). Five more are new this year. [u, v, turn]: turn 0
    is an arch you walk through heading down the center line, 1 is one you walk through heading west. */
-var ARCH_GAP = 5, OLD_ROW = []; for (var _i = 0; _i < 8; _i++) OLD_ROW.push([95, 34 + _i * ARCH_GAP, 1]);
-function onLine(us){ return us.map(function(u){ return [u, 0, 0]; }); }
+var ARCH_GAP = 1.5, OLD_N = 12, OLD_ROW = []; for (var _i = 0; _i < OLD_N; _i++) OLD_ROW.push([95, 34 + _i * ARCH_GAP, 1]);
+function row(n){ return OLD_ROW.slice(0, n); }
+function run(u0, n, gap){ var o = []; for (var i = 0; i < n; i++) o.push([u0 + i * (gap || ARCH_GAP), 0, 0]); return o; }
+/* Twenty arches in all (Randy 2026-12-05: last year's twelve plus "a bunch more"), shared between two places:
+   the tunnel west to the food court and one on the center line toward the Grinch. */
 var ARCHES = [
-  { name: 'One tunnel', line: 'Five new arches close together on the center line, right after the fireworks, toward Serenity Garden.', make: function(){ return onLine([122, 127, 132, 137, 142]); } },
-  { name: 'Spread out', line: 'Five new arches spaced along the center line, all the way from the fireworks to Serenity Garden.', make: function(){ return onLine([122, 140, 158, 176, 194]); } },
-  { name: 'Both ends', line: 'Two new arches at the foot of the deck stairs, three after the fireworks.', make: function(){ return onLine([15, 20, 122, 127, 132]); } },
-  { name: 'Through the fireworks', line: 'Five new arches down the middle of the fireworks. Needs a clear center walk.', make: function(){ return onLine([46, 60, 74, 88, 102]); } },
-  { name: 'Last year only', line: 'No new arches. Only last year’s row of eight toward the food court.', make: function(){ return []; } }
+  { name: '8 after the fireworks', line: 'Arches: 12 toward the food court as last year, 8 on the center line right after the fireworks.', make: function(){ return row(12).concat(run(122, 8)); } },
+  { name: '8 at the Grinch', line: 'Arches: 12 toward the food court, 8 on the center line at the way in to the Grinch.', make: function(){ return row(12).concat(run(172, 8)); } },
+  { name: '10 and 10', line: 'Arches: 10 toward the food court, 10 on the center line after the fireworks.', make: function(){ return row(10).concat(run(122, 10)); } },
+  { name: '8 stretched', line: 'Arches: 12 toward the food court, 8 toward the Grinch set 4 feet apart, so they reach further.', make: function(){ return row(12).concat(run(122, 8, 4)); } },
+  { name: 'Two gates of 4', line: 'Arches: 12 toward the food court, 4 after the fireworks and 4 at the way in to the Grinch.', make: function(){ return row(12).concat(run(122, 4), run(176, 4)); } },
+  { name: 'Last year only', line: 'Arches: only last year’s tunnel of 12 toward the food court.', make: function(){ return row(12); } }
 ];
 var ACOL = ['#ff2e2e', '#fff0d0', '#27e062'], arches = [], acur = 0, apinned = false;
 function makeArch(a){ var pts = [], N = 28, ax = a[2] ? 0 : 1, ay = a[2] ? 1 : 0;      // the arch stands across its walking direction
@@ -165,8 +169,8 @@ var stars = (function(){ var r = rngOf(9), o = []; for (var i = 0; i < 140; i++)
 var clumps = [], walks = [], people = [], cur = 0, t0 = performance.now(), paused = false, pausedAt = 0;
 function setLayout(i){
   cur = (i + LAYOUTS.length) % LAYOUTS.length; var L = LAYOUTS[cur], m = L.make(SPACING);
-  clumps = m.pts.map(function(p, k){ return makeClump(p[0], p[1], k); }); walks = m.walks.concat([[[95, 0], [95, 34 + 8 * ARCH_GAP]]]);
-  arches = OLD_ROW.concat(ARCHES[acur].make()).map(makeArch);
+  clumps = m.pts.map(function(p, k){ return makeClump(p[0], p[1], k); }); walks = m.walks.concat([[[95, 0], [95, 34 + OLD_N * ARCH_GAP + 6]]]);
+  arches = ARCHES[acur].make().map(makeArch); arches.forEach(function(a, i){ a.i = i; });
   document.getElementById('tn').textContent = ARCHES[acur].line;
   [].forEach.call(document.querySelectorAll('#topts button'), function(b, k){ b.classList.toggle('on', k === acur); });
   var spots = m.walks.length ? [0.17, 0.36, 0.385, 0.62].map(function(f, k){ var w = m.walks[k % m.walks.length], a = 9 + f * 197, j = 0; while (j < w.length - 2 && w[j + 1][0] < a) j++;
@@ -249,7 +253,7 @@ function frame(now){
     } else if (o.k === 'a'){ var ap = o.a.pts;
       for (var k = 0; k < ap.length - 1; k += 2) line(ap[k], ap[Math.min(ap.length - 1, k + 2)], 'rgba(210,215,220,.3)', .2, 1);
       ctx.globalCompositeOperation = 'lighter';
-      for (var k = 0; k < ap.length; k++) glowAt(ap[k], ACOL[k % 3], .7, 2.8, .9);
+      for (var k = 0; k < ap.length; k++) glowAt(ap[k], MULTI[(k + o.a.i * 2) % MULTI.length], .7, 2.8, .9);
       ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
     } else if (o.k === 'p'){ var pp = o.p; line(P(pp[0], pp[1], .2), P(pp[0], pp[1], 4.6), '#5f6c78', .85, 1.5);
       var pc = toCam(P(pp[0], pp[1], 5.3)); if (pc[2] > NEAR){ var s5 = scr(pc); ctx.fillStyle = '#6d7a86'; ctx.beginPath(); ctx.arc(s5[0], s5[1], Math.max(1.2, F * .42 / pc[2]), 0, 6.283); ctx.fill(); }
