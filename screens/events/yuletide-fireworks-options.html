@@ -32,10 +32,10 @@ body.idle #bar{opacity:0;pointer-events:none}
 #bar .btns + .btns{margin-top:.9vmin}
 #bar .right .gh{text-align:right}
 #bar .right .btns{justify-content:flex-end}
-#bar .mid{flex:0 0 auto;padding-bottom:1.4vmin}
+#bar .mid{flex:0 0 auto;display:flex;flex-direction:column;gap:.8vmin;align-items:stretch}
 #bar button{font:600 var(--t)/1 var(--sans);color:var(--paper);background:rgba(20,34,24,.9);border:1px solid rgba(253,252,248,.35);border-radius:.7vmin;padding:1.1vmin 1.5vmin;cursor:pointer}
 #bar button.on{background:var(--gold);border-color:var(--gold);color:#1a2a12}
-#bar .mid button{padding:1.5vmin 3vmin;border-color:var(--gold)}
+#bar .mid button{padding:1.4vmin 2.6vmin;border-color:var(--gold)}
 #bar span{font-size:var(--t);opacity:.75;margin-right:.4vmin}
 #prog{position:fixed;left:0;bottom:0;height:.5vmin;background:var(--gold);width:0}
 </style>
@@ -52,7 +52,7 @@ body.idle #bar{opacity:0;pointer-events:none}
 <div id="bar">
   <div class="grp"><div class="gh">Fireworks</div><div class="btns" id="opts"></div>
     <div class="btns"><span>Clumps apart</span><button data-s="12">12 ft</button><button data-s="13.5">13&frac12; ft</button><button data-s="15">15 ft</button></div></div>
-  <div class="mid"><button id="pause">Pause</button></div>
+  <div class="mid"><button id="vdeck">Deck level</button><button id="vover">Overhead</button><button id="pause">Pause</button></div>
   <div class="grp right"><div class="gh">Tunnel arches</div><div class="btns" id="topts"></div></div>
 </div>
 <div id="prog"></div>
@@ -114,7 +114,7 @@ var ACOL = ['#ff2e2e', '#fff0d0', '#27e062'], arches = [], acur = 0, apinned = f
 function makeArch(a){ var pts = [], N = 28, ax = a[2] ? 0 : 1, ay = a[2] ? 1 : 0;      // the arch stands across its walking direction
   for (var k = 0; k <= N; k++){ var f = Math.PI * k / N, lat = 5 * Math.cos(f); pts.push([a[1] + ax * lat, 8 * Math.sin(f), a[0] + ay * lat]); }
   return { u: a[0], v: a[1], pts: pts }; }
-var SCATTER_SEED = 11, DUR = 10, SPACING = 13.5, COLOR_SEED = 5;
+var VIEW = 'fly', SCATTER_SEED = 11, DUR = 10, SPACING = 13.5, COLOR_SEED = 5;
 
 /* ── the lights: one color per pole. A quarter multicolor, then white, then red, blue, green, purple. */
 var COLORS = { white: '#fff0d0', red: '#ff2e2e', blue: '#3373ff', green: '#27e062', purple: '#b455ff' };
@@ -210,15 +210,17 @@ function ease(x){ return x < 0 ? 0 : x > 1 ? 1 : x * x * x * (x * (6 * x - 15) +
 function frame(now){
   requestAnimationFrame(frame);
   var t = ((paused ? pausedAt : now) - t0) / 1000;
-  if (t >= DUR){ if (cur === LAYOUTS.length - 1 && !apinned) acur = (acur + 1) % ARCHES.length; setLayout(cur + 1); t = 0; }
+  var still = VIEW !== 'fly';
+  if (still) t = 1;
+  else if (t >= DUR){ if (cur === LAYOUTS.length - 1 && !apinned) acur = (acur + 1) % ARCHES.length; setLayout(cur + 1); t = 0; }
   // the flight: stand on the deck, then rise in an arc out over the pond side to look down the whole lawn
-  var s = ease((t - 3.2) / 4.4), push = Math.min(t, 3.2) * .9;
+  var s = still ? (VIEW === 'over' ? 1 : 0) : ease((t - 3.2) / 4.4), push = still ? 0 : Math.min(t, 3.2) * .9;
   var A = [0, 10.5, 3 + push], C = [-70, 55, 5], B = [0, 130, -70], q = 1 - s;
   var E = [q * q * A[0] + 2 * q * s * C[0] + s * s * B[0], q * q * A[1] + 2 * q * s * C[1] + s * s * B[1], q * q * A[2] + 2 * q * s * C[2] + s * s * B[2]];
   setCam(E, [0, 5 - 5 * s, 112 - 18 * s]);
   document.getElementById('view').textContent = s < .5 ? 'From the Galleria deck' : 'From above';
-  document.getElementById('fade').style.opacity = Math.max(0, 1 - t / .45, 1 - (DUR - t) / .45);
-  document.getElementById('prog').style.width = (t / DUR * 100) + '%';
+  document.getElementById('fade').style.opacity = still ? 0 : Math.max(0, 1 - t / .45, 1 - (DUR - t) / .45);
+  document.getElementById('prog').style.width = still ? '0' : (t / DUR * 100) + '%';
 
   // sky and stars
   var sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#04070d'); sky.addColorStop(1, '#0c1626');
@@ -288,8 +290,14 @@ var topts = document.getElementById('topts');
 ARCHES.forEach(function(A, i){ var b = document.createElement('button'); b.textContent = A.name; b.onclick = function(){ acur = i; apinned = true; var k = (paused ? pausedAt : performance.now()) - t0; setLayout(cur); t0 = (paused ? pausedAt : performance.now()) - k; }; topts.appendChild(b); });
 [].forEach.call(document.querySelectorAll('#bar button[data-s]'), function(b){ b.onclick = function(){ SPACING = +b.dataset.s; setLayout(cur); }; });
 var pauseBtn = document.getElementById('pause');
-function togglePause(){ paused = !paused; if (paused) pausedAt = performance.now(); else t0 += performance.now() - pausedAt; pauseBtn.textContent = paused ? 'Play' : 'Pause'; pauseBtn.classList.toggle('on', paused); }
+/* Three ways to look (Randy 2026-12-05): hold the deck view, hold the overhead view, or fly. The bottom button plays or pauses the flight. */
+function showView(){ document.getElementById('vdeck').classList.toggle('on', VIEW === 'deck'); document.getElementById('vover').classList.toggle('on', VIEW === 'over');
+  pauseBtn.textContent = VIEW === 'fly' && !paused ? 'Pause' : 'Play'; }
+function setView(v){ VIEW = v; paused = false; t0 = performance.now(); showView(); }
+function togglePause(){ if (VIEW !== 'fly'){ setView('fly'); return; } paused = !paused; if (paused) pausedAt = performance.now(); else t0 += performance.now() - pausedAt; showView(); }
 pauseBtn.onclick = togglePause;
+document.getElementById('vdeck').onclick = function(){ setView('deck'); };
+document.getElementById('vover').onclick = function(){ setView('over'); };
 addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') setLayout(cur + 1); else if (e.key === 'ArrowLeft') setLayout(cur - 1); else if (e.key === ' ') { e.preventDefault(); togglePause(); } else if (/^[1-7]$/.test(e.key)) setLayout(+e.key - 1); });
 var bar = document.getElementById('bar'), idleT;
 function wake(){ document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(function(){ document.body.classList.add('idle'); }, 6000); }
@@ -297,7 +305,9 @@ addEventListener('mousemove', wake); addEventListener('touchstart', wake); wake(
 var qs = new URLSearchParams(location.search); if (qs.get('seconds')) DUR = Math.max(5, +qs.get('seconds'));
 if (qs.get('arches')){ acur = Math.max(0, Math.min(ARCHES.length - 1, +qs.get('arches') - 1)); }
 setLayout(qs.get('start') ? +qs.get('start') - 1 : 0);
-if (qs.get('at')){ paused = true; pausedAt = t0 + (+qs.get('at')) * 1000; pauseBtn.textContent = 'Play'; }
+if (qs.get('at')){ paused = true; pausedAt = t0 + (+qs.get('at')) * 1000; }
+if (qs.get('view') === 'deck' || qs.get('view') === 'over') VIEW = qs.get('view');
+showView();
 requestAnimationFrame(frame);
 </script>
 </body>
