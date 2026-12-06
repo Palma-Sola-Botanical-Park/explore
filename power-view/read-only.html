@@ -1085,8 +1085,9 @@ function drawData() {
       '<h2>Not covered: ' + not.length + '</h2>' + (not.length ? '<p class="lead">No cord you own is left for these. The red part is what to buy.</p>' + tab(not, 'what to buy') : '<p class="lead">None. Every run has a cord.</p>') +
       '<h2>Covered, still to run: ' + cov.length + '</h2><p class="lead">A cord you own reaches each of these, longest first.' + (function () { var j = cov.filter(function (r) { return r.joined; }).length; return j ? ' <b>' + j + '</b> ' + (j === 1 ? 'is' : 'are') + ' covered by joining leftover cords, marked "joined from leftovers".' : ''; })() + '</p>' + tab(cov, 'the cords from the bins') +
       '<h2>In place: ' + placed + '</h2>' + (placed ? '<p class="lead">Cords you have checked as in place and plugged in. Cream rows.</p>' + tab(inp, 'the cord in place') : '<p class="lead">None marked in place yet.</p>') +
-      '<h2>By length</h2><table class="lt"><tr><th>Length</th><th class="n">You own</th><th class="n">In place</th><th class="n">Runs left use</th><th class="n">To buy</th></tr>' +
-      lens.map(function (n) { var r = by[n]; return '<tr' + (r.buy ? ' style="background:#fdf0cf"' : '') + '><td><b>' + n + ' ft</b></td><td class="n">' + r.own + '</td><td class="n">' + r.placed + '</td><td class="n">' + r.use + '</td><td class="n">' + (r.buy ? '<b>Buy ' + r.buy + '</b>' : '') + '</td></tr>'; }).join('') + '</table>' +
+      '<h2>By length</h2><table class="lt" style="text-align:center"><tr>' + ['Length', 'You own', 'In place', 'Proj still to use', 'Proj extra', 'To buy'].map(function (t) { return '<th style="text-align:center">' + t + '</th>'; }).join('') + '</tr>' +
+      lens.map(function (n) { var r = by[n], ex = Math.max(0, r.own - r.placed - (r.use - r.buy)), c = function (v) { return '<td style="text-align:center">' + v + '</td>'; }; return '<tr' + (r.buy ? ' style="background:#fdf0cf"' : '') + '>' + c('<b>' + n + ' ft</b>') + c(r.own) + c(r.placed) + c(r.use) + c(ex ? '<b>' + ex + '</b>' : 0) + c(r.buy ? '<b>Buy ' + r.buy + '</b>' : '') + '</tr>'; }).join('') + '</table>' +
+      '<p style="font-size:17px">Proj is projected: Proj still to use is what the runs not yet in place will take, and Proj extra is what would be left in the bins after that.</p>' +
       '<p style="font-size:17px">How it counts: each run gets the shortest cord you own that reaches, with 15 percent extra for slack, plus any extra feet typed on the pin. A 100 goes only where nothing shorter reaches; a run over 100 ft is cords joined. Before anything goes on the buy list, two or three cords left in the bins are joined to reach; those runs say "joined from leftovers". A cord marked in place comes out of what you own, by its length. The dot is the colour of the cord; bold is a heavier cord, 12 or 14 gauge, given to the longest run of its length. Amps is everything that cord carries. Contractor trees are not counted. Where pins sit roughly, this is rough.</p>'; };
   var sps = doc.loads.filter(function (l) { return l.kind === 'splitter'; });
   var fullest = doc.circuits.reduce(function (m, c) { return Math.max(m, circuitW(c) / budget(c)); }, 0);
@@ -1647,7 +1648,7 @@ Promise.resolve(VIEW).then(function (d) {
   document.getElementById('vcords').onclick = function () { showCords = !showCords; this.className = showCords ? 'on' : ''; draw(); };
   document.getElementById('vhook').onclick = function () { window.open('/?hookup=1', '_blank'); };
   document.getElementById('vwork').onclick = function () { window.open('/?todo=1', '_blank'); };
-  setStatus('The plan as of December 6, 2026, 10:48 AM. Look only: nothing here can be changed.');
+  setStatus('The plan as of December 6, 2026, 10:56 AM. Look only: nothing here can be changed.');
   draw();
 }).catch(function (e) { setStatus('Could not load: ' + e, true); });
 </script>
