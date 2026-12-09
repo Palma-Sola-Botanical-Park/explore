@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../../images/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="event-deck.css">
-<link rel="stylesheet" href="event-winternights.css?v=20261203i">
+<link rel="stylesheet" href="event-winternights.css?v=20261208a">
 <!-- In-event deck for Winter Nights. Redesigned 2026-09-25 from Bev's actual
      flyer (winternights.jpg — NOT the -2/-3 files, which are AI mockups and
      must never be shown as real park photography). A gift-tag treatment for
@@ -174,17 +174,36 @@ if (new URLSearchParams(location.search).get('pace') === 'normal') {
 // whenever one is rebuilt, or browsers and kiosks keep showing the old copy (it happened 2026-12-01).
 // The flyover slides: start the walk from the beginning each time its slide comes up, and
 // unload it once the slide has faded out, so nothing animates behind the other slides.
+// VIDEO FIRST (2026-12-08): if a recording of the flyover sits in winternights-video-local/ (a folder
+// git ignores, copied by hand onto the Office and Galleria PCs), the slide plays that instead, because a
+// small PC plays a video far more smoothly than it can draw the flyover live. The file is named
+// fly-<trip>-<speed>.mp4, e.g. fly-what-1.01.mp4. No file there (the website, a PC not yet set up):
+// the live flyover plays, exactly as before.
 (function(){
   var speed = new URLSearchParams(location.search).get('speed');
   document.querySelectorAll('iframe.wn-fly').forEach(function(f){
     var slide = f.closest('.slide'), was = false, off;
+    var sp = (parseFloat(f.dataset.speed) || 2.6) * (parseFloat(speed) || 1);
+    var vid = document.createElement('video'), vidOK = false;
+    vid.className = 'wn-flyvid'; vid.muted = true; vid.playsInline = true; vid.preload = 'auto';
+    vid.setAttribute('aria-hidden', 'true');
+    vid.addEventListener('canplaythrough', function(){ vidOK = true; });
+    vid.addEventListener('error', function(){ vidOK = false; });
+    vid.src = 'winternights-video-local/fly-' + f.dataset.trip + '-' + sp + '.mp4';
+    f.parentNode.insertBefore(vid, f.nextSibling);
     function check(){
       var on = slide.classList.contains('on');
       if (on && !was){
         clearTimeout(off);
-        f.src = 'winternights-flyover.html?v=20261202z&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + ((parseFloat(f.dataset.speed) || 2.6) * (parseFloat(speed) || 1));
+        if (vidOK){
+          vid.classList.add('use'); vid.currentTime = 0;
+          var pl = vid.play(); if (pl && pl.catch) pl.catch(function(){});
+        } else {
+          vid.classList.remove('use');
+          f.src = 'winternights-flyover.html?v=20261202z&embed=1&hold=1&trip=' + f.dataset.trip + '&speed=' + sp;
+        }
       }
-      if (!on && was) off = setTimeout(function(){ f.removeAttribute('src'); }, 2000);
+      if (!on && was) off = setTimeout(function(){ f.removeAttribute('src'); vid.pause(); vid.classList.remove('use'); }, 2000);
       was = on;
     }
     new MutationObserver(check).observe(slide, { attributes: true, attributeFilter: ['class'] });
