@@ -87,6 +87,10 @@ var LAYOUTS = [
     make: function(s){ var o = []; for (var i = 0; i < PER; i++) o.push([U0 + i * s, 10]); return { pts: mirror(o), walks: CENTER_WALK }; } },
   { name: 'Funnel', desc: 'Two lines of ' + WORD + ' that start wide at the Galleria and close in toward Serenity Garden. The lawn looks longer.',
     make: function(s){ var o = [], dv = 16 / (PER - 1), du = Math.sqrt(s * s - dv * dv); for (var i = 0; i < PER; i++) o.push([U0 + i * du, 24 - i * dv]); return { pts: mirror(o), walks: CENTER_WALK }; } },
+  // Randy 2026-12-10: the 16 spare metal poles stand straight up along the walk at the deck end, so from the Galleria
+  // they read as the trunk and the funnel as the lit tree. Two rows of 8, a foot and a half off each edge of the walk.
+  { name: 'Christmas tree', desc: 'The funnel, with 16 straight poles lining the walk at the Galleria end. From the deck the straight poles are the trunk and the fireworks are the tree.',
+    make: function(s){ var m = LAYOUTS[1].make(s), t = []; for (var i = 0; i < 8; i++) t.push([12 + i * 3, 4.5], [12 + i * 3, -4.5]); return { pts: m.pts, walks: m.walks, trunk: t }; } },
   { name: 'Oval', desc: 'A ring of ' + NWORD + ' around open lawn. The walk goes in one end and out the other, on the center line.',
     make: function(s){ var b = (NCL > 12 ? 23 : 19) * s / 13.5, lo = b, hi = 5 * b, a, N = 2400;
       function per(a_){ var L = 0, px = 0, py = a_; for (var i = 1; i <= N; i++){ var t = i / N * 2 * Math.PI, x = b * Math.sin(t), y = a_ * Math.cos(t); L += Math.hypot(x - px, y - py); px = x; py = y; } return L; }
@@ -124,7 +128,7 @@ var VIEW = 'fly', SCATTER_SEED = 11, DUR = 10, SPACING = 10,     // 10 ft: what 
 
 /* ── the lights: one color per pole. A quarter multicolor, then white, then red, blue, green, purple. */
 var PEOPLE_COL = ['#66737f', '#75808a', '#5c6a79', '#807a74'];
-var COLORS = { white: '#fff0d0', red: '#ff2e2e', blue: '#3373ff', green: '#27e062', purple: '#b455ff' };
+var COLORS = { white: '#fff0d0', red: '#ff2e2e', blue: '#3373ff', green: '#27e062', purple: '#b455ff', warm: '#ffa64d' };
 var MULTI = ['#ff2e2e', '#27e062', '#3373ff', '#ffd23a', '#ff8a1e'];
 function pickColor(r){ var x = r(); return x < .25 ? 'multi' : x < .46 ? 'white' : x < .595 ? 'red' : x < .73 ? 'blue' : x < .865 ? 'green' : 'purple'; }
 var sprites = {};
@@ -137,6 +141,8 @@ function sprite(col){
 /* Bamboo poles run 10 to 22 feet, mostly above 15 (Randy 2026-12-10): three in four are 15 to 22 ft, the rest 10 to 15.
    A bulb about every 8 inches. A shorter pole is stiffer, so it arches less. */
 var BULB_FT = 2 / 3;
+function makeTrunk(u, v, idx){ var n = Math.round(15 / BULB_FT), pts = []; for (var k = 0; k <= n; k++) pts.push([v, 15 * k / n, u]);
+  return { u: u, v: v, trunk: true, poles: [{ pts: pts, col: 'warm', ph: idx * 1.7, len: 15, metal: true }] }; }
 function makeClump(u, v, idx){
   var r = rngOf(1000 + idx * 77), rc = rngOf(COLOR_SEED * 9973 + idx * 131), rot = r() * 6.283, poles = [];
   for (var i = 0; i < 5; i++){
@@ -195,7 +201,7 @@ var stars = (function(){ var r = rngOf(9), o = []; for (var i = 0; i < 140; i++)
 var clumps = [], walks = [], people = [], cur = 0, t0 = performance.now(), paused = false, pausedAt = 0;
 function setLayout(i){
   cur = (i + LAYOUTS.length) % LAYOUTS.length; var L = LAYOUTS[cur], m = L.make(SPACING);
-  clumps = m.pts.map(function(p, k){ return makeClump(p[0], p[1], k); }); walks = m.walks.concat([[[95, 0], [95, 34 + OLD_N * ARCH_GAP + 6]]]);
+  clumps = m.pts.map(function(p, k){ return makeClump(p[0], p[1], k); }).concat((m.trunk || []).map(function(p, k){ return makeTrunk(p[0], p[1], k); })); walks = m.walks.concat([[[95, 0], [95, 34 + OLD_N * ARCH_GAP + 6]]]);
   var endU = Math.max.apply(null, m.pts.map(function(q){ return q[0]; }));
   arches = ARCHES[acur].make(Math.max(122, endU + 12)).map(makeArch); arches.forEach(function(a, i){ a.i = i; });
   var al = ARCHES[acur].line.replace('Arches: ', ''); document.getElementById('tn').textContent = al.charAt(0).toUpperCase() + al.slice(1);
@@ -280,7 +286,7 @@ function frame(now){
   if (hy > -H && hy < H){ var hz = ctx.createLinearGradient(0, hy, 0, hy + H * .16); hz.addColorStop(0, 'rgba(12,22,38,1)'); hz.addColorStop(1, 'rgba(12,22,38,0)'); ctx.fillStyle = hz; ctx.fillRect(0, hy - 1, W, H * .16 + 1); }
   // pools of light on the grass under each clump
   ctx.globalCompositeOperation = 'lighter';
-  clumps.forEach(function(c){ var p = P(c.u, c.v), cc = toCam(p); if (cc[2] < NEAR) return; var s2 = scr(cc), r = F * 13 / cc[2], sq2 = Math.min(1, E[1] / Math.hypot(p[0] - E[0], E[1], p[2] - E[2]) + .06);
+  clumps.forEach(function(c){ if (c.trunk) return; var p = P(c.u, c.v), cc = toCam(p); if (cc[2] < NEAR) return; var s2 = scr(cc), r = F * 13 / cc[2], sq2 = Math.min(1, E[1] / Math.hypot(p[0] - E[0], E[1], p[2] - E[2]) + .06);
     ctx.save(); ctx.translate(s2[0], s2[1]); ctx.scale(1, sq2); ctx.globalAlpha = .16; ctx.drawImage(sprite('#fff0d0'), -r, -r, 2 * r, 2 * r); ctx.restore(); });
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
 
