@@ -82,11 +82,6 @@ var LAYOUTS = [
       for (var i = 0; i < 6; i++) o.push([a + i * s, 0]);
       for (var i = 0; i < 5; i++) o.push([a + (i + .5) * s, s], [a + (i + .5) * s, -s]);
       return { pts: o, walks: [-1, 1].map(function(k){ return [[9, 0], [a - 16, 0], [a - 5, k * h], [b + 5, k * h], [b + 16, 0], [206, 0]]; }) }; } },
-  { name: 'Scattered', desc: 'Sixteen clumps with no pattern, to wander through. The only one here that is not symmetric.',
-    make: function(s){ var r = rngOf(SCATTER_SEED), o = [], tries = 0;
-      while (o.length < NCL && tries++ < 40000){ var hl = Math.max(40, 46 * s / 13.5), p = [UC - hl + r() * 2 * hl, -34 + r() * 62];
-        if (o.every(function(q){ return Math.hypot(q[0] - p[0], q[1] - p[1]) >= s; })) o.push(p); }
-      return { pts: o, walks: [] }; } },
   { name: 'Funnel', desc: 'Two lines of eight that start wide at the Galleria and close in toward Serenity Garden. The lawn looks longer.',
     make: function(s){ var o = [], dv = 16 / 7, du = Math.sqrt(s * s - dv * dv); for (var i = 0; i < 8; i++) o.push([U0 + i * du, 24 - i * dv]); return { pts: mirror(o), walks: CENTER_WALK }; } },
   { name: 'Oval', desc: 'A ring of sixteen around open lawn. The walk goes in one end and out the other, on the center line.',
@@ -96,10 +91,6 @@ var LAYOUTS = [
       var o = [], L = 0, px = 0, py = a, next = s / 2;
       for (var i = 1; i <= N && o.length < NCL; i++){ var t = i / N * 2 * Math.PI, x = b * Math.sin(t), y = a * Math.cos(t); L += Math.hypot(x - px, y - py); px = x; py = y; if (L >= next){ o.push([UC + y, x]); next += s; } }
       return { pts: o, walks: CENTER_WALK }; } },
-  { name: 'Four bouquets', desc: 'Four groups of four, two on each side of the center line, with open lawn between them.',
-    make: function(s){ var o = [], h = s / 2;
-      [-1, 1].forEach(function(k){ var cu = UC + k * 1.7 * s, cv = 1.25 * s; o.push([cu - h, cv - h], [cu + h, cv - h], [cu - h, cv + h], [cu + h, cv + h]); });
-      return { pts: mirror(o), walks: CENTER_WALK }; } },
   { name: 'Zigzag', desc: 'Eight on each side, stepping in and out, so each side reads as a deeper band of light.',
     make: function(s){ var dv = .74 * s, du = Math.sqrt(s * s - dv * dv), o = [];
       for (var i = 0; i < 8; i++) o.push([UC + (i - 3.5) * du, i % 2 ? 9 : 9 + dv]); return { pts: mirror(o), walks: CENTER_WALK }; } }
@@ -322,7 +313,7 @@ function togglePause(){ if (VIEW !== 'fly'){ setView('fly'); return; } paused = 
 pauseBtn.onclick = togglePause;
 document.getElementById('vdeck').onclick = function(){ setView('deck'); };
 document.getElementById('vover').onclick = function(){ setView('over'); };
-addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') setLayout(cur + 1); else if (e.key === 'ArrowLeft') setLayout(cur - 1); else if (e.key === ' ') { e.preventDefault(); togglePause(); } else if (/^[1-7]$/.test(e.key)) setLayout(+e.key - 1); });
+addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') setLayout(cur + 1); else if (e.key === 'ArrowLeft') setLayout(cur - 1); else if (e.key === ' ') { e.preventDefault(); togglePause(); } else if (+e.key >= 1 && +e.key <= LAYOUTS.length) setLayout(+e.key - 1); });
 var bar = document.getElementById('bar'), idleT;
 function wake(){ document.body.classList.remove('idle'); showCard(); clearTimeout(idleT); idleT = setTimeout(function(){ document.body.classList.add('idle'); }, 3000); }   // buttons and card fade together
 addEventListener('mousemove', wake); addEventListener('touchstart', wake); addEventListener('click', wake); wake();
