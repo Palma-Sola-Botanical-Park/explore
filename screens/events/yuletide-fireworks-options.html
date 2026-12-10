@@ -77,11 +77,6 @@ var NCL = 16, UC = U0 + 3.5 * 13.5;            // middle of the fireworks, feet 
 var LAYOUTS = [
   { name: 'Two lines of eight', desc: 'A straight walk down the center line, eight clumps on each side.',
     make: function(s){ var o = []; for (var i = 0; i < 8; i++) o.push([U0 + i * s, 10]); return { pts: mirror(o), walks: CENTER_WALK }; } },
-  { name: 'Three rows: 5, 6, 5', desc: 'Six stand on the center line with five on each side, set in the gaps. The walk splits and passes on both sides of the middle row.',
-    make: function(s){ var o = [], a = UC - 2.5 * s, b = UC + 2.5 * s, h = s / 2;
-      for (var i = 0; i < 6; i++) o.push([a + i * s, 0]);
-      for (var i = 0; i < 5; i++) o.push([a + (i + .5) * s, s], [a + (i + .5) * s, -s]);
-      return { pts: o, walks: [-1, 1].map(function(k){ return [[9, 0], [a - 16, 0], [a - 5, k * h], [b + 5, k * h], [b + 16, 0], [206, 0]]; }) }; } },
   { name: 'Funnel', desc: 'Two lines of eight that start wide at the Galleria and close in toward Serenity Garden. The lawn looks longer.',
     make: function(s){ var o = [], dv = 16 / 7, du = Math.sqrt(s * s - dv * dv); for (var i = 0; i < 8; i++) o.push([U0 + i * du, 24 - i * dv]); return { pts: mirror(o), walks: CENTER_WALK }; } },
   { name: 'Oval', desc: 'A ring of sixteen around open lawn. The walk goes in one end and out the other, on the center line.',
