@@ -141,9 +141,11 @@ function makeClump(u, v, idx){
   var r = rngOf(1000 + idx * 77), rc = rngOf(COLOR_SEED * 9973 + idx * 131), rot = r() * 6.283, poles = [];
   for (var i = 0; i < 5; i++){
     var az = rot + i * 6.283 / 5 + (r() - .5) * .5, t0 = (6 + r() * 10) * Math.PI / 180, t1 = (38 + r() * 22) * Math.PI / 180, x = 0, y = 0, pts = [];
-    var rl = rngOf(5000 + idx * 31 + i), len = rl() < .25 ? 10 + rl() * 5 : 15 + rl() * 7, n = Math.round(len / BULB_FT); t1 *= len / 20;
+    var rl = rngOf(5000 + idx * 31 + i), len = rl() < .25 ? 10 + rl() * 5 : 15 + rl() * 7, metal = i === 1 || i === 3;   // Randy 2026-12-10: 36 bamboo and 24 metal, so each clump is 3 bamboo and 2 metal; a metal pole is 15 ft and straight, leaning out a little
+    if (metal){ len = 15; t0 = (4 + rl() * 5) * Math.PI / 180; t1 = t0; } else t1 *= len / 20;
+    var n = Math.round(len / BULB_FT);
     for (var k = 0; k <= n; k++){ var t = k / n, th = t0 + (t1 - t0) * t * t; pts.push([v + Math.cos(az) * x, y, u + Math.sin(az) * x]); x += Math.sin(th) * len / n; y += Math.cos(th) * len / n; }
-    poles.push({ pts: pts, col: pickColor(rc), ph: r() * 6, len: len });
+    poles.push({ pts: pts, col: pickColor(rc), ph: r() * 6, len: len, metal: metal });
   }
   return { u: u, v: v, poles: poles };
 }
@@ -319,7 +321,7 @@ function frame(now){
         ctx.closePath(); ctx.fill(); var hd = at(0, 5.33); ctx.beginPath(); ctx.arc(hd[0], hd[1], Math.max(1, f * .37), 0, 6.283); ctx.fill(); }
     } else { o.c.poles.forEach(function(pl){
         var nb = pl.pts.length - 1;
-        for (var k = 0; k < nb; k += 3) line(pl.pts[k], pl.pts[Math.min(nb, k + 3)], 'rgba(190,170,110,.32)', .16, 1);
+        for (var k = 0; k < nb; k += 3) line(pl.pts[k], pl.pts[Math.min(nb, k + 3)], pl.metal ? 'rgba(200,208,216,.4)' : 'rgba(190,170,110,.32)', .16, 1);
         ctx.globalCompositeOperation = 'lighter';
         for (var k = 2; k <= nb; k++) glowAt(pl.pts[k], pl.col === 'multi' ? MULTI[k % 5] : COLORS[pl.col], .62, 2.6, .8 + .2 * Math.sin(tw * 2.2 + pl.ph + k * 1.9));
         ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }); }
