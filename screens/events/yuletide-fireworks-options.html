@@ -59,7 +59,7 @@ body.idle #bar{opacity:0;pointer-events:none}
 <div id="fade"></div>
 <div id="bar">
   <div class="grp"><div class="gh">Fireworks</div><div class="btns" id="opts"></div>
-    <div class="btns"><span>Clumps apart</span><button data-s="12">12 ft</button><button data-s="13.5">13&frac12; ft</button><button data-s="15">15 ft</button></div></div>
+    <div class="btns"><span>Clumps apart</span><button data-s="8">8 ft</button><button data-s="12">12 ft</button><button data-s="16">16 ft</button></div></div>
   <div class="mid"><button id="vdeck">Deck level</button><button id="vover">Overhead</button><button id="pause">Pause</button></div>
   <div class="grp right"><div class="gh">Tunnel arches</div><div class="btns" id="topts"></div></div>
 </div>
@@ -84,7 +84,7 @@ var LAYOUTS = [
       return { pts: o, walks: [-1, 1].map(function(k){ return [[9, 0], [a - 16, 0], [a - 5, k * h], [b + 5, k * h], [b + 16, 0], [206, 0]]; }) }; } },
   { name: 'Scattered', desc: 'Sixteen clumps with no pattern, to wander through. The only one here that is not symmetric.',
     make: function(s){ var r = rngOf(SCATTER_SEED), o = [], tries = 0;
-      while (o.length < NCL && tries++ < 40000){ var p = [UC - 46 + r() * 92, -27 + r() * 54];
+      while (o.length < NCL && tries++ < 40000){ var hl = Math.max(40, 46 * s / 13.5), p = [UC - hl + r() * 2 * hl, -34 + r() * 62];
         if (o.every(function(q){ return Math.hypot(q[0] - p[0], q[1] - p[1]) >= s; })) o.push(p); }
       return { pts: o, walks: [] }; } },
   { name: 'Funnel', desc: 'Two lines of eight that start wide at the Galleria and close in toward Serenity Garden. The lawn looks longer.',
@@ -101,8 +101,8 @@ var LAYOUTS = [
       [-1, 1].forEach(function(k){ var cu = UC + k * 1.7 * s, cv = 1.25 * s; o.push([cu - h, cv - h], [cu + h, cv - h], [cu - h, cv + h], [cu + h, cv + h]); });
       return { pts: mirror(o), walks: CENTER_WALK }; } },
   { name: 'Zigzag', desc: 'Eight on each side, stepping in and out, so each side reads as a deeper band of light.',
-    make: function(s){ var du = Math.sqrt(Math.max(s * s - 100, 36)), o = [];
-      for (var i = 0; i < 8; i++) o.push([UC + (i - 3.5) * du, i % 2 ? 9 : 19]); return { pts: mirror(o), walks: CENTER_WALK }; } }
+    make: function(s){ var dv = .74 * s, du = Math.sqrt(s * s - dv * dv), o = [];
+      for (var i = 0; i < 8; i++) o.push([UC + (i - 3.5) * du, i % 2 ? 9 : 9 + dv]); return { pts: mirror(o), walks: CENTER_WALK }; } }
 ];
 /* ── the tunnel arches (Randy 2026-12-05): each "tunnel" is one curved bar of multicolor bulbs, about 8 ft
    high and 10 ft wide; in a row about a foot and a half apart they feel like a tunnel. Last year's twelve run west toward the food court, just north
@@ -125,7 +125,7 @@ var ACOL = ['#ff2e2e', '#fff0d0', '#27e062'], arches = [], acur = 0, apinned = f
 function makeArch(a){ var pts = [], N = 28, ax = a[2] ? 0 : 1, ay = a[2] ? 1 : 0;      // the arch stands across its walking direction
   for (var k = 0; k <= N; k++){ var f = Math.PI * k / N, lat = 5 * Math.cos(f); pts.push([a[1] + ax * lat, 8 * Math.sin(f), a[0] + ay * lat]); }
   return { u: a[0], v: a[1], pts: pts }; }
-var VIEW = 'fly', SCATTER_SEED = 11, DUR = 10, SPACING = 13.5, COLOR_SEED = 5;
+var VIEW = 'fly', SCATTER_SEED = 11, DUR = 10, SPACING = 12, COLOR_SEED = 5;
 
 /* ── the lights: one color per pole. A quarter multicolor, then white, then red, blue, green, purple. */
 var PEOPLE_COL = ['#66737f', '#75808a', '#5c6a79', '#807a74'];
