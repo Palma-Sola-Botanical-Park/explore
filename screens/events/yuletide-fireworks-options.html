@@ -62,10 +62,10 @@ body.idle #bar{opacity:0;pointer-events:none}
   <p class="sp" id="hint">Change either one with the buttons at the bottom.</p></div>
 <div id="mini"><span>Fireworks</span><b id="mf"></b><span>Tunnel arches</span><b id="ma"></b></div>
 <div id="view"></div>
-<div id="legend"><div><i class="lf"></i>Power feed to the nearest clump of each three <b id="lgf"></b></div><div><i class="lc"></i>Trenched cord, clump to clump, 12 ft</div><div><i class="ls"></i>Splitter</div></div>
+<div id="legend"><div><i class="lf"></i>Power feed to the nearest clump of each three <b id="lgf"></b></div><div><i class="lc"></i>Trenched cord, clump to clump, <span id="lgc"></span></div><div><i class="ls"></i>Splitter</div></div>
 <div id="fade"></div>
 <div id="bar">
-  <div class="grp"><div class="gh">Fireworks</div><div class="btns" id="opts"></div></div>
+  <div class="grp"><div class="gh">Fireworks</div><div class="btns" id="opts"></div><div class="btns"><span>Feet apart</span><button data-s="10">10</button><button data-s="12">12</button><button data-s="13">13</button></div></div>
   <div class="mid"><button id="vdeck">Deck level</button><button id="vover">Overhead</button><button id="pause">Pause</button></div>
   <div class="grp right"><div class="gh">Tunnel arches</div><div class="btns" id="topts"></div></div>
 </div>
@@ -75,6 +75,9 @@ var GEO = {"polys":[{"n":"Back Entrance","k":"hard","p":[[-2.1,390.8],[15.3,361.
 
 /* ── the layouts. u = feet down the center line from the deck rail, v = feet to the side (+ is the Office side). */
 var U0 = 40;                                   // first clump, feet out from the deck (where this year's pins start on the lights map)
+/* The funnel and the Christmas tree start closer in (Randy 2026-12-12): 10 to 15 ft out from the foot of the Galleria's
+   back steps, drawn at 12. STEPS is the front edge of the drawn deck; the steps themselves have not been measured. */
+var STEPS = 8, FUN0 = STEPS + 12;
 function mirror(list){ var o = []; list.forEach(function(p){ o.push([p[0], p[1]], [p[0], -p[1]]); }); return o; }
 function rngOf(seed){ var a = seed >>> 0; return function(){ a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 var CENTER_WALK = [[[9, 0], [206, 0]]];
@@ -86,11 +89,11 @@ var LAYOUTS = [
   { name: 'Two lines of ' + WORD, desc: 'A straight walk down the center line, ' + WORD + ' clumps on each side.',
     make: function(s){ var o = []; for (var i = 0; i < PER; i++) o.push([U0 + i * s, 10]); return { pts: mirror(o), walks: CENTER_WALK }; } },
   { name: 'Funnel', desc: 'Two lines of ' + WORD + ' that start wide at the Galleria and close in toward Serenity Garden. The lawn looks longer.',
-    make: function(s){ var o = [], dv = 16 / (PER - 1), du = Math.sqrt(s * s - dv * dv); for (var i = 0; i < PER; i++) o.push([U0 + i * du, 24 - i * dv]); return { pts: mirror(o), walks: CENTER_WALK }; } },
+    make: function(s){ var o = [], dv = 16 / (PER - 1), du = Math.sqrt(s * s - dv * dv); for (var i = 0; i < PER; i++) o.push([FUN0 + i * du, 24 - i * dv]); return { pts: mirror(o), walks: CENTER_WALK, reach: true }; } },
   // Randy 2026-12-10: the 16 spare metal poles stand straight up along the walk at the deck end, so from the Galleria
   // they read as the trunk and the funnel as the lit tree. Two rows of 8, a foot and a half off each edge of the walk.
   { name: 'Christmas tree', desc: 'The funnel, with 16 straight poles lining the walk at the Galleria end. From the deck the straight poles are the trunk and the fireworks are the tree.',
-    make: function(s){ var m = LAYOUTS[1].make(s), t = []; for (var i = 0; i < 8; i++) t.push([12 + i * 3, 4.5], [12 + i * 3, -4.5]); return { pts: m.pts, walks: m.walks, trunk: t }; } },
+    make: function(s){ var m = LAYOUTS[1].make(s), t = []; for (var i = 0; i < 8; i++) t.push([12 + i * 3, 4.5], [12 + i * 3, -4.5]); return { pts: m.pts, walks: m.walks, trunk: t, reach: true }; } },
   { name: 'Oval', desc: 'A ring of ' + NWORD + ' around open lawn. The walk goes in one end and out the other, on the center line.',
     make: function(s){ var b = (NCL > 12 ? 23 : 19) * s / 13.5, lo = b, hi = 5 * b, a, N = 2400;
       function per(a_){ var L = 0, px = 0, py = a_; for (var i = 1; i <= N; i++){ var t = i / N * 2 * Math.PI, x = b * Math.sin(t), y = a_ * Math.cos(t); L += Math.hypot(x - px, y - py); px = x; py = y; } return L; }
@@ -123,7 +126,7 @@ var ACOL = ['#ff2e2e', '#fff0d0', '#27e062'], arches = [], acur = 0, apinned = f
 function makeArch(a){ var pts = [], N = 28, ax = a[2] ? 0 : 1, ay = a[2] ? 1 : 0;      // the arch stands across its walking direction
   for (var k = 0; k <= N; k++){ var f = Math.PI * k / N, lat = 5 * Math.cos(f); pts.push([a[1] + ax * lat, 8 * Math.sin(f), a[0] + ay * lat]); }
   return { u: a[0], v: a[1], pts: pts }; }
-var VIEW = 'fly', SCATTER_SEED = 11, DUR = 10, SPACING = 10,     // 10 ft: what a 12-foot cord reaches clump to clump with some slack (Randy 2026-12-10)
+var VIEW = 'fly', SCATTER_SEED = 11, DUR = 10, SPACING = 13,     // feet, clump to clump: a 15-foot cord with 2 ft of slack (Randy 2026-12-12). 10 is the 12-foot cord.
      COLOR_SEED = 5;
 
 /* ── the lights: one color per pole. A quarter multicolor, then white, then red, blue, green, purple. */
@@ -218,11 +221,12 @@ function setLayout(i){
   document.getElementById('name').textContent = L.name; document.getElementById('desc').textContent = L.desc;
   var gaps = []; m.pts.forEach(function(p, a){ var best = 1e9; m.pts.forEach(function(q, b){ if (a !== b) best = Math.min(best, Math.hypot(p[0] - q[0], p[1] - q[1])); }); gaps.push(best); });
   var lo = Math.min.apply(null, gaps), hi = Math.max.apply(null, gaps), ft = function(x){ return (Math.round(x * 2) / 2).toString().replace('.5', '½'); };
-  document.getElementById('desc').textContent = L.desc + ' Clumps ' + (hi - lo < .6 ? ft(lo) : ft(lo) + ' to ' + ft(hi)) + ' feet apart.';
+  document.getElementById('desc').textContent = L.desc + ' Clumps ' + (hi - lo < .6 ? ft(lo) : ft(lo) + ' to ' + ft(hi)) + ' feet apart.' + (m.reach ? ' Starts ' + (FUN0 - STEPS) + ' feet out from the Galleria steps and ends ' + Math.round(endU - STEPS) + ' feet out.' : '');
+  document.getElementById('lgc').textContent = (SPACING > 10 ? 15 : 12) + ' ft cords';
   [].forEach.call(document.querySelectorAll('#opts button'), function(b, k){ b.classList.toggle('on', k === cur); });
   [].forEach.call(document.querySelectorAll('#bar button[data-s]'), function(b){ b.classList.toggle('on', +b.dataset.s === SPACING); });
   t0 = performance.now(); if (paused) pausedAt = t0;
-  wires = wiring(m.pts);
+  wires = wiring(m.pts); setReach(m.reach, endU);
   document.getElementById('lgf').textContent = wires.len.length === 2 ? '(Office side about ' + wires.len[0] + ' ft of cord, pond side about ' + wires.len[1] + ' ft)' : '';
   showCard();
 }
@@ -231,9 +235,14 @@ function setLayout(i){
 var TAGS = [['Serenity Garden', GEO.mid[0], GEO.mid[1], 46], ['Galleria deck', 3, 0, 9], ['Big Pond', 120, -100, 4], ['Office', 22, 52, 20], ['Food court', 110, 88, 6]].map(function(t){
   var d = document.createElement('div'); d.className = 'tag'; d.textContent = t[0]; document.getElementById('tags').appendChild(d); return { el: d, p: P(t[1], t[2], t[3]), deckHide: t[0] !== 'Serenity Garden' && t[0] !== 'Big Pond' }; });
 
+/* The funnel's reach (Randy 2026-12-12), overhead only: one tag at the Galleria steps, one at the far end of the funnel. */
+var REACH = [0, 1].map(function(k){ var d = document.createElement('div'); d.className = 'tag'; d.textContent = 'Galleria steps'; document.getElementById('tags').appendChild(d); return { el: d, p: P(STEPS, 0, 0), reach: 1, off: true }; });
+TAGS = TAGS.concat(REACH);
+function setReach(on, endU){ REACH.forEach(function(g){ g.off = !on; }); REACH[1].p = P(endU, 0, 0); REACH[1].el.textContent = 'Funnel ends ' + Math.round(endU - STEPS) + ' ft from the steps'; }
+
 /* The summary card shows for three seconds after any change or any click or tap, then fades, so it never sits over the picture (it filled a phone screen). */
 /* The wiring (Randy 2026-12-10): each side's six clumps are two threes. Power comes to the MIDDLE clump of each three; a
-   splitter there and one trenched 12 ft cord to each outer clump. Feeds as last year: Office side from the Office outlet;
+   splitter there and one trenched cord to each outer clump (12 ft cords at 10 ft apart, 15 ft cords at 12 or 13). Feeds as last year: Office side from the Office outlet;
    pond side from the Galleria's outside outlet by way of the bridge. The routes drawn are a guess at where the trench runs. */
 var wires = null;
 function plen(l){ var d = 0; for (var i = 1; i < l.length; i++) d += Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]); return d; }
@@ -262,9 +271,9 @@ function frame(now){
   else if (t >= DUR){ if (cur === LAYOUTS.length - 1 && !apinned) acur = (acur + 1) % ARCHES.length; setLayout(cur + 1); t = 0; }
   // the flight: stand on the deck, then rise in an arc out over the pond side to look down the whole lawn
   var s = still ? (VIEW === 'over' ? 1 : 0) : ease((t - 3.2) / 4.4), push = still ? 0 : Math.min(t, 3.2) * .9;
-  var A = [0, 10.5, 3 + push], C = [-70, 55, 5], B = [0, 130, -70], q = 1 - s;
+  var A = [0, 10.5, 3 + push], C = [-70, 55, 5], B = [0, 160, -78], q = 1 - s;
   var E = [q * q * A[0] + 2 * q * s * C[0] + s * s * B[0], q * q * A[1] + 2 * q * s * C[1] + s * s * B[1], q * q * A[2] + 2 * q * s * C[2] + s * s * B[2]];
-  setCam(E, [0, 5 - 5 * s, 112 - 18 * s]);
+  setCam(E, [0, 5 - 5 * s, 112 - 30 * s]);
   document.getElementById('view').textContent = s < .5 ? 'From the Galleria deck' : 'From above';
   document.getElementById('fade').style.opacity = still ? 0 : Math.max(0, 1 - t / .45, 1 - (DUR - t) / .45);
   document.getElementById('prog').style.width = still ? '0' : (t / DUR * 100) + '%';
@@ -341,7 +350,7 @@ function frame(now){
     ctx.setLineDash([]);
     wires.splits.forEach(function(q){ poly([P(q[0] - 1.3, q[1] - 1.3), P(q[0] + 1.3, q[1] - 1.3), P(q[0] + 1.3, q[1] + 1.3), P(q[0] - 1.3, q[1] + 1.3)], '#ffffff', '#59c8ff', 2); });
     ctx.globalAlpha = 1; }
-  TAGS.forEach(function(g){ var c = toCam(g.p), ok = c[2] > 8 && !(g.deckHide && s < .55); if (ok){ var p2 = scr(c), d = W / innerWidth; g.el.style.left = (p2[0] / d) + 'px'; g.el.style.top = (p2[1] / d) + 'px'; ok = p2[0] > 0 && p2[0] < W && p2[1] > H * .12 && p2[1] < H * .9; } g.el.style.opacity = ok ? 1 : 0; });
+  TAGS.forEach(function(g){ var c = toCam(g.p), ok = c[2] > 8 && !(g.deckHide && s < .55) && !(g.reach && (g.off || s < .9)); if (ok){ var p2 = scr(c), d = W / innerWidth; g.el.style.left = (p2[0] / d) + 'px'; g.el.style.top = (p2[1] / d) + 'px'; ok = p2[0] > 0 && p2[0] < W && p2[1] > H * .12 && p2[1] < H * (g.reach ? .99 : .9); } g.el.style.opacity = ok ? 1 : 0; });
 }
 
 /* ── buttons: words, not icons. They fade when the mouse rests, so the picture is clean on a TV. */
@@ -364,6 +373,7 @@ var bar = document.getElementById('bar'), idleT;
 function wake(){ document.body.classList.remove('idle'); showCard(); clearTimeout(idleT); idleT = setTimeout(function(){ document.body.classList.add('idle'); }, 3000); }   // buttons and card fade together
 addEventListener('mousemove', wake); addEventListener('touchstart', wake); addEventListener('click', wake); wake();
 var qs = new URLSearchParams(location.search); if (qs.get('seconds')) DUR = Math.max(5, +qs.get('seconds'));
+if ([10, 12, 13].indexOf(+qs.get('spacing')) >= 0) SPACING = +qs.get('spacing');
 if (qs.get('arches')){ acur = Math.max(0, Math.min(ARCHES.length - 1, +qs.get('arches') - 1)); }
 setLayout(qs.get('start') ? +qs.get('start') - 1 : 0);
 if (qs.get('at')){ paused = true; pausedAt = t0 + (+qs.get('at')) * 1000; }
