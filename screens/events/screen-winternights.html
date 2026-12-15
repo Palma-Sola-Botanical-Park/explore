@@ -32,7 +32,6 @@
 <div class="eyebrow-fixed">Palma Sola Botanical Park</div>
 <div class="clock" id="clock"></div>
 <!-- On every slide while the deck is a draft (2026-12-01). Delete this line when the asking is over. -->
-<div class="wn-draft">Preview Mode (slower play at event)</div>
 <!-- Which colour scheme the slide on screen is wearing (2026-12-01); filled by the script at the bottom. -->
 <div class="wn-scheme" id="wnScheme"></div>
 <img class="logo-mark" src="../../images/white_PSBP_logo.png" alt="Palma Sola Botanical Park">
@@ -143,8 +142,9 @@ if (new URLSearchParams(location.search).get('pace') === 'normal') {
   window.SLIDES.forEach(function(s){ if (s.seconds && !/^fly-/.test(s.id)) s.seconds *= 2; });
   // the What's New tour is calmer at normal speed (Randy 2026-12-02: "so fast!!"): 36 s instead of 28 (45 was tried on paper; too long a share of the loop), same route
   window.SLIDES.forEach(function(s){ if (s.id === 'fly-new'){ s.seconds = 36; s.html = s.html.replace('data-speed="1.3"', 'data-speed="1.01"'); } });
-  var d = document.querySelector('.wn-draft'); if (d) d.textContent = 'Preview Mode (event speed)';
 }
+// The committee-photo slide stays hidden until its photos are in (2026-12-15). Delete this line to show it.
+window.SLIDES = window.SLIDES.filter(function(s){ return s.id !== 'crew'; });
 </script>
 <script src="event-deck.js?v=20261201b"></script>
 <script>
