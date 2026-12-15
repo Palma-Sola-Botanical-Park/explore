@@ -77,6 +77,9 @@ window.SLIDES = [
      as an aerial tour: a steady glide past a "New" arrow on each thing that is new this year. Kept well away from
      the Luminary Walk flyover in the order. The stops and their words are in the private builder. */
   { id: 'fly-new', seconds: 28, html: '<iframe class="wn-fly" data-trip="what" data-speed="1.3" title="What is new this year: a circle round the park" tabindex="-1"></iframe>' },
+  /* The two photo welcomes sit apart (Randy 2026-12-15), each between two map slides. */
+  { id: 'welcome-marquee', html:
+    '<div class="wn-marquee"><h1>Winter Nights<br>Under the<br>Lights</h1><div class="sub2">Palma Sola Botanical Park</div><ul class="lines" style="margin-top:4vmin;max-width:60vmin"><li>Welcome to our Galleria.</li><li>Gift market inside, live music just outside.</li></ul></div><div class="wn-snap" style="--tilt:2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000078/v1/web.jpg" alt="The Grinch on a bench among the lights"></div>' },
   /* From the newsletter (2026-12-01): its numbered map, the music line-up, the food and the gift
      market. 'map' is winternights-map.html, a GENERATED page: the park map with a
      numbered dot per attraction and the list beside it; numbers match the printed map. */
@@ -102,7 +105,7 @@ window.SLIDES = [
   { id: 'numbers', seconds: 8, html:
     '<div class="wn-ask wn-numbers"><div class="label">Winter Nights by the numbers</div><h1><span id="wnCount" data-count="95182">95,182</span><em>lights</em></h1><div class="wn-stats"><div><b>16</b><span>attractions</span></div><div><b>108</b><span>displays</span></div><div><b>&frac12; mile +</b><span>of extension cord</span></div></div><div class="sub">Most of it hung by volunteers.</div></div>' },
   { id: 'fairy', html:
-    '<div class="copy"><div class="label">Fairy Garden</div><h2>Look down.<br><em>Somebody small lives here.</em></h2><div class="rule"></div><div class="body">Look for fairies and twinkle lights. Beside the Office: follow the red line.</div></div><div class="photo-col wn-walk"><iframe src="winternights-fairywalk.html?v=20261202x" title="The walk from the Galleria to the Fairy Garden" tabindex="-1"></iframe></div>' },
+    '<div class="copy"><div class="label">Fairy Garden</div><h2>Take a breath.<br><em>The fairies saved you a quiet path.</em></h2><div class="rule"></div><div class="body">Wander through the trees, aglow in purple and warm white. Beside the Office: follow the red line.</div></div><div class="photo-col wn-walk"><iframe src="winternights-fairywalk.html?v=20261202x" title="The walk from the Galleria to the Fairy Garden" tabindex="-1"></iframe></div>' },
   { id: 'toys', html:
     '<div class="gifttag"><div class="label">Toys for Tots</div><h2>Bring a toy,<br><em>make a kid\'s December.</em></h2><div class="rule"></div><div class="body">New, unwrapped toys are being collected all four nights for Toys for Tots. Drop boxes are at each entry and here in the Galleria.</div></div><div class="wn-snap" data-fixed="1" style="--tilt:-2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000050/v1/web.jpg" alt="Santa and Mrs. Claus under the Winter Nights sign"></div>' },
   /* The ask (2026-12-01): the deck is a draft and we are collecting ideas. Only "Which look do you
@@ -111,13 +114,11 @@ window.SLIDES = [
   /* The Luminary Walk (new this year): a slow, scenic flyover. data-speed keeps it slow even while
      the rest of the deck is sped up; the camera faces back across Big Pond to the park the whole way. */
   { id: 'fly-luminary', seconds: 25, html: '<iframe class="wn-fly" data-trip="luminary" data-speed="1.3" title="The Luminary Walk, looking back across the pond" tabindex="-1"></iframe>' },
-  { id: 'map', seconds: 9, html: '<iframe class="wn-map" src="winternights-map.html?v=20261202z" title="Map of the sixteen attractions" tabindex="-1"></iframe>' },
-  { id: 'welcome-marquee', html:
-    '<div class="wn-marquee"><div class="trial-tag">Trial 4 &middot; Marquee, on red</div><h1>Winter Nights<br>Under the<br>Lights</h1><div class="sub2">Palma Sola Botanical Park</div><ul class="lines" style="margin-top:4vmin;max-width:60vmin"><li>Welcome to our Galleria.</li><li>Gift market inside, live music just outside.</li></ul></div><div class="wn-snap" style="--tilt:2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000078/v1/web.jpg" alt="The Grinch on a bench among the lights"></div>' },
   { id: 'welcome-frame', html:
     '<svg class="garland" viewBox="0 0 600 60" fill="none"><path d="M10 10 Q150 55 300 15 T590 20" stroke="#3a2320" stroke-width="1.5" opacity=".6"/>'
     + '<circle cx="40" cy="18" r="6" fill="#e0413a"/><circle cx="100" cy="34" r="6" fill="#f0c14b"/><circle cx="160" cy="44" r="6" fill="#3fae4c"/><circle cx="220" cy="38" r="6" fill="#e0413a"/><circle cx="280" cy="20" r="6" fill="#f0c14b"/><circle cx="340" cy="16" r="6" fill="#3fae4c"/><circle cx="400" cy="24" r="6" fill="#e0413a"/><circle cx="460" cy="36" r="6" fill="#f0c14b"/><circle cx="520" cy="30" r="6" fill="#3fae4c"/><circle cx="570" cy="20" r="6" fill="#e0413a"/></svg>'
-    + '<div class="copy"><div class="trial-tag">Trial 5 &middot; Strung garland, on red</div><div class="wn-script">Palma Sola Botanical Park&rsquo;s</div><div class="wn-word">Winter Nights<em>under the Lights</em></div><ul class="lines" style="margin-top:3vmin"><li>Welcome to our Galleria, available for venue rentals.</li><li>Enjoy the gift market here inside.</li><li>Step just outside for live music.</li><li>And enjoy the lights and attractions throughout the park!</li></ul></div><div class="wn-snap" style="--tilt:-2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000051/v1/web.jpg" alt="Two volunteers beside a lit Christmas tree"></div>' },
+    + '<div class="copy"><div class="wn-script">Palma Sola Botanical Park&rsquo;s</div><div class="wn-word">Winter Nights<em>under the Lights</em></div><ul class="lines" style="margin-top:3vmin"><li>Welcome to our Galleria, available for venue rentals.</li><li>Enjoy the gift market here inside.</li><li>Step just outside for live music.</li><li>And enjoy the lights and attractions throughout the park!</li></ul></div><div class="wn-snap" style="--tilt:-2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000051/v1/web.jpg" alt="Two volunteers beside a lit Christmas tree"></div>' },
+  { id: 'map', seconds: 9, html: '<iframe class="wn-map" src="winternights-map.html?v=20261202z" title="Map of the sixteen attractions" tabindex="-1"></iframe>' },
   /* PLACEHOLDERS (Randy 2026-12-01). 'crew': the two committees side by side; each frame shows the
      nice group shot, then fades to the silly one (the fade restarts each time the slide comes up).
      When the photos exist, replace each <div class="ph a"> / <div class="ph b"> with
