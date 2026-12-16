@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../../images/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="event-deck.css">
-<link rel="stylesheet" href="event-winternights.css?v=20261208a">
+<link rel="stylesheet" href="event-winternights.css?v=20261215a">
 <!-- In-event deck for Winter Nights. Redesigned 2026-09-25 from Bev's actual
      flyer (winternights.jpg — NOT the -2/-3 files, which are AI mockups and
      must never be shown as real park photography). A gift-tag treatment for
@@ -63,7 +63,7 @@ window.SLIDES = [
      different night each time the slide comes up and says so in the small sample line, so the effect
      can be seen before the event. */
   { id: 'music', seconds: 7, html:
-    '<div class="copy"><div class="label">Live holiday music &middot; all times PM &middot; on the Galleria deck, just outside this room</div><div class="where wn-music"><div data-night="17"><b>Thursday</b><span>7:00&ndash;7:45 &middot; Sts. Peter &amp; Paul Catholic Church, sing-along</span></div><div data-night="18"><b>Friday</b><span>6:00&ndash;7:00 &middot; Trinity United Methodist Church handbell choir<br>7:45&ndash;9:00 &middot; Saint Stephen&rsquo;s Episcopal School student choir</span></div><div data-night="19"><b>Saturday</b><span>6:00&ndash;7:00 &middot; First Baptist Church of Palmetto, Joyful Sound Choir<br>7:45&ndash;8:15 &middot; Chorus of the Keys, men&rsquo;s a cappella</span></div><div data-night="20"><b>Sunday</b><span>6:00&ndash;8:45 &middot; Aloha Ukulele, a large ukulele group</span></div></div><div class="wn-sample" id="wnMusicNote"></div></div>' },
+    '<div class="copy"><div class="label">Live holiday music &middot; all times PM &middot; on the Galleria deck, just outside this room</div><div class="where wn-music"><div data-night="17"><b>Thursday</b><span>7:00&ndash;7:45 &middot; Sts. Peter &amp; Paul Catholic Church, sing-along</span></div><div data-night="18"><b>Friday</b><span>6:00&ndash;7:00 &middot; Trinity United Methodist Church handbell choir<br>7:45&ndash;9:00 &middot; Saint Stephen&rsquo;s Episcopal School student choir</span></div><div data-night="19"><b>Saturday</b><span>6:00&ndash;7:00 &middot; First Baptist Church of Palmetto, Joyful Sound Choir<br>7:45&ndash;8:15 &middot; Chorus of the Keys, men&rsquo;s a cappella</span></div><div data-night="20"><b>Sunday</b><span>6:00&ndash;8:45 &middot; Aloha Ukulele, a large ukulele group</span></div></div></div>' },
   { id: 'santa', html:
     '<div class="copy"><div class="label">Santa &amp; Mrs. Claus</div><h2>Visit Santa<br><em>&amp; Mrs. Claus.</em></h2><div class="rule"></div><div class="body">They are in from 6 to 9 PM, every night. At the gazebo just northeast of the Galleria: follow the red line.</div></div><div class="photo-col wn-walk"><iframe src="winternights-santawalk.html?v=20261202x" title="The walk from the Galleria to Santa and Mrs. Claus at the gazebo" tabindex="-1"></iframe></div>' },
   /* FOOD and MARKET, rebuilt 2026-12-01 after the second outside review: a big invitation, then one cream
@@ -279,14 +279,14 @@ window.SLIDES = window.SLIDES.filter(function(s){ return s.id !== 'crew'; });
     new MutationObserver(check).observe(slide, { attributes: true, attributeFilter: ['class'] }); check();
   }
   // Music: ring tonight's performers. ?night=18 forces a night, for checking.
-  var NAMES = { 17: 'Thursday', 18: 'Friday', 19: 'Saturday', 20: 'Sunday' }, turn = 0;
+  var NAMES = { 17: 'Thursday', 18: 'Friday', 19: 'Saturday', 20: 'Sunday' };
   var forced = new URLSearchParams(location.search).get('night');
   onShow('music', function(slide){
     var d = new Date(), real = (d.getFullYear() === 2026 && d.getMonth() === 11 && NAMES[d.getDate()]) ? d.getDate() : 0;
-    var night = +forced || real || [17, 18, 19, 20][turn++ % 4];
+    var night = +forced || real || 17;      // before the event: Thursday, the first night (Randy 2026-12-15)
     slide.querySelectorAll('[data-night]').forEach(function(c){ c.classList.toggle('tonight', +c.dataset.night === night); });
     slide.querySelector('.wn-music').classList.add('has-tonight');
-    document.getElementById('wnMusicNote').textContent = (real || forced) ? '' : 'Sample: this is how the slide will look on ' + NAMES[night] + ' night.';
+    slide.querySelector('.wn-music').classList.toggle('not-yet', !(real || forced));      // no "Tonight!" tag on any other day
   });
   // Food and market: deal the vendors into a new order every time the slide comes up, so nobody is always
   // first and nobody is always last (Randy 2026-12-02). The market's "Right here in the Galleria" panel
