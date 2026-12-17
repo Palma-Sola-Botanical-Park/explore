@@ -42,6 +42,23 @@ window.DECK_ORDER = 'seq';     // play every slide in the order below, then star
                                // shows the welcome, then ONE other slide at random, so a visitor could wait a long time for the music.
 window.DECK_SECONDS = 4.5;   // SPED UP for the feedback round (Randy 2026-12-01, "x2"): was 9. For the event itself put this back to 9 or more,
                              // halve the flyover speed below (2.6 to 1.3), and double the two fly-* seconds. The welcome gets 1.4 times this.
+/* COMMITTEE PHOTOS (2026-12-16). To turn the slide on, put the photo's media-library number between the
+   brackets: photos: ["244"]. Two numbers, ["244", "245"], show the nice one first and then fade to the silly
+   one. A committee with no number is left out; with no numbers at all the slide is skipped. */
+var TEAM_PHOTOS = [
+  { name: 'Events Committee', photos: [] },
+  { name: 'Lights Committee', photos: [] }
+];
+function teamSlide(){
+  var teams = TEAM_PHOTOS.filter(function(t){ return t.photos.length; });
+  if (!teams.length) return '';
+  return '<div class="wn-crew"><h2>Meet the <em>Winter Nights crew.</em></h2><div class="wn-teams">' + teams.map(function(t){
+    var two = t.photos.length > 1;
+    return '<figure class="wn-team"><div class="wn-pair">' + t.photos.slice(0, 2).map(function(n, i){
+      return '<img' + (two ? ' class="' + 'ab'[i] + '"' : '') + ' src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000' + n + '/v1/web.jpg" alt="' + t.name + '">';
+    }).join('') + '</div><figcaption>' + t.name + '</figcaption></figure>';
+  }).join('') + '</div><div class="sub">We had a good time doing this.</div></div>';
+}
 window.SLIDES = [
   /* RUNNING ORDER (2026-12-01, second pass). Never two map slides in a row: Randy found five "how to get
      there" maps back to back "a lot". So a map slide alternates with something else: welcome, market,
@@ -119,13 +136,8 @@ window.SLIDES = [
     + '<circle cx="40" cy="18" r="6" fill="#e0413a"/><circle cx="100" cy="34" r="6" fill="#f0c14b"/><circle cx="160" cy="44" r="6" fill="#3fae4c"/><circle cx="220" cy="38" r="6" fill="#e0413a"/><circle cx="280" cy="20" r="6" fill="#f0c14b"/><circle cx="340" cy="16" r="6" fill="#3fae4c"/><circle cx="400" cy="24" r="6" fill="#e0413a"/><circle cx="460" cy="36" r="6" fill="#f0c14b"/><circle cx="520" cy="30" r="6" fill="#3fae4c"/><circle cx="570" cy="20" r="6" fill="#e0413a"/></svg>'
     + '<div class="copy"><div class="wn-script">Palma Sola Botanical Park&rsquo;s</div><div class="wn-word">Winter Nights<em>under the Lights</em></div><ul class="lines" style="margin-top:3vmin"><li>Welcome to our Galleria, available for venue rentals.</li><li>Enjoy the gift market here inside.</li><li>Step just outside for live music.</li><li>And enjoy the lights and attractions throughout the park!</li></ul></div><div class="wn-snap" style="--tilt:-2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000051/v1/web.jpg" alt="Two volunteers beside a lit Christmas tree"></div>' },
   { id: 'map', seconds: 9, html: '<iframe class="wn-map" src="winternights-map.html?v=20261202z" title="Map of the sixteen attractions" tabindex="-1"></iframe>' },
-  /* PLACEHOLDERS (Randy 2026-12-01). 'crew': the two committees side by side; each frame shows the
-     nice group shot, then fades to the silly one (the fade restarts each time the slide comes up).
-     When the photos exist, replace each <div class="ph a"> / <div class="ph b"> with
-     <img class="a" src="..."> / <img class="b" src="...">. 'sponsors': eight empty tiles for logos
-     or names from Bev; add or remove tiles to fit. */
-  { id: 'crew', seconds: 9, html:
-    '<div class="wn-crew"><div class="wn-idea">Approved &middot; waiting on the photos</div><div class="label">A photo of each committee, having fun</div><div class="wn-teams"><figure class="wn-team"><div class="wn-pair"><div class="ph a"><b>Photo 1</b>Everyone smiling nicely</div><div class="ph b"><b>Photo 2</b>Same people, same spot, being silly</div></div><figcaption>Events Committee</figcaption></figure><figure class="wn-team"><div class="wn-pair"><div class="ph a"><b>Photo 1</b>Everyone smiling nicely</div><div class="ph b"><b>Photo 2</b>Same people, same spot, being silly</div></div><figcaption>Lights Committee</figcaption></figure></div><div class="sub">We had a good time doing this.</div></div>' },
+  /* The committee photos. Built from TEAM_PHOTOS (top of this script); with no photos listed, the slide is skipped. */
+  { id: 'crew', seconds: 9, html: teamSlide() },
   /* SPONSORS (2026-12-03): the list is Patty's updated sponsor sign, grouped by its levels WITHOUT the dollar
      figures (Randy: no dollars). EVERY sponsor sits on its own cream plate (Randy 2026-12-03: "if everyone had a
      plate, then the eye is not dominated by the ones in a plate"; a name and its logo must read as one thing).
@@ -144,8 +156,8 @@ if (new URLSearchParams(location.search).get('pace') === 'normal') {
   // the What's New tour is calmer at normal speed (Randy 2026-12-02: "so fast!!"): 36 s instead of 28 (45 was tried on paper; too long a share of the loop), same route
   window.SLIDES.forEach(function(s){ if (s.id === 'fly-new'){ s.seconds = 36; s.html = s.html.replace('data-speed="1.3"', 'data-speed="1.01"'); } });
 }
-// The committee-photo slide stays hidden until its photos are in (2026-12-15). Delete this line to show it.
-window.SLIDES = window.SLIDES.filter(function(s){ return s.id !== 'crew'; });
+// No committee photos listed in TEAM_PHOTOS: no committee slide.
+window.SLIDES = window.SLIDES.filter(function(s){ return s.id !== 'crew' || s.html; });
 </script>
 <script src="event-deck.js?v=20261201b"></script>
 <script>
