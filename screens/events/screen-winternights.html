@@ -136,6 +136,12 @@ window.SLIDES = [
     + '<circle cx="40" cy="18" r="6" fill="#e0413a"/><circle cx="100" cy="34" r="6" fill="#f0c14b"/><circle cx="160" cy="44" r="6" fill="#3fae4c"/><circle cx="220" cy="38" r="6" fill="#e0413a"/><circle cx="280" cy="20" r="6" fill="#f0c14b"/><circle cx="340" cy="16" r="6" fill="#3fae4c"/><circle cx="400" cy="24" r="6" fill="#e0413a"/><circle cx="460" cy="36" r="6" fill="#f0c14b"/><circle cx="520" cy="30" r="6" fill="#3fae4c"/><circle cx="570" cy="20" r="6" fill="#e0413a"/></svg>'
     + '<div class="copy"><div class="wn-script">Palma Sola Botanical Park&rsquo;s</div><div class="wn-word">Winter Nights<em>under the Lights</em></div><ul class="lines" style="margin-top:3vmin"><li>Welcome to our Galleria, available for venue rentals.</li><li>Enjoy the gift market here inside.</li><li>Step just outside for live music.</li><li>And enjoy the lights and attractions throughout the park!</li></ul></div><div class="wn-snap" style="--tilt:-2deg"><img src="https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000051/v1/web.jpg" alt="Two volunteers beside a lit Christmas tree"></div>' },
   { id: 'map', seconds: 9, html: '<iframe class="wn-map" src="winternights-map.html?v=20261202z" title="Map of the sixteen attractions" tabindex="-1"></iframe>' },
+  /* THE DRONE OVERFLY (2026-12-19): real drone video of the lit park, cut into four 12-second clips. One slide;
+     each time it comes up it plays the next clip (the script near the bottom). It sits far from the What's New
+     flyover in the order, so the two aerial pieces are on opposite sides of the loop. The clips are
+     winternights-video-local/drone-flyover1.mp4 to drone-flyover4.mp4, copied by hand onto the Office and
+     Galleria PCs like the flyover recordings. The id starts with fly- so normal pace does not double its 12 s. */
+  { id: 'fly-drone', seconds: 12, html: '<video class="wn-flyvid use wn-drone" muted playsinline aria-hidden="true"></video>' },
   /* The committee photos. Built from TEAM_PHOTOS (top of this script); with no photos listed, the slide is skipped. */
   { id: 'crew', seconds: 9, html: teamSlide() },
   /* SPONSORS (2026-12-03): the list is Patty's updated sponsor sign, grouped by its levels WITHOUT the dollar
@@ -222,6 +228,40 @@ window.SLIDES = window.SLIDES.filter(function(s){ return s.id !== 'crew' || s.ht
     new MutationObserver(check).observe(slide, { attributes: true, attributeFilter: ['class'] });
     check();
   });
+})();
+</script>
+<script>
+// The drone overfly slide: four clips take turns, one each time the slide comes up. The clips are in
+// winternights-video-local/ (a folder git ignores). Where they are missing (the website, a PC not yet set
+// up) the slide plays the same 12 seconds out of the whole video in the park media library instead.
+(function(){
+  var slide = document.getElementById('slide-fly-drone'); if (!slide) return;
+  var show = slide.querySelector('video.wn-drone'), N = 4, LEN = 12;
+  var WHOLE = 'https://pub-895c4e39efa04b698caca4bce36ba281.r2.dev/media/PM-000244/v1/original.mov';
+  var ok = [], n = Math.floor(Math.random() * N), was = false, off, stopAt = 0;
+  for (var i = 1; i <= N; i++) (function(i){      // fetch each clip once, up front, and note which ones are really there
+    var v = document.createElement('video'); v.muted = true; v.preload = 'auto';
+    v.addEventListener('canplaythrough', function(){ ok[i] = true; });
+    v.src = 'winternights-video-local/drone-flyover' + i + '.mp4';
+  })(i);
+  show.addEventListener('timeupdate', function(){ if (stopAt && show.currentTime >= stopAt) show.pause(); });
+  function play(){ var p = show.play(); if (p && p.catch) p.catch(function(){}); }
+  function check(){
+    var on = slide.classList.contains('on');
+    if (on && !was){
+      clearTimeout(off);
+      var k = n++ % N + 1;
+      if (ok[k]){ stopAt = 0; show.src = 'winternights-video-local/drone-flyover' + k + '.mp4'; play(); }
+      else {
+        stopAt = k * LEN - 0.1; show.src = WHOLE;
+        show.addEventListener('loadedmetadata', function(){ show.currentTime = (k - 1) * LEN; play(); }, { once: true });
+      }
+    }
+    if (!on && was) off = setTimeout(function(){ show.pause(); show.removeAttribute('src'); show.load(); }, 2000);
+    was = on;
+  }
+  new MutationObserver(check).observe(slide, { attributes: true, attributeFilter: ['class'] });
+  check();
 })();
 </script>
 <script>
